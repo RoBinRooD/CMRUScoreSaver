@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ยกระดับ OTOP ด้วย AI · KBO แม่ฮ่องสอน 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/lesson.css">
+<style>
+/* ใช้โครงเดียวกับสื่อ ARTD (lesson.css / lesson.js) แต่ปรับสำหรับผู้ใหญ่ 45–60 ปีที่ไม่คล่องเทคโนโลยี:
+   พื้นสว่าง ตัวหนังสือใหญ่ คอนทราสต์สูง ปุ่มใหญ่ ไม่มีการ์ดพลิกหรือแท็บซ่อนเนื้อหา อ่านไล่ลงไปเรื่อย ๆ ได้เลย */
+:root{
+  --bg:#ffffff;--panel:#f3f4f9;--panel2:#e8eaf3;--line:#cfd2df;
+  --text:#16171c;--muted:#33353f;--dim:#4a4d59;
+  --c1:#5a46d6;--c2:#0b7a7f;--c3:#9a5a00;--c4:#b8321f;--c5:#2f5fd0;
+  --grad:linear-gradient(135deg,#2f5fd0 0%,#5a46d6 60%,#8a4fd0 100%);
+  --hl:#fff1b8;
+}
+body{font-size:20px;line-height:1.75;background:var(--bg);color:var(--text)}
+html.big body{font-size:23px}
+p{font-size:1em;color:var(--muted)}
+.lead{font-size:1.08em;max-width:820px;color:var(--text)}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.15}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:1.1em}
+.small{font-size:.86em;color:var(--dim)}
+.kicker{font-size:.8em;color:var(--c1)}
+.sec{min-height:auto;padding:110px 0 70px;border-top:6px solid var(--panel)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.95em}
+#top{background:rgba(255,255,255,.96);border-bottom:2px solid var(--line);height:64px}
+#top .brand{font-size:17px;color:var(--text)}
+#prog{top:64px;height:5px}
+#navlinks a{font-size:16px;color:var(--muted)}
+#navlinks a.on{color:#fff;background:var(--c1)}
+#menuBtn{background:var(--c1);border:0;color:#fff;font-size:17px;min-height:46px;padding:6px 16px;border-radius:12px}
+#fontBtn{flex:none;margin-left:8px;background:#fff;border:2px solid var(--line);color:var(--text);font-family:Prompt;font-weight:700;font-size:17px;border-radius:12px;min-height:46px;padding:4px 14px;cursor:pointer}
+#fontBtn[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+#nextbtn{font-size:19px;padding:15px 24px;border-radius:16px;box-shadow:0 10px 28px rgba(90,70,214,.35)}
+@media(max-width:860px){
+  #navlinks{top:64px;background:#fff;border-bottom:2px solid var(--line);max-height:calc(100vh - 64px)}
+  #navlinks a{font-size:19px;padding:14px 16px;color:var(--text)}
+  #nextbtn{width:auto;height:auto;border-radius:16px;padding:13px 18px;font-size:18px}
+  #nextbtn::after,#nextbtn.top::after{content:none}
+  .sec{padding:92px 0 54px}
+  p{font-size:1em}
+}
+.tip{background:#fff8e6;border:2px solid #f0d58a;border-left:8px solid #e0a800;border-radius:16px}
+.tip p{color:var(--text);font-size:1em}
+.warn{background:#fdecea;border-color:#f2b8b0;border-left-color:var(--c4)}
+.chk{background:#fff;border:2px solid var(--line);font-size:1em;min-height:60px;color:var(--text)}
+.chk .cb{width:32px;height:32px;border-color:#8a8d99}
+.chk.on{border-color:var(--c2);background:#eef8f8}
+.chk.on .cb{background:var(--c2);border-color:var(--c2)}
+.chk.on .cb::after{font-size:18px}
+.track{background:#e3e5ee;height:14px}
+.chkdone{color:var(--c2)}
+ul.clean li{font-size:1em;color:var(--text)}
+.agenda a{background:var(--panel);border:2px solid var(--line)}
+.agenda .n{color:var(--c1)}
+.agenda p{font-size:.85em}
+footer{background:var(--panel)}
+footer a{color:var(--c1)}
+
+/* ขั้นตอนการใช้หน้านี้ */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:h}
+.how div{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px;font-size:.95em;color:var(--text)}
+.how div::before{counter-increment:h;content:counter(h);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--c1);color:#fff;font-family:Prompt;font-weight:700;font-size:22px;margin-bottom:8px}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* แบบฟอร์มข้อมูลสินค้า */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 22px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:700;color:var(--text);font-size:1em;margin-bottom:6px}
+.form label small{display:block;font-weight:400;color:var(--dim);font-size:.82em}
+input[type=text],textarea{background:#fff;border:2px solid #9a9dab;border-radius:14px;color:var(--text);font-size:20px;padding:12px 14px;min-height:56px;line-height:1.6}
+html.big input[type=text],html.big textarea{font-size:22px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4px rgba(90,70,214,.18)}
+::placeholder{color:#80838f}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}}
+.formbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.big-btn{font-family:Prompt,"Noto Sans Thai";font-weight:600;font-size:19px;min-height:58px;padding:10px 22px;border-radius:16px;border:2px solid var(--c1);background:var(--c1);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.big-btn.ghost{background:#fff;color:var(--c1)}
+.big-btn.green{background:var(--c2);border-color:var(--c2)}
+.big-btn:focus-visible{outline:4px solid #e0a800;outline-offset:3px}
+.saved{color:var(--c2);font-weight:600;font-size:.9em}
+
+/* การ์ดคำสั่ง AI */
+.prompt{background:#fff;border:3px solid var(--c1);border-radius:20px;padding:22px;margin-top:26px}
+.prompt .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.prompt .pn{font-family:Prompt;font-weight:700;background:var(--c1);color:#fff;border-radius:12px;padding:4px 14px;font-size:.9em;white-space:nowrap}
+.prompt .pt{font-family:Prompt;font-weight:700;font-size:1.05em;color:var(--text)}
+.prompt .use{font-size:.82em;color:var(--dim)}
+.prompt .body{background:var(--panel);border-radius:14px;padding:16px 18px;color:var(--text);font-size:1em;line-height:1.85}
+.prompt .body mark{background:var(--hl);color:var(--text);padding:0 4px;border-radius:5px;font-weight:600}
+.prompt .body .miss{background:#fde2de;color:var(--c4);padding:0 4px;border-radius:5px;font-weight:700}
+.prompt .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.prompt .msg{font-weight:700;color:var(--c2);font-size:.95em}
+.prompt .gap{font-size:.85em;color:var(--c4)}
+
+/* ตาราง */
+.tbl{width:100%;border-collapse:collapse;font-size:.95em;background:#fff;border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{border:2px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel2);font-family:Prompt;font-weight:600}
+.scroll{overflow-x:auto}
+
+/* ลำดับขั้น */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.flow span{flex:1 1 150px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;color:var(--text);position:relative}
+.flow span b{display:block;font-family:Prompt;color:var(--c1);font-size:1.2em}
+
+/* ใบงาน */
+.ws{background:#fff;border:3px solid var(--c2);border-radius:22px;padding:26px;margin-top:10px}
+.ws-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:14px}
+.ws-head .time{background:var(--c2);color:#fff;border-radius:12px;padding:3px 14px;font-weight:700;font-size:.9em;white-space:nowrap}
+.ws .f{margin-top:18px}
+.ws .f label{display:block;font-weight:700;color:var(--text);margin-bottom:6px}
+.ws .f label small{font-weight:400;color:var(--dim);font-size:.82em;display:block}
+.ws .count{font-size:.82em;color:var(--dim);margin-top:4px}
+.plan input[type=text]{min-height:50px;font-size:18px;padding:8px 10px}
+.plan td{padding:6px}
+.rubric{display:grid;gap:14px}
+.rubric .row{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.rubric .row h3{margin-bottom:8px}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px}
+.score button{min-width:0;min-height:54px;border-radius:14px;border:2px solid #9a9dab;background:#fff;font-family:Prompt;font-weight:700;font-size:20px;color:var(--text);cursor:pointer}
+.score button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.total{font-family:Prompt;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--c1)}
+.pitch{white-space:pre-wrap;background:var(--panel);border-radius:14px;padding:18px;color:var(--text);font-size:.95em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#16171c;color:#fff;padding:14px 22px;border-radius:14px;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media print{#top,#prog,#nextbtn,.noprint,.toast{display:none!important}.sec{padding:20px 0;border:0;break-inside:auto}body{font-size:14px}.prompt,.ws{break-inside:avoid}}
+</style>
+</head>
+<body data-course="OTOP–KBO แม่ฮ่องสอน" data-title="ยกระดับ OTOP ด้วย AI" data-store="otopkbo">
+
+<!-- ========== เริ่ม ========== -->
+<section class="sec" id="start" data-nav="เริ่ม">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">โครงการพัฒนาศักยภาพเครือข่าย KBO จังหวัดแม่ฮ่องสอน ปี 2570</div>
+      <h1>ยกระดับ OTOP ด้วย<span class="grad"> ภูมิปัญญา การออกแบบ และ AI</span></h1>
+      <p class="lead" style="margin-top:16px">หัวข้อ 3 นวัตกรรมผลิตภัณฑ์ · หัวข้อ 4 บรรจุภัณฑ์ · หัวข้อ 5 AI กับเรื่องเล่าและคอนเทนต์ จบแล้วทำใบงาน 4 ใบได้ โดยมี AI ช่วยคิด</p>
+    </div>
+    <svg class="heroart" viewBox="0 0 400 360" role="img" aria-label="กล่องของฝาก OTOP กับประกาย AI">
+      <ellipse cx="200" cy="330" rx="150" ry="16" fill="#e8eaf3"/>
+      <path d="M90 140 L200 95 L310 140 L310 290 L200 330 L90 290Z" fill="#c98a3c"/>
+      <path d="M200 185 L310 140 L310 290 L200 330Z" fill="#a86a24"/>
+      <path d="M90 140 L200 185 L200 330 L90 290Z" fill="#dba25a"/>
+      <path d="M90 140 L200 95 L310 140 L200 185Z" fill="#f0c47e"/>
+      <g fill="#7a4a12" opacity=".55"><path d="M110 200 q20 -14 40 0 t40 0" stroke="#7a4a12" stroke-width="6" fill="none"/><path d="M110 236 q20 -14 40 0 t40 0" stroke="#7a4a12" stroke-width="6" fill="none"/></g>
+      <rect x="118" y="252" width="62" height="26" rx="6" fill="#fff" opacity=".9"/>
+      <path d="M300 30c3 28 25 50 53 53-28 3-50 25-53 53-3-28-25-50-53-53 28-3 50-25 53-53z" fill="#5a46d6"/>
+      <path d="M350 130c2 13 12 23 25 25-13 2-23 12-25 25-2-13-12-23-25-25 13-2 23-12 25-25z" fill="#2f5fd0"/>
+      <path d="M80 50c2 12 11 21 23 23-12 2-21 11-23 23-2-12-11-21-23-23 12-2 21-11 23-23z" fill="#8a4fd0"/>
+    </svg>
+  </div>
+  <h2 style="margin-top:44px;font-size:clamp(26px,3.4vw,34px)">วิธีใช้หน้านี้</h2>
+  <div class="how">
+    <div><b>กรอกข้อมูลสินค้าของท่าน</b> ครั้งเดียวในหัวข้อถัดไป ระบบจำไว้ในเครื่องนี้</div>
+    <div><b>อ่านไล่ลงไปเรื่อย ๆ</b> กดปุ่ม “ถัดไป” มุมขวาล่าง หรือเลื่อนจอเอง</div>
+    <div><b>กด “คัดลอกคำสั่ง”</b> แล้วเปิด ChatGPT หรือ Gemini วางคำสั่ง แล้วกดส่ง</div>
+    <div><b>นำคำตอบมาใส่ใบงาน</b> ตรวจให้ตรงความจริงก่อนใช้</div>
+  </div>
+  <div class="tip"><span>👓</span><p>ตัวหนังสือเล็กไป? กดปุ่ม <b>ก+</b> ที่แถบบนสุด เพื่อขยายทั้งหน้า</p></div>
+</div>
+</section>
+
+<!-- ========== ข้อมูลสินค้า ========== -->
+<section class="sec" id="mine" data-nav="ข้อมูลสินค้าของท่าน">
+<div class="wrap">
+  <div class="kicker">ขั้นที่ 1 · กรอกครั้งเดียว ใช้ได้ทุกคำสั่ง</div>
+  <h2>ข้อมูลสินค้าของท่าน</h2>
+  <p class="lead">เขียนแบบที่พูดกันปกติได้เลย ไม่ต้องสวย ข้อมูลยิ่งจริงและชัด คำตอบจาก AI ยิ่งใช้ได้ ช่องไหนยังไม่รู้ให้เว้นไว้ก่อน</p>
+  <div class="form" id="form"></div>
+  <div class="formbar noprint">
+    <button class="big-btn ghost" type="button" id="exBtn">ลองใส่ตัวอย่าง “ถั่วลายเสือ”</button>
+    <button class="big-btn ghost" type="button" id="clrBtn" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
+    <span class="saved" id="savedMsg" aria-live="polite"></span>
+  </div>
+  <p class="small" style="margin-top:10px">ตัวอย่างถั่วลายเสือเป็นกรณีสมมติเพื่อการเรียนรู้ ไม่ใช่ข้อมูลผู้ประกอบการจริง · ข้อมูลที่กรอกเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่ใด</p>
+</div>
+</section>
+
+<!-- ========== ทำไมต้องพัฒนา ========== -->
+<section class="sec" id="why" data-nav="ทำไมต้องพัฒนา">
+<div class="wrap">
+  <div class="kicker">หัวข้อ 3 · นวัตกรรมผลิตภัณฑ์</div>
+  <h2>อยู่ข้างอีก 10 แบรนด์ อะไรทำให้ลูกค้าเลือกเรา?</h2>
+  <div class="g2" style="margin-top:20px">
+    <div class="card"><h3>ปัญหาที่เจอบ่อย</h3>
+      <ul class="clean"><li>สินค้าคล้ายกัน ลูกค้าเลยเทียบกันที่ราคา</li><li>เรื่องราวดี แต่ลูกค้ายังไม่เข้าใจ</li><li>บรรจุภัณฑ์ไม่เหมาะกับการเก็บ ส่ง หรือให้เป็นของฝาก</li><li>ภาพลักษณ์ออนไลน์และการทดสอบตลาดยังพัฒนาได้</li></ul></div>
+    <div class="card"><h3>นวัตกรรม ไม่ต้องใช้เทคโนโลยีสูง</h3>
+      <p>นวัตกรรม คือการปรับความรู้ ความคิด หรือวิธีการ เพื่อ<b>เพิ่มคุณค่า</b> ทำได้ 5 ทาง</p>
+      <ul class="clean"><li><b>รูปแบบสินค้า</b> เช่น ชุดซองแบ่งรับประทาน</li><li><b>ประโยชน์ใช้สอย</b> เช่น ผ้าทอเป็นซองใส่อุปกรณ์</li><li><b>กระบวนการ</b> เช่น ควบคุมให้คุณภาพสม่ำเสมอ</li><li><b>บรรจุภัณฑ์</b> เก็บและขนส่งได้ดีขึ้น</li><li><b>การตลาด</b> เชื่อมเรื่องเล่ากับช่องทางสั่งซื้อ</li></ul></div>
+  </div>
+  <div class="tip"><span>💡</span><p>ทุกแนวคิดต้องทดสอบ <b>ต้นทุน</b> และ <b>ความเป็นไปได้</b> ก่อนเสมอ</p></div>
+</div>
+</section>
+
+<!-- ========== คุณค่า + DNA ========== -->
+<section class="sec" id="dna" data-nav="คุณค่าและ DNA">
+<div class="wrap">
+  <h2>คุณค่าผลิตภัณฑ์ 3 มิติ</h2>
+  <div class="g3" style="margin-top:16px">
+    <div class="card" style="border-color:#9fb6ec"><h3>ใช้งาน (Functional)</h3><p>ใช้ดี สะดวก ปลอดภัย</p></div>
+    <div class="card" style="border-color:#c4b8f2"><h3>ความรู้สึก (Emotional)</h3><p>ประทับใจ ภูมิใจเมื่อให้เป็นของฝาก</p></div>
+    <div class="card" style="border-color:#e9c98a"><h3>วัฒนธรรม (Cultural)</h3><p>ภูมิปัญญา วัสดุถิ่น เรื่องเล่าจริง</p></div>
+  </div>
+  <p style="margin-top:14px">กรณีสมมติ: ผืนผ้าทอทำเป็นซองใส่อุปกรณ์ รักษาฝีมือทอ ตรวจลายกับเจ้าของภูมิปัญญา แล้วทดสอบขนาด ความทนทาน และราคาที่ลูกค้ายอมจ่าย</p>
+
+  <h2 style="margin-top:40px">ค้นหา DNA ของสินค้าท้องถิ่น 6 ด้าน</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>ด้าน</th><th>ถามตัวเองว่า</th></tr>
+    <tr><td>วัตถุดิบ</td><td>มาจากไหน มีข้อจำกัดอะไร</td></tr>
+    <tr><td>ภูมิปัญญา</td><td>เทคนิคเฉพาะคืออะไร</td></tr>
+    <tr><td>ผู้คน</td><td>ใครทำ และเชี่ยวชาญอะไร</td></tr>
+    <tr><td>วัฒนธรรม</td><td>เชื่อมกับวิถีชีวิตอย่างไร</td></tr>
+    <tr><td>ภูมิศาสตร์</td><td>พื้นที่เกี่ยวข้องกับสินค้าอย่างไร</td></tr>
+    <tr><td>เรื่องเล่า</td><td>ข้อเท็จจริงใดควรสื่อสาร</td></tr>
+  </table></div>
+  <div class="tip warn"><span>⚠️</span><p>หาความต่างจาก<b>ข้อเท็จจริง</b> อย่าสร้างความหมายขึ้นเอง</p></div>
+</div>
+</section>
+
+<!-- ========== กระบวนการ + AI วิเคราะห์ ========== -->
+<section class="sec" id="process" data-nav="พัฒนา 5 ขั้นตอน">
+<div class="wrap">
+  <h2>พัฒนาผลิตภัณฑ์ 5 ขั้นตอน</h2>
+  <div class="flow"><span><b>1</b>ศึกษาพฤติกรรมผู้ซื้อ</span><span><b>2</b>ระบุปัญหา</span><span><b>3</b>ออกแบบแนวคิด</span><span><b>4</b>ทดลอง</span><span><b>5</b>ปรับปรุง</span></div>
+  <div class="g2">
+    <div class="card"><h3>ตัวอย่างถั่วลายเสือ (สมมติ)</h3>
+      <p><b>ก่อน:</b> ถุงขนาดเดียว บอกแค่ชื่อสินค้า แพ็กทั่วไป ขายปากต่อปาก</p>
+      <p style="margin-top:8px"><b>หลัง:</b> ทดลองหลายขนาด บอกแหล่งที่มา เหมาะเป็นของฝาก ใช้ภาพและช่องทางออนไลน์ สีและกราฟิกไปทางเดียวกัน</p></div>
+    <div class="card"><h3>เทคโนโลยีที่ช่วยได้ เลือกตามความพร้อม</h3>
+      <p><b>ง่าย:</b> สมาร์ตโฟน, QR Code, AI สนทนา, Canva</p>
+      <p><b>กลาง:</b> ภาพจำลองแพ็กเกจ, ภาพสินค้า, วิดีโอสั้น, รับคำสั่งซื้อ</p>
+      <p><b>พัฒนา:</b> 3D, พิมพ์ 3 มิติ, AR, ระบบข้อมูล</p>
+      <p class="small" style="margin-top:6px">ไม่จำเป็นต้องใช้ทุกเครื่องมือ</p></div>
+  </div>
+  <h3 style="margin-top:30px">Product Innovation Canvas: ตอบ 5 ข้อนี้ให้ได้</h3>
+  <ul class="clean" style="margin-top:8px"><li>ผลิตภัณฑ์ของเราคืออะไร?</li><li>จุดแข็งและภูมิปัญญาที่แตกต่างคืออะไร?</li><li>ลูกค้าเป้าหมายคือใคร?</li><li>ปัญหาใดควรพัฒนา?</li><li>แนวคิดที่ต้องการทดลองคืออะไร?</li></ul>
+  <div data-prompt="1"></div>
+  <div data-prompt="2"></div>
+</div>
+</section>
+
+<!-- ========== บรรจุภัณฑ์ ========== -->
+<section class="sec" id="pack" data-nav="บรรจุภัณฑ์">
+<div class="wrap">
+  <div class="kicker">หัวข้อ 4 · บรรจุภัณฑ์</div>
+  <h2>บรรจุภัณฑ์ คือพนักงานขายคนแรก</h2>
+  <div class="g4" style="margin-top:14px">
+    <div class="card"><h3>ปกป้อง</h3><p>Protect</p></div><div class="card"><h3>ให้ข้อมูล</h3><p>Inform</p></div>
+    <div class="card"><h3>ดึงดูดใจ</h3><p>Attract</p></div><div class="card"><h3>จำได้ว่าต่าง</h3><p>Differentiate</p></div>
+  </div>
+  <h3 style="margin-top:30px">ตรวจบรรจุภัณฑ์ของท่าน ทำครบ 6 หน้าที่หรือยัง? (แตะเพื่อติ๊ก)</h3>
+  <div id="pack6" style="margin-top:10px"></div>
+
+  <h3 style="margin-top:30px">ประเภทและวัสดุ</h3>
+  <div class="g3" style="margin-top:10px">
+    <div class="card"><h3>ชั้นใน (Primary)</h3><p>สัมผัสสินค้าโดยตรง เช่น ซองถั่ว กระปุกน้ำพริก ถุงกาแฟ</p></div>
+    <div class="card"><h3>ชั้นกลาง (Secondary)</h3><p>จัดชุด ปกป้องเพิ่ม เช่น กล่องของฝากหลายชิ้น</p></div>
+    <div class="card"><h3>ชั้นนอก (Tertiary)</h3><p>จัดเก็บ ขนส่ง เช่น กล่องลูกฟูก</p></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="tbl">
+    <tr><th>วัสดุ</th><th>ข้อดี</th><th>ต้องระวัง</th></tr>
+    <tr><td>กระดาษ</td><td>พิมพ์สวย</td><td>ความชื้น ความแข็งแรง</td></tr>
+    <tr><td>แก้ว</td><td>ภาพลักษณ์ดี</td><td>หนัก แตกง่าย</td></tr>
+    <tr><td>พลาสติก / ฟิล์ม</td><td>มีหลายแบบ</td><td>ความเหมาะกับอาหาร การรีไซเคิล</td></tr>
+    <tr><td>โลหะ</td><td>แข็งแรง</td><td>ต้นทุน</td></tr>
+    <tr><td>วัสดุธรรมชาติ</td><td>สื่อความเป็นท้องถิ่น</td><td>สุขอนามัย ผลิตซ้ำได้เท่ากัน</td></tr>
+  </table></div>
+  <p style="margin-top:10px">เลือกจาก: สินค้า + ความปลอดภัย + ต้นทุน + การขนส่ง + แบรนด์ · ของฝาก OTOP ต้อง<b>สวยและปลอดภัยระหว่างส่ง</b></p>
+
+  <h3 style="margin-top:30px">ออกแบบกราฟิกบนแพ็กเกจ 5 หลัก</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><td><b>ตัดกันชัด</b></td><td>อ่านง่าย</td></tr>
+    <tr><td><b>ลำดับความสำคัญ</b></td><td>รู้ว่าอะไรต้องเห็นก่อน</td></tr>
+    <tr><td><b>จัดแนว</b></td><td>ทุกส่วนวางสัมพันธ์กัน</td></tr>
+    <tr><td><b>สม่ำเสมอ</b></td><td>สีและตัวอักษรไปทางเดียวกัน</td></tr>
+    <tr><td><b>เรียบง่าย</b></td><td>ตัดสิ่งไม่จำเป็นออก</td></tr>
+  </table></div>
+  <div class="tip warn"><span>⚠️</span><p>ลวดลายชาติพันธุ์: <b>อย่าสรุปความหมายเอง</b> ตรวจกับผู้รู้ ช่างฝีมือ หรือเจ้าของภูมิปัญญาก่อนใช้เชิงพาณิชย์ (ศึกษา → สนทนา → ตรวจสอบ → ทดลองใช้ → ขอความเห็น)</p></div>
+</div>
+</section>
+
+<!-- ========== ฉลาก + ต้นแบบ ========== -->
+<section class="sec" id="label" data-nav="ฉลากและต้นแบบ">
+<div class="wrap">
+  <h2>ฉลากสินค้าอาหาร ตรวจ 8 ข้อ (แตะเพื่อติ๊ก)</h2>
+  <div id="label8" style="margin-top:10px"></div>
+  <div class="tip warn"><span>📌</span><p>กฎหมายฉลากมีการปรับปรุง: ประกาศฉบับ 450 พ.ศ. 2567 และฉบับแก้ไข 474 พ.ศ. 2569 มีผล 31 ต.ค. 2569 ให้ตรวจฉบับล่าสุดที่เว็บ อย. <b>food.fda.moph.go.th</b> ก่อนพิมพ์ฉลาก</p></div>
+
+  <h2 style="margin-top:40px">สร้างต้นแบบบรรจุภัณฑ์</h2>
+  <div class="flow"><span><b>1</b>เขียนโจทย์ (สินค้า ลูกค้า ขนาด งบ)</span><span><b>2</b>ร่างด้วยมือ</span><span><b>3</b>ให้ AI ช่วยคิดแนวคิด</span><span><b>4</b>ทำภาพจำลอง</span><span><b>5</b>ทำของจริง</span><span><b>6</b>ทดสอบ</span></div>
+  <p>ทดสอบ: ใช้ง่ายไหม แข็งแรงไหม อ่านฉลากได้ไหม เหมาะกับการส่งไหม · ผลลัพธ์ที่ต้องได้: ภาพจำลองใหม่อย่างน้อย 1 แบบ พร้อมทางทำต้นแบบจริง</p>
+  <div data-prompt="3"></div>
+</div>
+</section>
+
+<!-- ========== AI + prompt ========== -->
+<section class="sec" id="ai" data-nav="AI ช่วยอะไรได้">
+<div class="wrap">
+  <div class="kicker">หัวข้อ 5 · AI กับเรื่องเล่าและคอนเทนต์</div>
+  <h2>AI ช่วยผู้ประกอบการ OTOP ได้อย่างไร</h2>
+  <div class="g2" style="margin-top:14px">
+    <div class="card"><h3>ใช้ AI ช่วย</h3><ul class="clean"><li>วิเคราะห์สินค้าและลูกค้า</li><li>ระดมแนวคิดสินค้าและแพ็กเกจ</li><li>เขียนชื่อ สโลแกน เรื่องเล่า</li><li>คิดภาพและข้อความประชาสัมพันธ์</li><li>วางแผนโพสต์ออนไลน์</li></ul></div>
+    <div class="card"><h3>เครื่องมือที่ใช้ได้ฟรีบนมือถือ</h3>
+      <p><b>AI สนทนา:</b> ChatGPT, Gemini ใช้กับทุกคำสั่งในหน้านี้</p>
+      <p><b>ออกแบบ:</b> Canva ทำฉลาก โปสเตอร์ โพสต์</p>
+      <p><b>ตัดต่อ:</b> CapCut ทำวิดีโอสั้นและคำบรรยาย</p>
+      <div class="formbar noprint"><a class="big-btn" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div></div>
+  </div>
+  <h2 style="margin-top:40px">สูตรเขียนคำสั่งให้ AI ตอบตรงใจ</h2>
+  <div class="flow"><span><b>บทบาท</b>ให้ AI เป็นใคร</span><span><b>ข้อมูล</b>สินค้าเราเป็นอย่างไร</span><span><b>ลูกค้า</b>ขายให้ใคร</span><span><b>งาน</b>ให้ทำอะไร</span><span><b>ผลลัพธ์</b>อยากได้แบบไหน</span></div>
+  <div class="g2">
+    <div class="card" style="border-color:#f2b8b0"><h3><span class="x">✕</span> สั่งกว้างเกินไป</h3><p>“ช่วยออกแบบบรรจุภัณฑ์ถั่วลายเสือ”</p></div>
+    <div class="card" style="border-color:#9fd6d8"><h3><span class="ok">✓</span> สั่งชัด</h3><p>บอกบทบาท สินค้า แหล่งผลิต ลูกค้า ความต้องการ งบ แล้วขอ 3 แนวคิด พร้อมวัสดุ รูปทรง สี ข้อดี ข้อจำกัด</p></div>
+  </div>
+  <div class="tip"><span>💡</span><p>คำสั่งในหน้านี้เขียนตามสูตรนี้ไว้แล้ว และเติมข้อมูลสินค้าของท่านให้อัตโนมัติ <b>แค่กดคัดลอกไปวาง</b></p></div>
+</div>
+</section>
+
+<!-- ========== Storytelling + แบรนด์ + คอนเทนต์ ========== -->
+<section class="sec" id="story" data-nav="เรื่องเล่า แบรนด์ คอนเทนต์">
+<div class="wrap">
+  <h2>เรื่องเล่า: สินค้าคล้ายกันได้ แต่เรื่องจริงของผู้ผลิตไม่ซ้ำกัน</h2>
+  <div class="g2" style="margin-top:14px">
+    <div class="card"><h3>ข้อมูลสินค้า</h3><p>คืออะไร ส่วนประกอบ วิธีผลิต ขายที่ไหน</p></div>
+    <div class="card"><h3>เรื่องเล่าของสินค้า</h3><p>ทำไมจึงเกิดขึ้น วัตถุดิบเกี่ยวกับชุมชนอย่างไร ใครสืบทอด ส่งต่อคุณค่าอะไร</p></div>
+  </div>
+  <div class="flow"><span><b>1</b>ที่มา</span><span><b>2</b>ผู้คน</span><span><b>3</b>ภูมิปัญญา</span><span><b>4</b>การพัฒนา</span><span><b>5</b>คุณค่า</span><span><b>6</b>คำเชิญชวน</span></div>
+  <div data-prompt="4"></div>
+
+  <h2 style="margin-top:44px">แบรนด์ ไม่ใช่แค่โลโก้</h2>
+  <p>แบรนด์คือความหมาย ความรู้สึก และความคาดหวัง: จุดยืน · ชื่อ · โลโก้ · สี · บุคลิก · สโลแกน</p>
+  <p style="margin-top:8px">กรณีสมมติ: ถั่วลายเสือของฝาก บุคลิก “อบอุ่น ทันสมัย เป็นธรรมชาติ” ใช้สีครีม น้ำตาล เขียว กราฟิกจากผลผลิตหรือภูมิประเทศ ไม่จำเป็นต้องใช้ลายชาติพันธุ์</p>
+  <div class="tip warn"><span>⚠️</span><p>ตรวจว่า<b>ชื่อซ้ำ</b>กับคนอื่นหรือไม่ และเรื่องทรัพย์สินทางปัญญา ก่อนใช้จริง</p></div>
+  <div data-prompt="5"></div>
+
+  <h2 style="margin-top:44px">ทำโพสต์ออนไลน์</h2>
+  <div class="g2">
+    <div class="card"><h3>5 แบบโพสต์</h3><p>สินค้า · เรื่องเล่า · ขั้นตอนทำ · การใช้ในชีวิตจริง · โปรโมชัน</p><p class="small" style="margin-top:6px">ขนาด: โพสต์ 1:1 หรือ 4:5 · สตอรี่ 9:16 · วิดีโอ 15–30 วินาที</p></div>
+    <div class="card"><h3>โครงโพสต์ 4 จังหวะ</h3><p><b>ดึงดูด</b> → <b>บอกคุณค่า</b> → <b>ยืนยันด้วยข้อเท็จจริง</b> → <b>ชวนสั่งซื้อ</b></p></div>
+  </div>
+  <div data-prompt="6"></div>
+</div>
+</section>
+
+<!-- ========== ใช้ AI อย่างรับผิดชอบ ========== -->
+<section class="sec" id="ethic" data-nav="ใช้ AI อย่างถูกต้อง">
+<div class="wrap">
+  <h2>ใช้ AI อย่างถูกต้องและรับผิดชอบ</h2>
+  <p class="lead">AI ช่วยให้คิดเร็วขึ้น แต่ความน่าเชื่อถือของแบรนด์ต้องสร้างจากความจริง ก่อนนำคำตอบจาก AI ไปใช้ ตรวจ 7 ข้อนี้ (แตะเพื่อติ๊ก)</p>
+  <div id="ethic7"></div>
+</div>
+</section>
+
+<!-- ========== ใบงาน 1 ========== -->
+<section class="sec" id="w1" data-nav="ใบงาน 1">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ใบงาน 1 วิเคราะห์ผลิตภัณฑ์</h2><span class="time">15 นาที</span></div>
+    <p>ผลงาน: โจทย์พัฒนาที่โยงกับปัญหาลูกค้า · <b>ใช้คำสั่งที่ 1</b> ด้านล่าง แล้วนำคำตอบมาเติม</p>
+    <div data-prompt="1" data-compact="1"></div>
+    <div data-ws="w1"></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== ใบงาน 2 ========== -->
+<section class="sec" id="w2" data-nav="ใบงาน 2">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ใบงาน 2 ออกแบบสินค้าและบรรจุภัณฑ์</h2><span class="time">25 นาที</span></div>
+    <p><b>ใช้คำสั่งที่ 2 และ 3</b> · ภาพร่างต้นแบบ ให้วาดลงกระดาษ แล้วเขียนอธิบายไว้ที่นี่</p>
+    <div data-prompt="2" data-compact="1"></div>
+    <div data-prompt="3" data-compact="1"></div>
+    <div data-ws="w2"></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== ใบงาน 3 ========== -->
+<section class="sec" id="w3" data-nav="ใบงาน 3">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ใบงาน 3 สร้างแบรนด์และเรื่องเล่า</h2><span class="time">25 นาที</span></div>
+    <p><b>ใช้คำสั่งที่ 4, 5 และ 6</b></p>
+    <div data-prompt="4" data-compact="1"></div>
+    <div data-prompt="5" data-compact="1"></div>
+    <div data-prompt="6" data-compact="1"></div>
+    <div data-ws="w3"></div>
+    <h3 style="margin-top:22px">ตรวจก่อนใช้ (แตะเพื่อติ๊ก)</h3>
+    <div id="w3chk" style="margin-top:8px"></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== ใบงาน 4 ========== -->
+<section class="sec" id="w4" data-nav="ใบงาน 4 นำเสนอ">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ใบงาน 4 นำเสนอและวางแผนพัฒนา</h2><span class="time">เตรียม 15 นาที · นำเสนอ 3 นาที</span></div>
+    <p>หลายช่องเติมให้แล้วจากใบงาน 1–3 แก้ไขได้ตามต้องการ</p>
+    <div data-ws="w4"></div>
+    <div class="f"><label>แผน 30 วัน<small>งานที่จะทำ ใครทำ เสร็จเมื่อไร ใช้งบเท่าไร วัดผลอย่างไร</small></label>
+      <div class="scroll"><table class="tbl plan" id="plan"></table></div></div>
+    <div class="tip"><span>🎯</span><p>ข้อเสนอฝึก: นำต้นแบบไป<b>ทดสอบกับลูกค้าจริง 5 คน</b></p></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== นำเสนอและประเมิน ========== -->
+<section class="sec" id="pitch" data-nav="ประเมินผล">
+<div class="wrap">
+  <h2>นำเสนอ 3 นาที + รับข้อเสนอแนะ 2 นาที</h2>
+  <p class="lead">สคริปต์ด้านล่างรวมจากใบงานของท่านให้แล้ว ใช้อ่านตอนนำเสนอได้</p>
+  <div class="pitch" id="pitchText"></div>
+  <div class="formbar noprint"><button class="big-btn" type="button" id="copyPitch">คัดลอกสคริปต์นำเสนอ</button><button class="big-btn ghost" type="button" id="copyAll">คัดลอกใบงานทั้งหมด</button><button class="big-btn ghost" type="button" id="printBtn">พิมพ์ / บันทึกเป็น PDF</button></div>
+
+  <h2 style="margin-top:46px">ประเมินตัวเอง 5 ด้าน</h2>
+  <p>แตะคะแนนแต่ละด้าน: 0 ยังไม่มี · 1 คลุมเครือ · 2 พอใช้ · 3 ชัดเจน · 4 ชัดเจนและมีหลักฐานหรือวิธีทดสอบ</p>
+  <div class="g2" style="margin-top:16px;align-items:start">
+    <div class="rubric" id="rubric"></div>
+    <div class="card" style="text-align:center"><p>คะแนนรวม</p><div class="total" id="total">0/20</div><p id="pass" style="margin-top:10px;font-weight:700"></p><p class="small" style="margin-top:8px">ผ่านเมื่อได้ 14/20 ขึ้นไป และไม่มีข้อกล่าวอ้างเท็จ · นัดติดตามแผน 30 วัน</p></div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p class="small">สื่อประกอบการอบรมผู้ประกอบการ OTOP–KBO แม่ฮ่องสอน 2570 · หัวข้อ 3–5 · ตัวอย่างทั้งหมดเป็นกรณีสมมติเพื่อการเรียนรู้</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../_shared/lesson.js"></script>
+<script>
+{
+const {store,checklist,esc,$,$$}=Lesson;
+
+/* ---------- ช่องข้อมูลสินค้า ---------- */
+const F=[
+ {k:'product',l:'สินค้าของท่าน',h:'เช่น ถั่วลายเสือคั่ว, ผ้าทอ, กาแฟคั่ว',t:1},
+ {k:'community',l:'ชุมชน / อำเภอ',h:'เช่น ต.ปางหมู อ.เมือง จ.แม่ฮ่องสอน',t:1},
+ {k:'maker',l:'ใครเป็นผู้ผลิต',h:'เช่น กลุ่มแม่บ้าน 12 คน, ครอบครัวทำมา 3 รุ่น',t:1},
+ {k:'customer',l:'ลูกค้าหลักคือใคร',h:'เช่น นักท่องเที่ยวซื้อเป็นของฝาก',t:1},
+ {k:'facts',l:'ข้อมูลจริงของสินค้า',s:'วัตถุดิบ วิธีทำ จุดเด่น ที่ยืนยันได้',h:'เช่น ใช้ถั่วที่ปลูกในพื้นที่ คั่วด้วยกระทะ ไม่ใส่สารกันเสีย',t:2,full:1},
+ {k:'wisdom',l:'ภูมิปัญญา / เทคนิคเฉพาะ',h:'เช่น วิธีคัดเมล็ดและคั่วแบบดั้งเดิม',t:2},
+ {k:'problem',l:'ปัญหาตอนนี้',h:'เช่น ถุงใหญ่ไม่สะดวกพกพา ลูกค้าไม่รู้ที่มา',t:2},
+ {k:'size',l:'บรรจุภัณฑ์ / ขนาดตอนนี้',h:'เช่น ถุงพลาสติกใส 500 กรัม',t:1},
+ {k:'channel',l:'ขายที่ไหน',h:'เช่น ร้านของฝาก, เพจ Facebook',t:1},
+ {k:'budget',l:'งบพัฒนาสินค้า (บาท)',h:'เช่น 5,000',t:1},
+ {k:'unit',l:'งบแพ็กเกจต่อชิ้น (บาท)',h:'เช่น 8',t:1},
+ {k:'tools',l:'อุปกรณ์ที่มี',h:'เช่น สมาร์ตโฟน เครื่องซีลถุง',t:1},
+ {k:'personality',l:'อยากให้แบรนด์ดูเป็นแบบไหน',h:'เช่น อบอุ่น ทันสมัย เป็นธรรมชาติ',t:1}
+];
+const EX={product:'ถั่วลายเสือคั่ว',community:'จ.แม่ฮ่องสอน',maker:'กลุ่มเกษตรกรผู้ปลูกถั่วในชุมชน (สมมติ)',customer:'นักท่องเที่ยวที่ซื้อเป็นของฝาก',facts:'ใช้ถั่วลายเสือที่ปลูกในพื้นที่ คัดเมล็ดด้วยมือ คั่วด้วยกระทะ ขายถุงขนาดเดียว',wisdom:'การคัดเมล็ดและคั่วแบบดั้งเดิม',problem:'ถุงใหญ่ไม่สะดวกพกพาและแบ่งกิน ถุงบอกแค่ชื่อสินค้า ลูกค้าไม่รู้ที่มา',size:'ถุงพลาสติกใส 500 กรัม',channel:'ร้านของฝากและเพจ Facebook',budget:'5,000',unit:'8',tools:'สมาร์ตโฟน เครื่องซีลถุง',personality:'อบอุ่น ทันสมัย เป็นธรรมชาติ'};
+let D=store.get('data',{});
+const val=k=>(D[k]||'').trim();
+
+$('#form').innerHTML=F.map(f=>`<div class="${f.full?'full':''}"><label for="f-${f.k}">${f.l}${f.s?`<small>${f.s}</small>`:''}</label>${f.t===2?`<textarea id="f-${f.k}" data-k="${f.k}" placeholder="${f.h}"></textarea>`:`<input type="text" id="f-${f.k}" data-k="${f.k}" placeholder="${f.h}">`}</div>`).join('');
+const fillForm=()=>F.forEach(f=>{$('#f-'+f.k).value=D[f.k]||'';});
+fillForm();
+let st;
+$('#form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;store.set('data',D);renderPrompts();prefillWs();clearTimeout(st);$('#savedMsg').textContent='บันทึกแล้ว ✓';st=setTimeout(()=>$('#savedMsg').textContent='',1600);});
+$('#exBtn').onclick=()=>{D={...EX};store.set('data',D);fillForm();renderPrompts();prefillWs(true);toast('ใส่ตัวอย่างแล้ว ลองเลื่อนลงไปดูคำสั่ง AI');};
+
+/* ---------- คำสั่ง AI 6 ข้อ (จากสไลด์) ---------- */
+const join=(...ks)=>ks.map(val).filter(Boolean).join(' / ');
+const P=[
+ {n:1,t:'วิเคราะห์สินค้า',ws:'ใบงาน 1',parts:()=>['คุณเป็นที่ปรึกษา OTOP วิเคราะห์ ',['สินค้า',val('product')],' จาก ',['ชุมชน',val('community')],' ข้อมูลจริงคือ ',['วัตถุดิบ/วิธีทำ/จุดเด่น',val('facts')],' ลูกค้าคือ ',['กลุ่มลูกค้า',val('customer')],' ปัญหาคือ ',['ปัญหา',val('problem')],' สรุปจุดแข็ง ข้อจำกัด และโอกาส 3 ข้อ แยกข้อเท็จจริงกับข้อเสนอ ถ้าข้อมูลไม่พอให้ถาม ห้ามแต่งประวัติ']},
+ {n:2,t:'ออกแบบนวัตกรรม',ws:'ใบงาน 2',parts:()=>['คุณเป็นนักพัฒนาผลิตภัณฑ์ เสนอแนวคิดพัฒนา ',['สินค้า',val('product')],' 3 แบบ สำหรับ ',['ลูกค้า',val('customer')],' โดยรักษา ',['ภูมิปัญญา',val('wisdom')],' ใช้งบ ',['งบประมาณ',val('budget')?val('budget')+' บาท':''],' และอุปกรณ์ ',['ที่มี',val('tools')],' แสดงคุณค่าใหม่ ความเป็นไปได้ ต้นทุนที่ต้องเก็บข้อมูล และวิธีทดลอง ไม่รับรองผลยอดขาย']},
+ {n:3,t:'ออกแบบบรรจุภัณฑ์',ws:'ใบงาน 2',parts:()=>['คุณเป็นนักออกแบบบรรจุภัณฑ์ เสนอ 3 แนวคิดให้ ',['สินค้า/ขนาด',join('product','size')],' สำหรับ ',['ลูกค้า/ช่องทางขาย',join('customer','channel')],' ปัญหาคือ ',['ปัญหา',val('problem')],' งบต่อชิ้น ',['บาท',val('unit')?val('unit')+' บาท':''],' อธิบายวัสดุ รูปทรง สี ข้อดี ข้อจำกัด และการทดสอบ แสดงข้อความฉลากเป็นช่องข้อมูลจริง ห้ามสร้างเลขรับรองหรืออายุสินค้า']},
+ {n:4,t:'สร้างเรื่องเล่า (Storytelling)',ws:'ใบงาน 3',parts:()=>['คุณเป็นนักเล่าเรื่อง เขียนเรื่องเล่า ',['สินค้า',val('product')],' 100–150 คำ จากข้อมูลจริง ',['ผู้ผลิต/ชุมชน/วิธีทำ/คุณค่า',join('maker','community','facts','wisdom')],' สำหรับ ',['ลูกค้า',val('customer')],' น้ำเสียงอบอุ่น โครงเรื่อง ที่มา ผู้คน ภูมิปัญญา การพัฒนา คุณค่า และคำเชิญชวน ห้ามแต่งรางวัล ประวัติ หรือสรรพคุณ ข้อมูลที่ขาดให้ใส่ [ต้องตรวจสอบ]']},
+ {n:5,t:'สร้างแบรนด์',ws:'ใบงาน 3',parts:()=>['คุณเป็นที่ปรึกษาแบรนด์ เสนอชื่อแบรนด์ ',['สินค้า',val('product')],' 5 ชื่อ สำหรับ ',['ลูกค้า',val('customer')],' จุดเด่นจริง ',['จุดเด่น',val('facts')],' บุคลิก ',['บุคลิก',val('personality')],' ให้เหตุผล สโลแกน และแนวทางสีของแต่ละชื่อ หลีกเลี่ยงการอ้างสิทธิในลายชุมชน และระบุว่าต้องตรวจสอบชื่อซ้ำก่อนใช้']},
+ {n:6,t:'สร้างคอนเทนต์ 7 วัน',ws:'ใบงาน 3',parts:()=>['คุณเป็นผู้ช่วยทำคอนเทนต์ จัดแผน 7 วันให้ ',['สินค้า',val('product')],' สำหรับ ',['ลูกค้า',val('customer')],' ใช้ข้อมูลจริง ',['รายละเอียด',join('facts','wisdom','channel')],' ส่งตารางวัน หัวข้อ ภาพที่ต้องถ่าย และคำชวนสั่งซื้อ พร้อมแคปชัน Facebook 1 โพสต์และสคริปต์วิดีโอ 30 วินาที ห้ามแต่งรีวิว ราคา โปรโมชัน หรือยอดขาย']}
+];
+const pText=p=>p.parts().map(x=>typeof x==='string'?x:(x[1]||`[${x[0]}]`)).join('');
+const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
+const pMissing=p=>p.parts().filter(x=>typeof x!=='string'&&!x[1]).map(x=>x[0]);
+function renderPrompts(){
+ $$('[data-prompt]').forEach(el=>{
+  const p=P[+el.dataset.prompt-1];const miss=pMissing(p);
+  el.innerHTML=`<div class="prompt"><div class="ph"><span class="pn">คำสั่งที่ ${p.n}</span><span class="pt">${p.t}</span><span class="use">ใช้กับ${p.ws}</span></div>
+   <div class="body">${pHtml(p)}</div>
+   <div class="acts noprint"><button class="big-btn" type="button" data-copy="${p.n}">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div>
+   ${miss.length?`<p class="gap">ช่องสีแดงยังไม่มีข้อมูล: ${miss.map(esc).join(', ')} · <a href="#mine">ไปกรอกข้อมูลสินค้า</a> หรือคัดลอกไปแล้วพิมพ์แก้ใน AI ก็ได้</p>`:'<p class="small">ข้อความสีเหลืองมาจากข้อมูลสินค้าของท่าน</p>'}</div>`;
+ });
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(pText(P[+b.dataset.copy-1]),'คัดลอกแล้ว ✓ เปิด ChatGPT หรือ Gemini แล้ววาง (กดค้างที่ช่องพิมพ์ แล้วเลือก “วาง”)');});
+
+/* ---------- คัดลอก + แจ้งเตือน ---------- */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800);}
+async function copy(text,msg){
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true;}catch(err){
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(e2){ok=false;}
+ }
+ toast(ok?msg:'คัดลอกไม่สำเร็จ ให้กดค้างที่ข้อความแล้วเลือกคัดลอกเอง');
+}
+
+/* ---------- เช็กลิสต์ ---------- */
+checklist($('#pack6'),['<b>ปกป้อง</b> กันกระแทก ความชื้น แสง อากาศ','<b>รักษาคุณภาพ</b> วัสดุเหมาะกับสินค้า','<b>สะดวก</b> เปิด ปิด ถือ ใช้ เก็บง่าย','<b>ให้ข้อมูล</b> ชื่อ วิธีใช้ คำเตือน','<b>สื่อสารแบรนด์</b> สี ภาพ ตัวอักษร','<b>ช่วยขาย</b> วางขาย ถ่ายรูป จัดส่งได้ดี'],{key:'pack6',done:'ครบ 6 หน้าที่แล้ว ✓'});
+checklist($('#label8'),['ชื่ออาหาร','ปริมาณสุทธิ','ส่วนประกอบ','สารก่อภูมิแพ้','ชื่อและที่อยู่ผู้ผลิต','วันที่ผลิต / หมดอายุ','วิธีเก็บรักษา','เลขสารบบอาหาร (ตามเงื่อนไข)'],{key:'label8',done:'ครบ 8 ข้อแล้ว ✓ อย่าลืมตรวจกฎหมายฉบับล่าสุด'});
+checklist($('#ethic7'),['ตรวจข้อมูลทุกครั้ง','ไม่อ้างสรรพคุณที่ไม่มีหลักฐาน','ไม่สร้างเลข อย. ตรา GI หรือตรารับรองเอง','ไม่ใช้ภาพที่ทำให้เข้าใจผิด','เคารพลิขสิทธิ์และภูมิปัญญา','คุ้มครองข้อมูลส่วนบุคคล','ตรวจแบบก่อนสั่งผลิต'],{key:'ethic7',done:'พร้อมใช้คำตอบจาก AI อย่างรับผิดชอบ ✓'});
+checklist($('#w3chk'),['ข้อมูลเป็นความจริง','ภาพตรงกับสินค้าจริง','มีสิทธิ์ใช้ภาพ ลาย และชื่อนี้'],{key:'w3chk',done:'ตรวจครบแล้ว ✓'});
+
+/* ---------- ใบงาน ---------- */
+const WS={
+ w1:[{k:'name',l:'ชื่อกลุ่ม / สินค้า / ชุมชน',auto:()=>join('maker','product','community')},
+     {k:'strength',l:'จุดเด่นและภูมิปัญญา',s:'เอาจากคำตอบคำสั่งที่ 1 ส่วน “จุดแข็ง”',auto:()=>join('facts','wisdom')},
+     {k:'evidence',l:'หลักฐานหรือผู้ยืนยัน',s:'ใครหรืออะไรยืนยันข้อมูลนี้ได้ เช่น ผู้รู้ในชุมชน เอกสาร ผลตรวจ'},
+     {k:'problem',l:'ปัญหาปัจจุบัน',auto:()=>val('problem')},
+     {k:'customer',l:'กลุ่มลูกค้า',auto:()=>val('customer')},
+     {k:'goal',l:'โจทย์พัฒนา 1 ประโยค',s:'เช่น “ทำซองเล็กพกพาง่าย บอกที่มาของถั่ว ให้นักท่องเที่ยวซื้อเป็นของฝาก”'}],
+ w2:[{k:'ideas',l:'แนวคิดสินค้า 3 ทางเลือก',s:'สรุปจากคำตอบคำสั่งที่ 2'},
+     {k:'chosen',l:'แนวคิดที่เลือก และเหตุผล'},
+     {k:'customer',l:'ลูกค้า',auto:()=>val('customer')},
+     {k:'material',l:'วัสดุ / ขนาด / งบต่อชิ้น',s:'สรุปจากคำตอบคำสั่งที่ 3',auto:()=>val('unit')?`งบต่อชิ้น ${val('unit')} บาท`:''},
+     {k:'sketch',l:'อธิบายภาพร่างต้นแบบ',s:'วาดบนกระดาษ แล้วเขียนว่ารูปทรง สี ข้อความอยู่ตรงไหน'},
+     {k:'tests',l:'การทดสอบที่ต้องทำ 2 ข้อ',s:'เช่น ทดสอบรอยซีล 1 สัปดาห์, ถามลูกค้า 5 คนว่าพกง่ายไหม'}],
+ w3:[{k:'brand',l:'ชื่อแบรนด์ / บุคลิก / ลูกค้า',s:'เลือกจากคำตอบคำสั่งที่ 5',auto:()=>join('personality','customer')},
+     {k:'facts',l:'ข้อเท็จจริงที่ยืนยันได้',auto:()=>val('facts')},
+     {k:'story',l:'เรื่องเล่า 100–150 คำ',s:'วางคำตอบคำสั่งที่ 4 แล้วแก้ให้ตรงความจริง ลบ [ต้องตรวจสอบ] เมื่อตรวจแล้ว',rows:7,count:1},
+     {k:'slogan',l:'สโลแกน / แคปชัน 1 โพสต์',s:'จากคำตอบคำสั่งที่ 5 และ 6'}],
+ w4:[{k:'product',l:'สินค้าและปัญหา / แนวคิดสินค้า',auto:()=>[ws('w1','goal'),ws('w2','chosen')].filter(Boolean).join('\n')},
+     {k:'pack',l:'บรรจุภัณฑ์และเรื่องเล่า',auto:()=>[ws('w2','material'),ws('w3','slogan')].filter(Boolean).join('\n')},
+     {k:'evidence',l:'หลักฐานที่ต้องเก็บ',auto:()=>[ws('w1','evidence'),ws('w2','tests')].filter(Boolean).join('\n')},
+     {k:'feedback',l:'ข้อเสนอแนะจากเพื่อน / สิ่งที่จะปรับ'}]
+};
+let W=store.get('ws',{});
+function ws(s,k){return ((W[s]||{})[k]||'').trim();}
+function renderWs(){
+ $$('[data-ws]').forEach(el=>{const s=el.dataset.ws;el.innerHTML=WS[s].map(f=>`<div class="f"><label for="${s}-${f.k}">${f.l}${f.s?`<small>${f.s}</small>`:''}</label><textarea id="${s}-${f.k}" data-s="${s}" data-k="${f.k}" rows="${f.rows||3}"></textarea>${f.count?`<div class="count" id="${s}-${f.k}-c"></div>`:''}</div>`).join('');});
+ Object.keys(WS).forEach(s=>WS[s].forEach(f=>{$('#'+s+'-'+f.k).value=ws(s,f.k);}));
+ countStory();
+}
+function prefillWs(force){
+ Object.keys(WS).forEach(s=>WS[s].forEach(f=>{if(!f.auto)return;const el=$('#'+s+'-'+f.k);if(!el)return;if(force||!el.value.trim()||el.dataset.auto==='1'){const v=f.auto();if(v||el.dataset.auto==='1'){el.value=v;el.dataset.auto='1';setW(s,f.k,v);}}}));
+ renderPitch();
+}
+function setW(s,k,v){W[s]=W[s]||{};W[s][k]=v;store.set('ws',W);}
+function countStory(){const el=$('#w3-story');const c=$('#w3-story-c');if(el&&c){const n=el.value.replace(/\s/g,'').length;c.textContent=n?`ประมาณ ${n} ตัวอักษร (100–150 คำ ภาษาไทยราว 300–600 ตัวอักษร)`:'';}}
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.s)return;t.dataset.auto='0';setW(t.dataset.s,t.dataset.k,t.value);if(t.dataset.k==='story')countStory();renderPitch();});
+
+/* แผน 30 วัน */
+const PC=['งาน','ผู้รับผิดชอบ','วันเสร็จ','งบ (บาท)','ตัวชี้วัด'];
+let PL=store.get('plan',[['ทดสอบซองใหม่กับลูกค้าจริง 5 คน','','','',''],['','','','',''],['','','','','']]);
+$('#plan').innerHTML=`<tr>${PC.map(c=>`<th>${c}</th>`).join('')}</tr>`+PL.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input type="text" aria-label="${PC[j]} แถว ${i+1}" data-r="${i}" data-c="${j}" value="${esc(v)}"></td>`).join('')}</tr>`).join('');
+$('#plan').addEventListener('input',e=>{const t=e.target;PL[+t.dataset.r][+t.dataset.c]=t.value;store.set('plan',PL);renderPitch();});
+
+/* สคริปต์นำเสนอ */
+function pitchText(){
+ const L=(h,v)=>v?`${h}\n${v}\n`:'';
+ const plan=PL.filter(r=>r[0].trim()).map(r=>`- ${r[0]}${r[1]?` (${r[1]})`:''}${r[2]?` เสร็จ ${r[2]}`:''}${r[4]?` วัดผล: ${r[4]}`:''}`).join('\n');
+ const out=[
+  L('1. เราคือใคร',ws('w1','name')||val('product')),
+  L('2. ลูกค้าและปัญหา',[ws('w1','customer'),ws('w1','problem')].filter(Boolean).join(' · ')),
+  L('3. จุดเด่นและภูมิปัญญา',ws('w1','strength')),
+  L('4. แนวคิดที่จะพัฒนา',ws('w4','product')||ws('w2','chosen')),
+  L('5. บรรจุภัณฑ์และเรื่องเล่า',[ws('w4','pack'),ws('w3','story')].filter(Boolean).join('\n')),
+  L('6. หลักฐานที่จะเก็บ',ws('w4','evidence')),
+  L('7. แผน 30 วัน',plan)
+ ].filter(Boolean).join('\n');
+ return out||'ยังไม่มีข้อมูล เริ่มกรอกที่ “ข้อมูลสินค้าของท่าน” และใบงาน 1–4 แล้วสคริปต์จะขึ้นที่นี่เอง';
+}
+function renderPitch(){$('#pitchText').textContent=pitchText();}
+function allText(){
+ const parts=['ข้อมูลสินค้า',...F.filter(f=>val(f.k)).map(f=>`${f.l}: ${val(f.k)}`),''];
+ const names={w1:'ใบงาน 1 วิเคราะห์ผลิตภัณฑ์',w2:'ใบงาน 2 ออกแบบสินค้าและบรรจุภัณฑ์',w3:'ใบงาน 3 สร้างแบรนด์และเรื่องเล่า',w4:'ใบงาน 4 นำเสนอและวางแผน'};
+ Object.keys(WS).forEach(s=>{parts.push(names[s]);WS[s].forEach(f=>parts.push(`${f.l}: ${ws(s,f.k)||'-'}`));parts.push('');});
+ parts.push('แผน 30 วัน');PL.filter(r=>r.some(v=>v.trim())).forEach(r=>parts.push(PC.map((c,j)=>`${c}: ${r[j]||'-'}`).join(' | ')));
+ parts.push('',`คะแนนประเมินตัวเอง: ${score()}/20`);
+ return parts.join('\n');
+}
+$('#copyPitch').onclick=()=>copy(pitchText(),'คัดลอกสคริปต์แล้ว ✓');
+$('#copyAll').onclick=()=>copy(allText(),'คัดลอกใบงานทั้งหมดแล้ว ✓ วางใน LINE หรืออีเมลส่งวิทยากรได้');
+$('#printBtn').onclick=()=>{try{window.print();}catch(err){toast('เครื่องนี้พิมพ์จากหน้าเว็บไม่ได้ ใช้ปุ่มคัดลอกแทน');}};
+
+/* ประเมิน 5 ด้าน */
+const RB=['โจทย์ลูกค้าชัด','คุณค่าและภูมิปัญญา','แพ็กเกจเหมาะสม','เรื่องเล่าถูกต้อง','แผนทดลองเป็นไปได้'];
+let R=store.get('rubric',[null,null,null,null,null]);
+const score=()=>R.reduce((a,b)=>a+(b||0),0);
+$('#rubric').innerHTML=RB.map((r,i)=>`<div class="row"><h3>${r}</h3><div class="score" role="group" aria-label="${r}">${[0,1,2,3,4].map(v=>`<button type="button" data-i="${i}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('');
+function renderScore(){
+ $$('#rubric button').forEach(b=>{const on=R[+b.dataset.i]===+b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ const s=score(),done=R.every(v=>v!=null);
+ $('#total').textContent=`${s}/20`;
+ $('#pass').textContent=!done?`ให้คะแนนอีก ${R.filter(v=>v==null).length} ด้าน`:s>=14?'ผ่านเกณฑ์ ✓':'ยังไม่ถึง 14 คะแนน ลองปรับด้านที่ได้ต่ำ';
+ $('#pass').style.color=done&&s>=14?'var(--c2)':'var(--c4)';
+}
+$('#rubric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R[+b.dataset.i]=+b.dataset.v;store.set('rubric',R);renderScore();});
+
+/* ล้างข้อมูล */
+let clrArm=false;
+$('#clrBtn').onclick=()=>{
+ if(!clrArm){clrArm=true;$('#clrBtn').textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
+ clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';
+ D={};W={};R=[null,null,null,null,null];PL=[['','','','',''],['','','','',''],['','','','','']];
+ ['data','ws','rubric','plan','pack6','label8','ethic7','w3chk'].forEach(k=>store.remove(k));
+ location.reload();
+};
+
+/* ปุ่มขยายตัวอักษร */
+const big=store.get('big',false);
+document.documentElement.classList.toggle('big',big);
+
+renderPrompts();renderWs();prefillWs();renderScore();renderPitch();
+Lesson.init();
+const fb=document.createElement('button');fb.id='fontBtn';fb.type='button';fb.textContent='ก+';fb.setAttribute('aria-label','ขยายตัวอักษร');fb.setAttribute('aria-pressed',String(big));
+fb.onclick=()=>{const on=!document.documentElement.classList.contains('big');document.documentElement.classList.toggle('big',on);fb.setAttribute('aria-pressed',String(on));store.set('big',on);};
+$('#top').appendChild(fb);
+}
+</script>
+</body>
+</html>

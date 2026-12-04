@@ -134,10 +134,44 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 .pitch{white-space:pre-wrap;background:var(--panel);border-radius:14px;padding:18px;color:var(--text);font-size:.95em}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#16171c;color:#fff;padding:14px 22px;border-radius:14px;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+
+/* ตัวเลือกชุดพื้นเมือง */
+.pick{margin-bottom:16px}
+.pick h3{margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:inherit;font-size:19px;min-height:54px;padding:8px 18px;border-radius:14px;border:2px solid #9a9dab;background:#fff;color:var(--text);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700}
+.opts button:focus-visible,.fix button:focus-visible{outline:4px solid #e0a800;outline-offset:2px}
+.fix{display:grid;gap:10px;margin-top:10px}
+.fix button{font:inherit;font-size:19px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:2px dashed var(--c1);background:#f6f4ff;color:var(--text);cursor:pointer}
 @media print{#top,#prog,#nextbtn,.noprint,.toast{display:none!important}.sec{padding:20px 0;border:0;break-inside:auto}body{font-size:14px}.prompt,.ws{break-inside:avoid}}
 </style>
 </head>
 <body data-course="OTOP–KBO แม่ฮ่องสอน" data-title="ยกระดับ OTOP ด้วย AI" data-store="otopkbo">
+
+<!-- ========== สร้างภาพตัวเองในชุดพื้นเมือง ========== -->
+<section class="sec" id="dress" data-nav="ภาพชุดพื้นเมือง">
+<div class="wrap">
+  <div class="kicker">กิจกรรมในห้อง · สร้างภาพตัวเองด้วย AI</div>
+  <h2>ภาพตัวเองในชุดพื้นเมืองแม่ฮ่องสอน</h2>
+  <div class="how" style="margin-top:18px">
+    <div><b>เปิด ChatGPT หรือ Gemini</b> แล้วแนบรูปหน้าตรงของตัวเอง 1 รูป</div>
+    <div><b>แตะเลือก</b> ชุด ท่าทาง ฉากหลัง แสง และแบบภาพ ด้านล่าง</div>
+    <div><b>กด “คัดลอกคำสั่ง”</b> แล้ววางในช่องพิมพ์ กดส่ง</div>
+    <div><b>ยังไม่ตรง?</b> พิมพ์บอกต่อสั้น ๆ ตามตัวอย่างท้ายหัวข้อนี้</div>
+  </div>
+  <div id="dressPick" style="margin-top:24px"></div>
+  <div class="prompt">
+    <div class="ph"><span class="pn">คำสั่งภาพ</span><span class="pt">ตัวเองในชุดพื้นเมือง</span></div>
+    <div class="body" id="dressBody"></div>
+    <div class="acts noprint"><button class="big-btn" type="button" id="dressCopy">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div>
+    <p class="small">ข้อความสีเหลืองคือสิ่งที่ท่านเลือก แตะตัวเลือกด้านบนเพื่อเปลี่ยนได้ทุกเมื่อ</p>
+  </div>
+  <h3 style="margin-top:26px">ถ้าภาพยังไม่ตรง พิมพ์ต่อได้เลย (แตะเพื่อคัดลอก)</h3>
+  <div class="fix" id="dressFix"></div>
+  <div class="tip warn"><span>⚠️</span><p>AI อาจวาด<b>ลายผ้า สี หรือเครื่องประดับไม่ตรงของจริง</b> ถ้าจะใช้ในงานจริงหรือแบรนด์สินค้า ให้คนในชุมชนหรือเจ้าของวัฒนธรรมช่วยดูก่อน และใช้<b>รูปของตัวเองเท่านั้น</b></p></div>
+</div>
+</section>
 
 <!-- ========== เริ่ม ========== -->
 <section class="sec" id="start" data-nav="เริ่ม">
@@ -507,6 +541,29 @@ async function copy(text,msg){
  toast(ok?msg:'คัดลอกไม่สำเร็จ ให้กดค้างที่ข้อความแล้วเลือกคัดลอกเอง');
 }
 
+
+/* ---------- คำสั่งภาพชุดพื้นเมือง ---------- */
+const DR=[
+ {k:'dress',l:'ชุด',o:['ชุดไทใหญ่','ชุดปกาเกอะญอ (กะเหรี่ยง)','ชุดม้ง','ชุดลีซู','ชุดลาหู่']},
+ {k:'pose',l:'ท่าทาง',o:['ยืนยิ้มเต็มตัว','ครึ่งตัวมองกล้อง','นั่งทอผ้า','ถือสินค้า OTOP ของตัวเอง']},
+ {k:'bg',l:'ฉากหลัง',o:['วัดจองคำ จองกลาง ริมหนองจองคำ','ทุ่งบัวตอง','หมอกบนดอย','ตลาดชุมชน','พื้นสีเรียบสตูดิโอ']},
+ {k:'light',l:'แสง',o:['แสงเช้าธรรมชาติ','แสงเย็นสีทอง','แสงสตูดิโอนุ่ม']},
+ {k:'style',l:'แบบภาพ',o:['ภาพถ่ายสมจริง','ภาพวาดสีน้ำ','การ์ตูนน่ารักสไตล์ 3D']}
+];
+let DS=store.get('dress',{});
+DR.forEach(g=>{if(!g.o.includes(DS[g.k]))DS[g.k]=g.o[0];});
+$('#dressPick').innerHTML=DR.map(g=>`<div class="pick"><h3>${g.l}</h3><div class="opts" role="group" aria-label="${g.l}">${g.o.map(o=>`<button type="button" data-g="${g.k}" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('');
+const dParts=()=>['ใช้ใบหน้าจากรูปที่แนบให้เหมือนเดิมทุกอย่าง (หน้า สีผิว ทรงผม อายุ)\nให้คนในรูปสวมชุดพื้นเมือง ',DS.dress,' ของจังหวัดแม่ฮ่องสอน แบบสุภาพและถูกต้องตามวัฒนธรรม\nท่าทาง: ',DS.pose,'\nฉากหลัง: ',DS.bg,'\nแสง: ',DS.light,'\nแบบภาพ: ',DS.style,' แนวตั้ง 4:5\nไม่ใส่ตัวหนังสือในภาพ ไม่แต่งหน้าเกินจริง ไม่ทำให้ผอมหรือเปลี่ยนรูปร่าง'];
+function renderDress(){
+ $$('#dressPick button').forEach(b=>b.setAttribute('aria-pressed',String(DS[b.dataset.g]===b.dataset.o)));
+ $('#dressBody').innerHTML=dParts().map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x).replace(/\n/g,'<br>')).join('');
+}
+$('#dressPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;DS[b.dataset.g]=b.dataset.o;store.set('dress',DS);renderDress();});
+$('#dressCopy').onclick=()=>copy(dParts().join(''),'คัดลอกแล้ว ✓ อย่าลืมแนบรูปหน้าตรงของตัวเอง แล้ววางคำสั่งนี้');
+const FX=['หน้ายังไม่เหมือน ใช้หน้าจากรูปที่แนบให้ชัดกว่านี้','เปลี่ยนเป็นแนวนอน 16:9','ลวดลายผ้าเรียบลงหน่อย สีไม่ฉูดฉาด','ขอแบบยิ้มกว้างขึ้น ดูเป็นธรรมชาติ'];
+$('#dressFix').innerHTML=FX.map(f=>`<button type="button" data-fx="${esc(f)}">“${esc(f)}”</button>`).join('');
+$('#dressFix').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b.dataset.fx,'คัดลอกแล้ว ✓ วางต่อท้ายในแชตเดิม');});
+renderDress();
 /* ---------- เช็กลิสต์ ---------- */
 checklist($('#pack6'),['<b>ปกป้อง</b> กันกระแทก ความชื้น แสง อากาศ','<b>รักษาคุณภาพ</b> วัสดุเหมาะกับสินค้า','<b>สะดวก</b> เปิด ปิด ถือ ใช้ เก็บง่าย','<b>ให้ข้อมูล</b> ชื่อ วิธีใช้ คำเตือน','<b>สื่อสารแบรนด์</b> สี ภาพ ตัวอักษร','<b>ช่วยขาย</b> วางขาย ถ่ายรูป จัดส่งได้ดี'],{key:'pack6',done:'ครบ 6 หน้าที่แล้ว ✓'});
 checklist($('#label8'),['ชื่ออาหาร','ปริมาณสุทธิ','ส่วนประกอบ','สารก่อภูมิแพ้','ชื่อและที่อยู่ผู้ผลิต','วันที่ผลิต / หมดอายุ','วิธีเก็บรักษา','เลขสารบบอาหาร (ตามเงื่อนไข)'],{key:'label8',done:'ครบ 8 ข้อแล้ว ✓ อย่าลืมตรวจกฎหมายฉบับล่าสุด'});
@@ -605,7 +662,7 @@ $('#clrBtn').onclick=()=>{
  if(!clrArm){clrArm=true;$('#clrBtn').textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
  clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';
  D={};W={};R=[null,null,null,null,null];PL=[['','','','',''],['','','','',''],['','','','','']];
- ['data','ws','rubric','plan','pack6','label8','ethic7','w3chk'].forEach(k=>store.remove(k));
+ ['data','ws','rubric','plan','pack6','label8','ethic7','w3chk','dress'].forEach(k=>store.remove(k));
  location.reload();
 };
 

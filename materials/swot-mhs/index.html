@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWOT ส่งเสริมการท่องเที่ยว · แม่ฮ่องสอนตอนล่าง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/lesson.css">
+<style>
+/* โครงเดียวกับหน้า OTOP–KBO: สำหรับผู้ใหญ่ที่ไม่คล่องเทคโนโลยี ตัวใหญ่ คอนทราสต์สูง ปุ่มใหญ่ อ่านไล่ลงไปได้เลย */
+:root{
+  --bg:#ffffff;--panel:#f3f4f9;--panel2:#e8eaf3;--line:#cfd2df;
+  --text:#16171c;--muted:#33353f;--dim:#4a4d59;
+  --c1:#5a46d6;--c2:#0b7a7f;--c3:#9a5a00;--c4:#b8321f;--c5:#2f5fd0;
+  --grad:linear-gradient(135deg,#2f5fd0 0%,#5a46d6 60%,#8a4fd0 100%);
+  --hl:#fff1b8;
+}
+body{font-size:20px;line-height:1.75;background:var(--bg);color:var(--text)}
+html.big body{font-size:23px}
+p{font-size:1em;color:var(--muted)}
+.lead{font-size:1.08em;max-width:820px;color:var(--text)}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.15}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:1.1em}
+.small{font-size:.86em;color:var(--dim)}
+.kicker{font-size:.8em;color:var(--c1)}
+.sec{min-height:auto;padding:110px 0 70px;border-top:6px solid var(--panel)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.95em}
+#top{background:rgba(255,255,255,.96);border-bottom:2px solid var(--line);height:64px}
+#top .brand{font-size:17px;color:var(--text)}
+#prog{top:64px;height:5px}
+#navlinks a{font-size:16px;color:var(--muted)}
+#navlinks a.on{color:#fff;background:var(--c1)}
+#menuBtn{background:var(--c1);border:0;color:#fff;font-size:17px;min-height:46px;padding:6px 16px;border-radius:12px}
+#fontBtn{flex:none;margin-left:8px;background:#fff;border:2px solid var(--line);color:var(--text);font-family:Prompt;font-weight:700;font-size:17px;border-radius:12px;min-height:46px;padding:4px 14px;cursor:pointer}
+#fontBtn[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+#nextbtn{font-size:19px;padding:15px 24px;border-radius:16px;box-shadow:0 10px 28px rgba(90,70,214,.35)}
+@media(max-width:860px){
+  #navlinks{top:64px;background:#fff;border-bottom:2px solid var(--line);max-height:calc(100vh - 64px)}
+  #navlinks a{font-size:19px;padding:14px 16px;color:var(--text)}
+  #nextbtn{width:auto;height:auto;border-radius:16px;padding:13px 18px;font-size:18px}
+  #nextbtn::after,#nextbtn.top::after{content:none}
+  .sec{padding:92px 0 54px}
+  p{font-size:1em}
+}
+.tip{background:#fff8e6;border:2px solid #f0d58a;border-left:8px solid #e0a800;border-radius:16px}
+.tip p{color:var(--text);font-size:1em}
+.warn{background:#fdecea;border-color:#f2b8b0;border-left-color:var(--c4)}
+.chk{background:#fff;border:2px solid var(--line);font-size:1em;min-height:60px;color:var(--text)}
+.chk .cb{width:32px;height:32px;border-color:#8a8d99}
+.chk.on{border-color:var(--c2);background:#eef8f8}
+.chk.on .cb{background:var(--c2);border-color:var(--c2)}
+.chk.on .cb::after{font-size:18px}
+.track{background:#e3e5ee;height:14px}
+.chkdone{color:var(--c2)}
+ul.clean li{font-size:1em;color:var(--text)}
+.agenda a{background:var(--panel);border:2px solid var(--line)}
+.agenda .n{color:var(--c1)}
+.agenda p{font-size:.85em}
+footer{background:var(--panel)}
+footer a{color:var(--c1)}
+
+/* ขั้นตอนการใช้หน้านี้ */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:h}
+.how div{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px;font-size:.95em;color:var(--text)}
+.how div::before{counter-increment:h;content:counter(h);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--c1);color:#fff;font-family:Prompt;font-weight:700;font-size:22px;margin-bottom:8px}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* แบบฟอร์มข้อมูลสินค้า */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 22px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:700;color:var(--text);font-size:1em;margin-bottom:6px}
+.form label small{display:block;font-weight:400;color:var(--dim);font-size:.82em}
+input[type=text],textarea{background:#fff;border:2px solid #9a9dab;border-radius:14px;color:var(--text);font-size:20px;padding:12px 14px;min-height:56px;line-height:1.6}
+html.big input[type=text],html.big textarea{font-size:22px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4px rgba(90,70,214,.18)}
+::placeholder{color:#80838f}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}}
+.formbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.big-btn{font-family:Prompt,"Noto Sans Thai";font-weight:600;font-size:19px;min-height:58px;padding:10px 22px;border-radius:16px;border:2px solid var(--c1);background:var(--c1);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.big-btn.ghost{background:#fff;color:var(--c1)}
+.big-btn.green{background:var(--c2);border-color:var(--c2)}
+.big-btn:focus-visible{outline:4px solid #e0a800;outline-offset:3px}
+.saved{color:var(--c2);font-weight:600;font-size:.9em}
+
+/* การ์ดคำสั่ง AI */
+.prompt{background:#fff;border:3px solid var(--c1);border-radius:20px;padding:22px;margin-top:26px}
+.prompt .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.prompt .pn{font-family:Prompt;font-weight:700;background:var(--c1);color:#fff;border-radius:12px;padding:4px 14px;font-size:.9em;white-space:nowrap}
+.prompt .pt{font-family:Prompt;font-weight:700;font-size:1.05em;color:var(--text)}
+.prompt .use{font-size:.82em;color:var(--dim)}
+.prompt .body{background:var(--panel);border-radius:14px;padding:16px 18px;color:var(--text);font-size:1em;line-height:1.85}
+.prompt .body mark{background:var(--hl);color:var(--text);padding:0 4px;border-radius:5px;font-weight:600}
+.prompt .body .miss{background:#fde2de;color:var(--c4);padding:0 4px;border-radius:5px;font-weight:700}
+.prompt .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.prompt .msg{font-weight:700;color:var(--c2);font-size:.95em}
+.prompt .gap{font-size:.85em;color:var(--c4)}
+
+/* ตาราง */
+.tbl{width:100%;border-collapse:collapse;font-size:.95em;background:#fff;border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{border:2px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel2);font-family:Prompt;font-weight:600}
+.scroll{overflow-x:auto}
+
+/* ลำดับขั้น */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.flow span{flex:1 1 150px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;color:var(--text);position:relative}
+.flow span b{display:block;font-family:Prompt;color:var(--c1);font-size:1.2em}
+
+/* ใบงาน */
+.ws{background:#fff;border:3px solid var(--c2);border-radius:22px;padding:26px;margin-top:10px}
+.ws-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:14px}
+.ws-head .time{background:var(--c2);color:#fff;border-radius:12px;padding:3px 14px;font-weight:700;font-size:.9em;white-space:nowrap}
+.ws .f{margin-top:18px}
+.ws .f label{display:block;font-weight:700;color:var(--text);margin-bottom:6px}
+.ws .f label small{font-weight:400;color:var(--dim);font-size:.82em;display:block}
+.ws .count{font-size:.82em;color:var(--dim);margin-top:4px}
+.plan input[type=text]{min-height:50px;font-size:18px;padding:8px 10px}
+.plan td{padding:6px}
+.rubric{display:grid;gap:14px}
+.rubric .row{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.rubric .row h3{margin-bottom:8px}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px}
+.score button{min-width:0;min-height:54px;border-radius:14px;border:2px solid #9a9dab;background:#fff;font-family:Prompt;font-weight:700;font-size:20px;color:var(--text);cursor:pointer}
+.score button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.total{font-family:Prompt;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--c1)}
+.pitch{white-space:pre-wrap;background:var(--panel);border-radius:14px;padding:18px;color:var(--text);font-size:.95em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#16171c;color:#fff;padding:14px 22px;border-radius:14px;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+/* SWOT 2x2 */
+.swot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.swot .q{border-radius:18px;padding:18px 20px;border:2px solid var(--line);background:var(--panel)}
+.swot .q h3{font-family:Prompt;margin-bottom:6px}
+.swot .s{background:#e9f6ef;border-color:#9fd3b4}.swot .s h3{color:#17693d}
+.swot .w{background:#fdf1e4;border-color:#efc28e}.swot .w h3{color:#9a5a00}
+.swot .o{background:#e8f0fd;border-color:#a9c2ef}.swot .o h3{color:#2f5fd0}
+.swot .t{background:#fdecea;border-color:#f2b8b0}.swot .t h3{color:var(--c4)}
+@media(max-width:620px){.swot{grid-template-columns:minmax(0,1fr)}}
+
+/* ขั้นตอน */
+.step-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
+.step-num{font-family:Prompt;font-weight:800;background:var(--grad);color:#fff;border-radius:16px;padding:4px 16px;font-size:1.05em}
+.step .f{margin-top:18px}
+.step .f label,.ws .f label{display:block;font-weight:700;color:var(--text);margin-bottom:6px}
+.step .f label small{display:block;font-weight:400;color:var(--dim);font-size:.82em}
+.step textarea{width:100%;min-height:150px}
+.step .f.S textarea{border-color:#9fd3b4}.step .f.W textarea{border-color:#efc28e}
+.step .f.O textarea{border-color:#a9c2ef}.step .f.T textarea{border-color:#f2b8b0}
+.step .done{color:var(--c2);font-weight:700;font-size:.9em}
+.wsbanner{margin-top:18px;background:#eef8f8;border:2px solid #9fd6d8;border-left:8px solid var(--c2);border-radius:16px;padding:14px 18px;color:var(--text)}
+.wsbanner.bad{background:#fdecea;border-color:#f2b8b0;border-left-color:var(--c4)}
+.progress{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.progress a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.92em}
+.progress a.ok{background:#eef8f8;border-color:#9fd6d8}
+.progress a.ok::before{content:"✓ ";color:var(--c2);font-weight:800}
+.progress a.no::before{content:"○ ";color:var(--dim)}
+.file{font-size:18px;margin-top:6px;max-width:100%}
+.consent{display:flex;gap:14px;align-items:flex-start;margin-top:22px;cursor:pointer;padding:14px 16px;border-radius:16px}
+.consent input{width:30px;height:30px;flex:none;margin-top:4px;accent-color:var(--c2)}
+.sendmsg{margin-top:16px;font-size:1em;font-weight:600}
+.sendmsg.ok{color:var(--c2)}.sendmsg.bad{color:var(--c4)}
+select{background:#fff;border:2px solid #9a9dab;border-radius:14px;color:var(--text);font-size:20px;padding:10px 12px;min-height:56px;width:100%;font-family:inherit}
+@media print{#top,#prog,#nextbtn,.noprint,.toast{display:none!important}.sec{padding:20px 0;border:0;break-inside:auto}body{font-size:14px}.prompt,.ws{break-inside:avoid}}
+</style>
+</head>
+<body data-course="SWOT แม่ฮ่องสอนตอนล่าง" data-title="ส่งเสริมการท่องเที่ยว" data-store="swotmhs">
+
+<!-- ========== เริ่ม ========== -->
+<section class="sec" id="start" data-nav="เริ่ม">
+<div class="wrap">
+  <div class="kicker">อบรมผู้ประกอบการ · แม่สะเรียง · แม่ลาน้อย · สบเมย</div>
+  <h1>รู้จักธุรกิจตัวเองด้วย <span class="grad">SWOT</span> แล้วต่อยอดการท่องเที่ยว</h1>
+  <div class="wsbanner" id="wsBanner" hidden></div>
+  <p class="lead" style="margin-top:16px">ใช้ AI (ChatGPT หรือ Gemini) ช่วยคิดทีละขั้น 8 ขั้น จบแล้วได้ใบงาน SWOT และแผน 30 วันของกิจการท่าน กดปุ่มเดียว<b>ส่งเป็น PDF เข้าระบบให้วิทยากร</b> ไม่ต้องส่งทาง LINE</p>
+  <h2 style="margin-top:36px;font-size:clamp(26px,3.4vw,34px)">วิธีใช้หน้านี้</h2>
+  <div class="how">
+    <div><b>กรอกข้อมูลกิจการ</b> ครั้งเดียว ระบบจำไว้ในเครื่องนี้</div>
+    <div><b>ทำทีละขั้น 1–8</b> กด “คัดลอกคำสั่ง” ไปวางใน ChatGPT หรือ Gemini</div>
+    <div><b>วางคำตอบ</b> ในช่องใต้คำสั่ง แล้วแก้ให้ตรงความจริง</div>
+    <div><b>กด “ส่งให้วิทยากร”</b> ท้ายหน้า ระบบทำ PDF และส่งให้เอง</div>
+  </div>
+  <div class="tip"><span>👓</span><p>ตัวหนังสือเล็กไป? กดปุ่ม <b>ก+</b> ที่แถบบนสุด · ปิดหน้าไปแล้วกลับมาเปิดในเครื่องเดิม ข้อมูลยังอยู่</p></div>
+</div>
+</section>
+
+<!-- ========== ข้อมูลกิจการ ========== -->
+<section class="sec" id="mine" data-nav="ข้อมูลกิจการ">
+<div class="wrap">
+  <div class="kicker">กรอกครั้งเดียว ใช้ได้ทุกคำสั่ง</div>
+  <h2>ข้อมูลกิจการของท่าน</h2>
+  <p class="lead">เขียนแบบที่พูดกันปกติได้เลย ข้อมูลยิ่งจริงและชัด คำตอบจาก AI ยิ่งใช้ได้ ช่องไหนยังไม่รู้ให้เว้นไว้ก่อน</p>
+  <div class="form" id="form"></div>
+  <div class="formbar noprint">
+    <button class="big-btn ghost" type="button" id="exBtn">ลองใส่ตัวอย่าง “โฮมสเตย์ริมน้ำยวม”</button>
+    <button class="big-btn ghost" type="button" id="clrBtn" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
+    <span class="saved" id="savedMsg" aria-live="polite"></span>
+  </div>
+  <p class="small" style="margin-top:10px">ตัวอย่างโฮมสเตย์เป็นกรณีสมมติเพื่อการเรียนรู้ · ข้อมูลเก็บในเครื่องนี้จนกว่าท่านจะกด “ส่งให้วิทยากร” · ชื่อ ชื่อกิจการ และเบอร์โทรใช้เพื่อการติดตามผลของโครงการนี้เท่านั้น</p>
+</div>
+</section>
+
+<!-- ========== SWOT คืออะไร ========== -->
+<section class="sec" id="what" data-nav="SWOT คืออะไร">
+<div class="wrap">
+  <h2>SWOT คือการมองกิจการ 4 ด้าน</h2>
+  <p class="lead">2 ด้านแรกเป็น<b>เรื่องในบ้านเรา</b> ที่เราแก้เองได้ อีก 2 ด้านเป็น<b>เรื่องข้างนอก</b> ที่เราเปลี่ยนไม่ได้ แต่เตรียมรับได้</p>
+  <div class="swot" style="margin-top:18px">
+    <div class="q s"><h3>S · จุดแข็ง</h3><p>สิ่งที่เราทำได้ดี มีแต่เรา เช่น ฝีมือ สูตร วิว เรื่องราว ความเป็นกันเอง</p></div>
+    <div class="q w"><h3>W · จุดอ่อน</h3><p>สิ่งที่เรายังขาด เช่น คนไม่พอ ไม่มีเพจ ไม่มีมาตรฐาน พูดภาษาอังกฤษไม่ได้</p></div>
+    <div class="q o"><h3>O · โอกาส</h3><p>สิ่งข้างนอกที่ช่วยเรา เช่น นักท่องเที่ยวสายธรรมชาติเพิ่ม เทศกาลในอำเภอ ถนนดีขึ้น</p></div>
+    <div class="q t"><h3>T · อุปสรรค</h3><p>สิ่งข้างนอกที่ทำให้ยาก เช่น หน้าฝนเดินทางลำบาก หมอกควัน คู่แข่งตัดราคา</p></div>
+  </div>
+  <div class="tip"><span>💡</span><p>ถามตัวเองว่า <b>“เราเปลี่ยนเองได้ไหม?”</b> ได้ = S หรือ W · ไม่ได้ = O หรือ T</p></div>
+
+  <h2 style="margin-top:44px">แล้วเอา SWOT ไปใช้อย่างไร: จับคู่เป็นกลยุทธ์ (TOWS)</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>โอกาส (O)</th><th>อุปสรรค (T)</th></tr>
+    <tr><th>จุดแข็ง (S)</th><td><b>SO รุก</b> ใช้จุดแข็งคว้าโอกาส</td><td><b>ST ตั้งรับ</b> ใช้จุดแข็งรับมืออุปสรรค</td></tr>
+    <tr><th>จุดอ่อน (W)</th><td><b>WO ปรับ</b> อาศัยโอกาสแก้จุดอ่อน</td><td><b>WT ระวัง</b> ลดจุดอ่อน เลี่ยงอุปสรรค</td></tr>
+  </table></div>
+</div>
+</section>
+
+<!-- ========== รู้จักพื้นที่ ========== -->
+<section class="sec" id="area" data-nav="แม่ฮ่องสอนตอนล่าง">
+<div class="wrap">
+  <h2>แม่ฮ่องสอนตอนล่าง: เรื่องที่ควรคิดถึง</h2>
+  <p class="lead">ใช้เป็นจุดตั้งต้นในการคิดโอกาสและอุปสรรค ท่านรู้จักพื้นที่ดีกว่า AI เสมอ เติมหรือแก้ได้เลย</p>
+  <div class="g2" style="margin-top:16px">
+    <div class="card"><h3>🌿 ทุนของพื้นที่</h3><ul class="clean"><li>ธรรมชาติ ป่า ดอย แม่น้ำยวม และแม่น้ำสาละวินที่ชายแดน</li><li>วิถีชุมชนหลายชาติพันธุ์ เช่น ไทใหญ่ ปกาเกอะญอ ลัวะ</li><li>อาหารถิ่น ผ้าทอ หัตถกรรม และเกษตรตามฤดูกาล</li><li>ความสงบ ไม่แออัด เหมาะกับคนที่อยากพักนาน</li></ul></div>
+    <div class="card"><h3>🚗 เรื่องที่ต้องคิดเผื่อ</h3><ul class="clean"><li>ระยะทางไกลจากเมืองใหญ่ นักท่องเที่ยวมักแวะผ่านแล้วไปต่อ</li><li>หน้าฝนเดินทางยาก บางเส้นทางเข้าถึงลำบาก</li><li>ช่วงหมอกควันต้นปี นักท่องเที่ยวลดลง</li><li>สัญญาณโทรศัพท์และการจ่ายเงินออนไลน์บางพื้นที่</li></ul></div>
+  </div>
+  <div class="tip warn"><span>⚠️</span><p>AI ไม่รู้ข้อมูลล่าสุดของพื้นที่ และอาจแต่งชื่อสถานที่ ตัวเลข หรือเทศกาลขึ้นมาเอง <b>ทุกข้อที่ AI บอกเกี่ยวกับพื้นที่ ให้ตรวจกับคนในชุมชน อำเภอ หรือการท่องเที่ยวแห่งประเทศไทยก่อนใช้</b></p></div>
+</div>
+</section>
+
+<!-- ========== 8 ขั้น ========== -->
+<section class="sec" id="s1" data-nav="ขั้น 1 สรุปกิจการ"><div class="wrap"><div class="step" data-step="1"></div></div></section>
+<section class="sec" id="s2" data-nav="ขั้น 2 จุดแข็ง"><div class="wrap"><div class="step" data-step="2"></div></div></section>
+<section class="sec" id="s3" data-nav="ขั้น 3 จุดอ่อน"><div class="wrap"><div class="step" data-step="3"></div></div></section>
+<section class="sec" id="s4" data-nav="ขั้น 4 โอกาส"><div class="wrap"><div class="step" data-step="4"></div></div></section>
+<section class="sec" id="s5" data-nav="ขั้น 5 อุปสรรค"><div class="wrap"><div class="step" data-step="5"></div></div></section>
+<section class="sec" id="s6" data-nav="ขั้น 6 กลยุทธ์"><div class="wrap"><div class="step" data-step="6"></div></div></section>
+<section class="sec" id="s7" data-nav="ขั้น 7 ท่องเที่ยว"><div class="wrap"><div class="step" data-step="7"></div></div></section>
+<section class="sec" id="s8" data-nav="ขั้น 8 แผน 30 วัน"><div class="wrap"><div class="step" data-step="8"></div>
+  <div class="f"><label>แผน 30 วัน<small>สรุปจากคำตอบ ไม่เกิน 5 งาน · ช่องที่ว่างไม่ต้องกรอก</small></label>
+    <div class="scroll"><table class="tbl plan" id="plan"></table></div></div>
+</div></section>
+
+<!-- ========== ตรวจก่อนส่ง ========== -->
+<section class="sec" id="check" data-nav="ตรวจก่อนส่ง">
+<div class="wrap">
+  <h2>ตรวจก่อนส่ง</h2>
+  <p class="lead">AI ช่วยคิดเร็วขึ้น แต่ใบงานนี้ต้องเป็นความจริงของกิจการท่าน (แตะเพื่อติ๊ก)</p>
+  <div id="ethic"></div>
+  <h3 style="margin-top:26px">ใบงานของท่านตอนนี้</h3>
+  <div id="progress" class="progress"></div>
+</div>
+</section>
+
+<!-- ========== ส่ง ========== -->
+<section class="sec" id="send" data-nav="ส่งให้วิทยากร">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ส่งใบงานเป็น PDF ให้วิทยากร</h2></div>
+    <p id="sendWhere" class="lead"></p>
+    <div class="f"><label for="extra">แนบไฟล์ PDF เพิ่ม (ไม่บังคับ)<small>เช่น คำตอบจาก AI ที่บันทึกเป็น PDF หรือเอกสารของกิจการ ไม่เกิน 2 ไฟล์ ไฟล์ละไม่เกิน 8 MB</small></label>
+      <input type="file" id="extra" accept="application/pdf,.pdf" multiple class="file">
+      <div id="extraList" class="small"></div></div>
+    <label class="chk consent" id="consentBox"><input type="checkbox" id="consent"> <span>ยินยอมให้วิทยากรและโครงการเก็บใบงานนี้ (ชื่อ ชื่อกิจการ เบอร์โทร และคำตอบ) เพื่อติดตามและพัฒนาผู้ประกอบการในโครงการนี้</span></label>
+    <div class="formbar noprint">
+      <button class="big-btn green" type="button" id="sendBtn">📤 ส่งให้วิทยากร</button>
+      <button class="big-btn ghost" type="button" id="viewBtn">ดูตัวอย่าง PDF</button>
+      <button class="big-btn ghost" type="button" id="saveBtn">บันทึก PDF ลงเครื่อง</button>
+    </div>
+    <div id="sendMsg" class="sendmsg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p class="small">สื่อประกอบการอบรมผู้ประกอบการแม่ฮ่องสอนตอนล่าง · SWOT เพื่อส่งเสริมการท่องเที่ยว · ตัวอย่างทั้งหมดเป็นกรณีสมมติเพื่อการเรียนรู้</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../js/config.js"></script>
+<script src="../_shared/lesson.js"></script>
+<script src="swot.js"></script>
+</body>
+</html>

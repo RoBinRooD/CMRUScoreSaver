@@ -69,7 +69,14 @@ function actions_() {
     // ผู้ดูแลระบบ
     adminOverview: apiAdminOverview_,
     adminSaveTeacher: apiAdminSaveTeacher_,
-    adminRemoveTeacher: apiAdminRemoveTeacher_
+    adminRemoveTeacher: apiAdminRemoveTeacher_,
+    // งานอบรม (Workshop.js) — workshopInfo / workshopSubmit ไม่ต้องล็อกอิน
+    listWorkshops: apiListWorkshops_,
+    saveWorkshop: apiSaveWorkshop_,
+    deleteWorkshop: apiDeleteWorkshop_,
+    workshopSubmissions: apiWorkshopSubmissions_,
+    workshopInfo: apiWorkshopInfo_,
+    workshopSubmit: apiWorkshopSubmit_
   };
 }
 

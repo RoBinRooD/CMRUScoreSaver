@@ -289,3 +289,30 @@ function trashFile_(id) {
   if (f) f.trashed = true;
   memoryPersist_();
 }
+
+/* ---------- งานอบรม: ไม่เก็บเนื้อไฟล์จริง (localStorage เล็ก) เก็บแค่ชื่อและขนาด ---------- */
+
+function base64Bytes_(b64) {
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  var s = String(b64).replace(/=+$/, '');
+  var out = [];
+  var buf = 0, bits = 0;
+  for (var i = 0; i < s.length; i++) {
+    buf = (buf << 6) | A.indexOf(s[i]);
+    bits += 6;
+    if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 0xff); }
+  }
+  return out;
+}
+
+function workshopFolderId_(w) {
+  return 'อบรม/' + w.id;
+}
+
+function saveWorkshopPdf_(folderId, name, bytes, description) {
+  var id = uid_('file');
+  memoryLoad_()._files[id] = { id: id, name: name, size: String(bytes.length), mimeType: 'application/pdf', trashed: false,
+    folder: folderId, description: description, shared: [] };
+  memoryPersist_();
+  return { id: id };
+}

@@ -16,10 +16,14 @@ var WRITE_ACTIONS = {
   submitLeave: 1, finalizeLeaveUpload: 1, cancelLeave: 1, decideLeave: 1,
   openCheckIn: 1, closeCheckIn: 1,
   setCourseOwners: 1, adminSaveTeacher: 1, adminRemoveTeacher: 1,
+  saveWorkshop: 1, deleteWorkshop: 1,
   // checkIn ตรวจรหัสก่อน แล้วค่อยเข้า lock เอง (ดู CheckIn.js)
   // สร้างโฟลเดอร์ใน Drive + Script Properties และนับ rate limit
   startUpload: 1, startLeaveUpload: 1, startSyllabusUpload: 1
 };
+
+// คำสั่งที่ไม่ต้องล็อกอิน (ผู้เข้าอบรมภายนอก) — user = null · workshopSubmit เข้า lock เองหลังสร้างไฟล์ (ดู Workshop.js)
+var PUBLIC_ACTIONS = { workshopInfo: 1, workshopSubmit: 1 };
 
 var hasOwn_ = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
 
@@ -45,9 +49,9 @@ function handleRequest_(req) {
     if (!fn) throw new Error('ไม่รู้จักคำสั่ง: ' + name);
     var run = function () {
       resetCache_();
-      var user = authenticate_(req.idToken);
+      var user = hasOwn_(PUBLIC_ACTIONS, name) ? null : authenticate_(req.idToken);
       // สมาชิกหมดอายุ = ดูได้อย่างเดียว (นักศึกษายังส่งงานได้ตามปกติ)
-      if (user.expired && hasOwn_(WRITE_ACTIONS, name)) {
+      if (user && user.expired && hasOwn_(WRITE_ACTIONS, name)) {
         throw new Error('สมาชิกของคุณหมดอายุแล้ว (' + user.expiresAt + ') — ดูข้อมูลได้อย่างเดียว ติดต่อผู้ดูแลระบบเพื่อต่ออายุ');
       }
       return fn(user, req.payload || {});

@@ -3,6 +3,7 @@ import { DEMO, getToken, signIn, signOut } from './auth.js';
 import { call, onReauth, resetDemo } from './api.js';
 import { renderStudent } from './views/student.js';
 import { renderTeacher } from './views/teacher.js';
+import { renderWorkshopsPage } from './views/workshops.js';
 import { takeCheckInParam, clearCheckInParam, inAppBrowserNotice, renderCheckIn } from './views/checkin.js';
 
 const app = document.getElementById('app');
@@ -13,6 +14,7 @@ let pendingCheckIn = takeCheckInParam();
 
 const state = {
   me: null,
+  mode: 'course', // อาจารย์: 'course' = รายวิชา · 'workshops' = งานอบรม (แยกกัน)
   course: null,
   tab: null
 };
@@ -44,7 +46,20 @@ function savedCourse() {
 function renderTop() {
   const me = state.me;
   if (!me) return mount(topRight);
-  const courseSelect = me.courses.length
+  const teacher = me.role === 'teacher';
+  const inWorkshops = teacher && state.mode === 'workshops';
+  const setMode = (m) => {
+    if (state.mode === m) return;
+    state.mode = m;
+    history.replaceState(null, '', m === 'workshops' ? '#workshops' : location.pathname + location.search);
+    if (m === 'course') state.tab = null;
+    renderTop();
+    render();
+  };
+  const modeSwitch = teacher ? h('div', { class: 'seg', role: 'group', 'aria-label': 'เลือกส่วนงาน' },
+    h('button', { type: 'button', 'aria-pressed': String(!inWorkshops), onclick: () => setMode('course') }, '📚 รายวิชา'),
+    h('button', { type: 'button', 'aria-pressed': String(inWorkshops), onclick: () => setMode('workshops') }, '🎓 งานอบรม')) : null;
+  const courseSelect = me.courses.length && !inWorkshops
     ? h('select', {
       'aria-label': 'เลือกวิชา',
       onchange: (e) => { state.course = e.target.value; rememberCourse(state.course); render(); }
@@ -52,6 +67,7 @@ function renderTop() {
       `${c.courseCode} ${c.title}`.slice(0, 60))))
     : null;
   mount(topRight,
+    modeSwitch,
     courseSelect,
     DEMO ? h('span', { class: 'chip warn' }, 'โหมดทดลอง') : null,
     h('span', { class: 'who', title: me.email }, me.role === 'teacher' ? 'อาจารย์ · ' + me.email : (me.studentId || '') + ' ' + (me.studentName || me.email)),
@@ -92,12 +108,14 @@ function render() {
     clearCheckInParam();
     toast('QR เช็คชื่อใช้กับบัญชีนักศึกษาเท่านั้น');
   }
-  if (state.me.role === 'teacher') renderTeacher(app, c);
+  if (state.me.role === 'teacher' && state.mode === 'workshops') renderWorkshopsPage(app, c);
+  else if (state.me.role === 'teacher') renderTeacher(app, c);
   else renderStudent(app, c);
 }
 
 async function start() {
   state.tab = location.hash.slice(1) || null;
+  if (state.tab === 'workshops') { state.mode = 'workshops'; state.tab = null; }
   if (!getToken() && inAppBrowserNotice(app, pendingCheckIn)) return;
   if (!getToken()) await signIn(app, pendingCheckIn ? 'เข้าสู่ระบบเพื่อเช็คชื่อ' : undefined);
   mount(app, loading());

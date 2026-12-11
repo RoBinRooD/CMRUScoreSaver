@@ -7,7 +7,6 @@ import { renderBoard } from './board.js';
 import { teacherLeaves } from './leave.js';
 import { startCheckIn, resumeCheckIn } from './checkin.js';
 import { renderAdmin } from './admin.js';
-import { renderWorkshops } from './workshops.js';
 
 const TABS = [
   ['overview', 'ภาพรวม'],
@@ -34,7 +33,7 @@ function noteMark(s) {
 export function renderTeacher(root, ctx) {
   const { course } = ctx;
   const admin = ctx.me.admin ? [['admin', 'ผู้ดูแลระบบ']] : [];
-  const list = [...(course ? TABS : [['students', 'นักศึกษา'], ['settings', 'ตั้งค่า']]), ['workshops', 'อบรม'], ...admin];
+  const list = [...(course ? TABS : [['students', 'นักศึกษา'], ['settings', 'ตั้งค่า']]), ...admin];
   let tab = list.some(([k]) => k === ctx.tab) ? ctx.tab : course ? 'overview' : 'students';
   ctx.openGrading = (id) => { gradingAssignment = id; ctx.setTab('grading'); };
   const body = h('div');
@@ -50,7 +49,7 @@ export function renderTeacher(root, ctx) {
     body);
   const views = {
     overview: teacherDashboard, syllabus: renderSyllabus, timeline: renderTimeline, board: renderBoard, leaves: teacherLeaves,
-    assignments, grading, attendance, exams, gradebook, students, settings, admin: renderAdmin, workshops: renderWorkshops
+    assignments, grading, attendance, exams, gradebook, students, settings, admin: renderAdmin
   };
   views[tab](body, ctx).catch((e) => mount(body, errorBox(e)));
 }

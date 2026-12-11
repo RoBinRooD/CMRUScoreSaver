@@ -1,5 +1,5 @@
 // แท็บ "อบรม": งานอบรมสำหรับบุคคลภายนอก — สร้างลิงก์/QR ให้ผู้เข้าอบรม แล้วรับใบงาน PDF กลับเข้าระบบ (ไม่ผ่าน LINE)
-import { h, mount, loading, toast, actionButton, modal, fmtDate, fmtSize, driveUrl } from '../ui.js';
+import { h, mount, loading, errorBox, toast, actionButton, modal, fmtDate, fmtSize, driveUrl } from '../ui.js';
 import { call } from '../api.js';
 import { DEMO } from '../auth.js';
 import { loadQr, drawQr } from './checkin.js';
@@ -16,6 +16,18 @@ const linkOf = (w) => {
   return u.href.replace(/demo=(&|$)/, 'demo$1');
 };
 const thDate = (iso) => (iso ? new Date(iso + 'T00:00:00').toLocaleDateString('th-TH', { dateStyle: 'medium' }) : '');
+
+/** หน้า "งานอบรม" — แยกจากรายวิชา (ไม่มีชื่อวิชาและแท็บของวิชา) */
+export function renderWorkshopsPage(root, ctx) {
+  const body = h('div');
+  mount(root,
+    ctx.me.expired ? h('div', { class: 'banner bad' }, `สมาชิกหมดอายุเมื่อ ${ctx.me.expiresAt} — ดูข้อมูลได้อย่างเดียว ติดต่อผู้ดูแลระบบเพื่อต่ออายุ`) : null,
+    h('div', { style: 'margin-bottom:1rem' },
+      h('h1', {}, 'งานอบรม'),
+      h('div', { class: 'muted small' }, 'สำหรับบุคคลภายนอก เช่น ผู้ประกอบการ · แยกจากรายวิชา ไม่ใช้รายชื่อนักศึกษา ผู้เข้าอบรมไม่ต้องล็อกอิน')),
+    body);
+  renderWorkshops(body, ctx).catch((e) => mount(body, errorBox(e)));
+}
 
 export async function renderWorkshops(body, ctx) {
   mount(body, loading());

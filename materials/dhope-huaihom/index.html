@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-HOPE บ้านห้วยห้อม · ออกแบบประสบการณ์ท่องเที่ยว 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/lesson.css">
+<style>
+
+/* ใช้โครงเดียวกับสื่อ OTOP–KBO / ARTD (lesson.css / lesson.js) แต่ปรับสำหรับผู้ใหญ่ 45–60 ปีที่ไม่คล่องเทคโนโลยี:
+   พื้นสว่าง ตัวหนังสือใหญ่ คอนทราสต์สูง ปุ่มใหญ่ ไม่มีการ์ดพลิกหรือแท็บซ่อนเนื้อหา อ่านไล่ลงไปเรื่อย ๆ ได้เลย */
+:root{
+  --bg:#ffffff;--panel:#f3f4f9;--panel2:#e8eaf3;--line:#cfd2df;
+  --text:#16171c;--muted:#33353f;--dim:#4a4d59;
+  --c1:#5a46d6;--c2:#0b7a7f;--c3:#9a5a00;--c4:#b8321f;--c5:#2f5fd0;
+  --grad:linear-gradient(135deg,#2f5fd0 0%,#5a46d6 60%,#8a4fd0 100%);
+  --hl:#fff1b8;
+}
+body{font-size:20px;line-height:1.75;background:var(--bg);color:var(--text)}
+html.big body{font-size:23px}
+p{font-size:1em;color:var(--muted)}
+.lead{font-size:1.08em;max-width:820px;color:var(--text)}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.15}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:1.1em}
+.small{font-size:.86em;color:var(--dim)}
+.kicker{font-size:.8em;color:var(--c1)}
+.sec{min-height:auto;padding:110px 0 70px;border-top:6px solid var(--panel)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.95em}
+#top{background:rgba(255,255,255,.96);border-bottom:2px solid var(--line);height:64px}
+#top .brand{font-size:17px;color:var(--text)}
+#prog{top:64px;height:5px}
+#navlinks a{font-size:16px;color:var(--muted)}
+#navlinks a.on{color:#fff;background:var(--c1)}
+#menuBtn{background:var(--c1);border:0;color:#fff;font-size:17px;min-height:46px;padding:6px 16px;border-radius:12px}
+#fontBtn{flex:none;margin-left:8px;background:#fff;border:2px solid var(--line);color:var(--text);font-family:Prompt;font-weight:700;font-size:17px;border-radius:12px;min-height:46px;padding:4px 14px;cursor:pointer}
+#fontBtn[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+#nextbtn{font-size:19px;padding:15px 24px;border-radius:16px;box-shadow:0 10px 28px rgba(90,70,214,.35)}
+@media(max-width:860px){
+  #navlinks{top:64px;background:#fff;border-bottom:2px solid var(--line);max-height:calc(100vh - 64px)}
+  #navlinks a{font-size:19px;padding:14px 16px;color:var(--text)}
+  #nextbtn{width:auto;height:auto;border-radius:16px;padding:13px 18px;font-size:18px}
+  #nextbtn::after,#nextbtn.top::after{content:none}
+  .sec{padding:92px 0 54px}
+  p{font-size:1em}
+}
+.tip{background:#fff8e6;border:2px solid #f0d58a;border-left:8px solid #e0a800;border-radius:16px}
+.tip p{color:var(--text);font-size:1em}
+.warn{background:#fdecea;border-color:#f2b8b0;border-left-color:var(--c4)}
+.chk{background:#fff;border:2px solid var(--line);font-size:1em;min-height:60px;color:var(--text)}
+.chk .cb{width:32px;height:32px;border-color:#8a8d99}
+.chk.on{border-color:var(--c2);background:#eef8f8}
+.chk.on .cb{background:var(--c2);border-color:var(--c2)}
+.chk.on .cb::after{font-size:18px}
+.track{background:#e3e5ee;height:14px}
+.chkdone{color:var(--c2)}
+ul.clean li{font-size:1em;color:var(--text)}
+.agenda a{background:var(--panel);border:2px solid var(--line)}
+.agenda .n{color:var(--c1)}
+.agenda p{font-size:.85em}
+footer{background:var(--panel)}
+footer a{color:var(--c1)}
+
+/* ขั้นตอนการใช้หน้านี้ */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:h}
+.how div{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px;font-size:.95em;color:var(--text)}
+.how div::before{counter-increment:h;content:counter(h);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--c1);color:#fff;font-family:Prompt;font-weight:700;font-size:22px;margin-bottom:8px}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* แบบฟอร์มข้อมูลสินค้า */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 22px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:700;color:var(--text);font-size:1em;margin-bottom:6px}
+.form label small{display:block;font-weight:400;color:var(--dim);font-size:.82em}
+input[type=text],textarea{background:#fff;border:2px solid #9a9dab;border-radius:14px;color:var(--text);font-size:20px;padding:12px 14px;min-height:56px;line-height:1.6}
+html.big input[type=text],html.big textarea{font-size:22px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4px rgba(90,70,214,.18)}
+::placeholder{color:#80838f}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}}
+.formbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.big-btn{font-family:Prompt,"Noto Sans Thai";font-weight:600;font-size:19px;min-height:58px;padding:10px 22px;border-radius:16px;border:2px solid var(--c1);background:var(--c1);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.big-btn.ghost{background:#fff;color:var(--c1)}
+.big-btn.green{background:var(--c2);border-color:var(--c2)}
+.big-btn:focus-visible{outline:4px solid #e0a800;outline-offset:3px}
+.saved{color:var(--c2);font-weight:600;font-size:.9em}
+
+/* การ์ดคำสั่ง AI */
+.prompt{background:#fff;border:3px solid var(--c1);border-radius:20px;padding:22px;margin-top:26px}
+.prompt .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.prompt .pn{font-family:Prompt;font-weight:700;background:var(--c1);color:#fff;border-radius:12px;padding:4px 14px;font-size:.9em;white-space:nowrap}
+.prompt .pt{font-family:Prompt;font-weight:700;font-size:1.05em;color:var(--text)}
+.prompt .use{font-size:.82em;color:var(--dim)}
+.prompt .body{background:var(--panel);border-radius:14px;padding:16px 18px;color:var(--text);font-size:1em;line-height:1.85}
+.prompt .body mark{background:var(--hl);color:var(--text);padding:0 4px;border-radius:5px;font-weight:600}
+.prompt .body .miss{background:#fde2de;color:var(--c4);padding:0 4px;border-radius:5px;font-weight:700}
+.prompt .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.prompt .msg{font-weight:700;color:var(--c2);font-size:.95em}
+.prompt .gap{font-size:.85em;color:var(--c4)}
+
+/* ตาราง */
+.tbl{width:100%;border-collapse:collapse;font-size:.95em;background:#fff;border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{border:2px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel2);font-family:Prompt;font-weight:600}
+.scroll{overflow-x:auto}
+
+/* ลำดับขั้น */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.flow span{flex:1 1 150px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;color:var(--text);position:relative}
+.flow span b{display:block;font-family:Prompt;color:var(--c1);font-size:1.2em}
+
+/* ใบงาน */
+.ws{background:#fff;border:3px solid var(--c2);border-radius:22px;padding:26px;margin-top:10px}
+.ws-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:14px}
+.ws-head .time{background:var(--c2);color:#fff;border-radius:12px;padding:3px 14px;font-weight:700;font-size:.9em;white-space:nowrap}
+.ws .f{margin-top:18px}
+.ws .f label{display:block;font-weight:700;color:var(--text);margin-bottom:6px}
+.ws .f label small{font-weight:400;color:var(--dim);font-size:.82em;display:block}
+.ws .count{font-size:.82em;color:var(--dim);margin-top:4px}
+.plan input[type=text]{min-height:50px;font-size:18px;padding:8px 10px}
+.plan td{padding:6px}
+.rubric{display:grid;gap:14px}
+.rubric .row{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.rubric .row h3{margin-bottom:8px}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px}
+.score button{min-width:0;min-height:54px;border-radius:14px;border:2px solid #9a9dab;background:#fff;font-family:Prompt;font-weight:700;font-size:20px;color:var(--text);cursor:pointer}
+.score button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.total{font-family:Prompt;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--c1)}
+.pitch{white-space:pre-wrap;background:var(--panel);border-radius:14px;padding:18px;color:var(--text);font-size:.95em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#16171c;color:#fff;padding:14px 22px;border-radius:14px;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+/* ตัวเลือกชุดพื้นเมือง */
+.pick{margin-bottom:16px}
+.pick h3{margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:inherit;font-size:19px;min-height:54px;padding:8px 18px;border-radius:14px;border:2px solid #9a9dab;background:#fff;color:var(--text);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700}
+.opts button:focus-visible,.fix button:focus-visible{outline:4px solid #e0a800;outline-offset:2px}
+.fix{display:grid;gap:10px;margin-top:10px}
+.fix button{font:inherit;font-size:19px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:2px dashed var(--c1);background:#f6f4ff;color:var(--text);cursor:pointer}
+@media print{#top,#prog,#nextbtn,.noprint,.toast{display:none!important}.sec{padding:20px 0;border:0;break-inside:auto}body{font-size:14px}.prompt,.ws{break-inside:avoid}}
+
+/* ===== D-HOPE เพิ่มเติม ===== */
+:root{--c1:#2f6b3a;--c5:#2f5fd0;--grad:linear-gradient(135deg,#2f6b3a 0%,#6b8e23 55%,#b07a2a 100%)}
+#navlinks a.on{background:var(--c1)}
+#menuBtn{background:var(--c1)}
+.prompt{border-color:var(--c1)}.prompt .pn{background:var(--c1)}
+.big-btn{border-color:var(--c1);background:var(--c1)}.big-btn.ghost{background:#fff;color:var(--c1)}
+.how div::before{background:var(--c1)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin-top:18px}
+.vs .arrow{display:flex;align-items:center;font-size:40px;color:var(--c1);font-weight:800}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}.vs .arrow{justify-content:center;transform:rotate(90deg)}}
+.grp{border-radius:18px;padding:18px 20px;border:2px solid var(--line);background:var(--panel)}
+.grp h3{display:flex;align-items:center;gap:10px}
+.grp h3 i{font-style:normal;font-size:28px}
+.grp ol{margin:8px 0 0;padding-left:1.4em}
+.grp ol li{margin:4px 0;color:var(--text)}
+.g-coffee{background:#f7efe6;border-color:#dcc0a0}.g-craft{background:#f1eefd;border-color:#c9bff0}.g-food{background:#fdf1ea;border-color:#f0c4a8}.g-nature{background:#ecf6ee;border-color:#a9d3b2}
+.need{margin-top:10px;font-size:.88em;color:var(--c4)}
+.pickg{display:flex;flex-wrap:wrap;gap:10px}
+.pickg button{font:inherit;font-size:19px;min-height:56px;padding:8px 18px;border-radius:14px;border:2px solid #9a9dab;background:#fff;color:var(--text);cursor:pointer}
+.pickg button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700}
+.pickg button:focus-visible{outline:4px solid #e0a800;outline-offset:2px}
+.sched input[type=text]{min-height:48px;font-size:18px;padding:6px 10px}
+.sched td{padding:6px}
+.sched td:first-child input{max-width:8.5em}
+@media(max-width:700px){.sched tr:first-child{display:none}.sched tr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 6px;border-bottom:3px solid var(--line)}.sched td{border:0;padding:0}.sched td:first-child input{max-width:none;font-weight:700}.sched td input{width:100%}}
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px}
+.crow label{font-weight:600;color:var(--text);font-size:.95em}
+.crow label small{display:block;font-weight:400;color:var(--dim);font-size:.8em}
+.crow input{text-align:right;font-variant-numeric:tabular-nums;width:100%}
+.result{position:sticky;top:84px;background:#fff;border:3px solid var(--c1);border-radius:22px;padding:22px}
+.result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:2px solid var(--panel);font-size:.95em;color:var(--text)}
+.result .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.result .price{font-family:Prompt;font-weight:800;font-size:clamp(46px,8vw,68px);line-height:1;color:var(--c1);margin:8px 0}
+.seg2{display:inline-flex;background:var(--panel);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px;border:2px solid var(--line)}
+.seg2 button{font:inherit;font-size:18px;min-height:50px;padding:6px 16px;border:0;border-radius:10px;background:transparent;color:var(--text);cursor:pointer;white-space:nowrap}
+.seg2 button[aria-pressed=true]{background:var(--c1);color:#fff;font-weight:700}
+.eval{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.eval{grid-template-columns:minmax(0,1fr)}}
+.eval .row{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.eval .row p{font-size:.9em}
+.score button.on{background:var(--c1);border-color:var(--c1)}
+.total{color:var(--c1)}
+.mapflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:m}
+.mapflow div{background:#fff;border:2px solid var(--c1);border-radius:16px;padding:14px;font-weight:600;color:var(--text);position:relative}
+.mapflow div b{display:block;font-family:Prompt;color:var(--c1);font-size:1.2em}
+@media(max-width:600px){.mapflow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-course="D-HOPE บ้านห้วยห้อม" data-title="ออกแบบประสบการณ์ท่องเที่ยว" data-store="dhopehh">
+
+<!-- ========== เริ่ม ========== -->
+<section class="sec" id="start" data-nav="เริ่ม">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">อบรมเชิงปฏิบัติการ D-HOPE · 19–20 ธันวาคม 2569 · อ.แม่ลาน้อย จ.แม่ฮ่องสอน</div>
+      <h1>บ้านห้วยห้อม<span class="grad"> จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว</span></h1>
+      <p class="lead" style="margin-top:16px">ออกแบบกิจกรรมที่นักท่องเที่ยวได้ลงมือทำร่วมกับเจ้าของภูมิปัญญา แล้วจัดเป็นเส้นทาง 1 วัน และ 2 วัน 1 คืน พร้อมคิดต้นทุนและราคา</p>
+    </div>
+    <svg class="heroart" viewBox="0 0 400 360" role="img" aria-label="ภูเขา ต้นกาแฟ และแกะ">
+      <rect x="0" y="0" width="400" height="360" rx="28" fill="#eef5ec"/>
+      <path d="M0 230 L90 120 L160 190 L250 90 L400 240 L400 360 L0 360Z" fill="#9cc29a"/>
+      <path d="M0 270 L120 190 L230 260 L320 200 L400 250 L400 360 L0 360Z" fill="#6fa46f"/>
+      <path d="M0 300 Q200 250 400 300 L400 360 L0 360Z" fill="#2f6b3a"/>
+      <circle cx="320" cy="70" r="30" fill="#f2c14e"/>
+      <g transform="translate(70 220)"><rect x="-4" y="0" width="8" height="70" fill="#6b4a2b"/><circle cx="0" cy="-6" r="34" fill="#3f8a4a"/><g fill="#b8322a"><circle cx="-12" cy="2" r="5"/><circle cx="6" cy="-10" r="5"/><circle cx="14" cy="6" r="5"/><circle cx="-4" cy="14" r="5"/></g></g>
+      <g transform="translate(250 268)"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#fbfaf6"/><circle cx="-30" cy="-6" r="20" fill="#fbfaf6"/><circle cx="26" cy="-12" r="22" fill="#fbfaf6"/><circle cx="4" cy="-20" r="22" fill="#fbfaf6"/><ellipse cx="50" cy="-8" rx="16" ry="13" fill="#3b3330"/><rect x="-26" y="22" width="8" height="22" rx="3" fill="#3b3330"/><rect x="16" y="22" width="8" height="22" rx="3" fill="#3b3330"/></g>
+    </svg>
+  </div>
+  <h2 style="margin-top:40px;font-size:clamp(26px,3.4vw,34px)">วิธีใช้หน้านี้</h2>
+  <div class="how">
+    <div><b>เลือกกลุ่มและกิจกรรมของท่าน</b> ในหัวข้อถัดไป ระบบจำไว้ในเครื่องนี้</div>
+    <div><b>อ่านไล่ลงไป</b> กดปุ่ม “ถัดไป” มุมขวาล่าง หรือเลื่อนจอเอง</div>
+    <div><b>กด “คัดลอกคำสั่ง”</b> แล้ววางใน ChatGPT หรือ Gemini ให้ AI ช่วยคิด</div>
+    <div><b>เขียนลงใบงาน Canvas</b> และคิดราคาในเครื่องคิดต้นทุน ตรวจกับชุมชนก่อนใช้จริง</div>
+  </div>
+  <h2 style="margin-top:36px;font-size:clamp(24px,3vw,30px)">กำหนดการ 2 วัน</h2>
+  <div class="g2" style="margin-top:12px">
+    <div class="card"><h3>วันที่ 1 · เสาร์ 19 ธ.ค. · สำรวจและออกแบบ</h3>
+      <ul class="clean"><li>09.00 เปิดกิจกรรม บรรยายแนวคิด</li><li>10.30 สำรวจทุนชุมชน ทำทะเบียน</li><li>13.00 ลงพื้นที่สำรวจและสัมภาษณ์</li><li>14.30 แบ่งกลุ่มออกแบบกิจกรรม (Canvas)</li><li>15.30 นำเสนอและคัดเลือก</li></ul></div>
+    <div class="card"><h3>วันที่ 2 · อาทิตย์ 20 ธ.ค. · ทดลองและเชื่อมเส้นทาง</h3>
+      <ul class="clean"><li>09.00 ทบทวน พัฒนารายละเอียด</li><li>10.30 ทดลองสวมบทบาทนักท่องเที่ยว</li><li>13.00 คำนวณต้นทุนและราคาขาย</li><li>14.00 จัดแพ็กเกจ แผนที่ สื่อ</li><li>16.00 นำเสนอและสรุปแผน</li></ul></div>
+  </div>
+  <div class="tip"><span>👓</span><p>ตัวหนังสือเล็กไป? กดปุ่ม <b>ก+</b> ที่แถบบนสุด เพื่อขยายทั้งหน้า</p></div>
+</div>
+</section>
+
+<!-- ========== กลุ่มของท่าน ========== -->
+<section class="sec" id="mine" data-nav="กลุ่มของท่าน">
+<div class="wrap">
+  <div class="kicker">ขั้นที่ 1 · กรอกครั้งเดียว ใช้ได้ทุกคำสั่ง</div>
+  <h2>กลุ่มของท่านดูแลกิจกรรมอะไร</h2>
+  <h3 style="margin-top:14px">แตะเลือกกลุ่มประสบการณ์</h3>
+  <div class="pickg" id="grpPick" role="group" aria-label="กลุ่มประสบการณ์" style="margin-top:8px"></div>
+  <div class="form" id="form" style="margin-top:22px"></div>
+  <div class="formbar noprint">
+    <button class="big-btn ghost" type="button" id="exBtn">ลองใส่ตัวอย่าง “คั่วและดริปกาแฟ”</button>
+    <button class="big-btn ghost" type="button" id="clrBtn" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
+    <span class="saved" id="savedMsg" aria-live="polite"></span>
+  </div>
+  <p class="small" style="margin-top:10px">ตัวอย่างเป็นข้อมูลสมมติเพื่อการเรียนรู้ · ข้อมูลที่กรอกเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่ใด</p>
+</div>
+</section>
+
+<!-- ========== โจทย์ ========== -->
+<section class="sec" id="why" data-nav="โจทย์ครั้งนี้">
+<div class="wrap">
+  <div class="kicker">01 · แนวคิด</div>
+  <h2>จาก “มาชม” สู่ “มาร่วมสร้าง”</h2>
+  <div class="vs">
+    <div class="card"><h3>แบบเดิม</h3><p style="font-size:1.2em;color:var(--text)"><b>ชม → ชิม → ซื้อ</b></p><p>นักท่องเที่ยวเป็นผู้รับบริการ อยู่ในพื้นที่ไม่นาน</p></div>
+    <div class="arrow">→</div>
+    <div class="card" style="border-color:#a9d3b2;background:#ecf6ee"><h3>แบบประสบการณ์</h3><p style="font-size:1.2em;color:var(--text)"><b>เรียนรู้ → ลงมือ → สร้าง</b></p><p>นักท่องเที่ยวเป็นผู้ร่วมสร้าง และนำความทรงจำกลับบ้าน</p></div>
+  </div>
+  <div class="tip"><span>☕</span><p>ตัวอย่าง: จากดื่มกาแฟ 1 แก้ว → <b>เดินสวนกาแฟ + คั่ว/ดริปเอง + ฟังเรื่องเล่าจากผู้ปลูก</b></p></div>
+  <h2 style="margin-top:36px">4 ขั้นของการลงพื้นที่</h2>
+  <div class="flow"><span><b>1 สำรวจ</b>ทุนเดิม คน สถานที่ที่พร้อม</span><span><b>2 ออกแบบ</b>ภูมิปัญญาเป็นกิจกรรมที่ทำเองได้</span><span><b>3 เชื่อมโยง</b>เส้นทาง 1 วัน และ 2 วัน 1 คืน</span><span><b>4 ทดลอง</b>บริการ ต้นทุน ราคา รายได้</span></div>
+  <h3 style="margin-top:20px">ผลลัพธ์ที่ทุกฝ่ายได้</h3>
+  <div class="g3" style="margin-top:10px">
+    <div class="card"><h3>นักท่องเที่ยว</h3><p>ได้เรียนรู้ ลงมือทำ มีผลงานหรือเรื่องราวนำกลับไป</p></div>
+    <div class="card"><h3>เจ้าของกิจกรรม</h3><p>มีบทบาทชัด กำหนดรอบบริการ รับค่าตอบแทนเหมาะสม</p></div>
+    <div class="card"><h3>ชุมชน</h3><p>เชื่อมกลุ่มอาชีพ บ้านอาหาร ที่พัก ผู้นำเที่ยว กระจายรายได้</p></div>
+  </div>
+  <p class="small" style="margin-top:12px">เป้าหมายเสนอ: 4 กลุ่มประสบการณ์ · 10 กิจกรรมต้นแบบ · 2 แพ็กเกจ · 1 แผนที่ ทั้งหมดต้องผ่านการตัดสินใจร่วมของชุมชน</p>
+</div>
+</section>
+
+<!-- ========== ทุนชุมชน ========== -->
+<section class="sec" id="assets" data-nav="ทุนชุมชน">
+<div class="wrap">
+  <div class="kicker">02 · สำรวจ · วันที่ 1</div>
+  <h2>ทุนชุมชน 14 รายการจากเอกสารเดิม</h2>
+  <div class="g2" style="margin-top:14px">
+    <div class="grp g-nature"><h3><i>🌿</i>ธรรมชาติและวิถีชีวิต</h3><ul class="clean"><li>เส้นทางเดินป่าศึกษาธรรมชาติ</li><li>น้ำตกเลโข่</li><li>วิถีชีวิตและการเกษตร</li></ul></div>
+    <div class="grp g-craft"><h3><i>🧶</i>ผ้าทอและหัตถกรรม</h3><ul class="clean"><li>ขั้นตอนทำผ้าทอขนแกะ</li><li>ตุ๊กตาแกะ · โมบายขนแกะ</li><li>ปักรูปแกะที่ถุงย่าม · พวงกุญแจขนแกะ</li></ul></div>
+    <div class="grp g-food"><h3><i>🍲</i>อาหารและผลิตภัณฑ์</h3><ul class="clean"><li>น้ำพริกถั่วเน่า · แกงส้มปลา · ต้มไก่บ้าน</li><li>ถุงดับกลิ่นจากกากกาแฟ</li></ul></div>
+    <div class="grp g-coffee"><h3><i>🧭</i>บริการและเยาวชน</h3><ul class="clean"><li>นวดแผนไทย</li><li>มัคคุเทศก์น้อย</li></ul><p class="small">ทั้งสองรายการระบุการผลักดันเยาวชน</p></div>
+  </div>
+  <div class="g2" style="margin-top:18px">
+    <div class="card"><h3>เส้นทางเดินป่า 3 เส้นทาง</h3><ul class="clean"><li>ละอูบ – ห้วยห้อม – ดูลาเปอร์</li><li>ห้วยห้อม – ดูลาเปอร์</li><li>กลุ่มทอผ้า – สวนกาแฟ – อนุสรณ์สถาน – คอกแกะ</li></ul></div>
+    <div class="card"><h3>วิถีตามฤดูกาล</h3><ul class="clean"><li>ปลูกข้าว / เกี่ยวข้าว</li><li>เก็บอะโวคาโดพันธุ์พื้นเมือง</li><li>เก็บกาแฟ / เลี้ยงแกะ</li><li>เก็บลูกเนียง / เก็บหมาก</li></ul></div>
+  </div>
+  <h2 style="margin-top:36px">ลงพื้นที่ เก็บข้อมูลให้ครบ 4 ด้าน (แตะเพื่อติ๊ก)</h2>
+  <div id="survey" style="margin-top:10px"></div>
+  <p class="small" style="margin-top:8px">เครื่องมือ: เดินสำรวจ · สัมภาษณ์ · ถ่ายภาพโดยได้รับอนุญาต · บันทึกพิกัด</p>
+</div>
+</section>
+
+<!-- ========== 4 กลุ่มประสบการณ์ ========== -->
+<section class="sec" id="exp" data-nav="4 กลุ่มประสบการณ์">
+<div class="wrap">
+  <div class="kicker">03 · ออกแบบ</div>
+  <h2>4 กลุ่มประสบการณ์ 10 กิจกรรมต้นแบบ</h2>
+  <p class="lead">เป็นข้อเสนอให้ชุมชนคัดเลือกและปรับรายละเอียด ไม่ใช่รายการที่ยืนยันแล้ว</p>
+  <div class="g2" style="margin-top:16px">
+    <div class="grp g-coffee"><h3><i>☕</i>กาแฟ: จากต้นสู่แก้ว</h3><ol><li><b>เดินสวนกาแฟ</b> ฟังเรื่องการปลูก ทดลองเก็บเมื่อถึงฤดู</li><li><b>คั่ว บด ดริป</b> เรียนรู้กลิ่น ระดับคั่ว การชง กับผู้สอน</li><li><b>ถุงดับกลิ่นกากกาแฟ</b> ของที่ระลึกจากวัสดุเหลือใช้</li></ol><p class="need">ต้องยืนยัน: ผู้สอน อุปกรณ์คั่ว/บด การระบายอากาศ ความปลอดภัย ฤดูกาล</p></div>
+    <div class="grp g-craft"><h3><i>🧶</i>หัตถกรรม: จากเส้นใยสู่ผลงาน</h3><ol><li><b>เรียนรู้ทอขนแกะ</b> ยี หวี ปั่นเส้น ย้อมสีธรรมชาติ ทอ</li><li><b>ตุ๊กตาแกะ / โมบาย</b></li><li><b>พวงกุญแจ / ปักรูปแกะที่ถุงย่าม</b></li></ol><p class="need">เลือกขั้นตอนสั้น เตรียมวัสดุให้พร้อม เหมาะกับเวลาของนักท่องเที่ยว</p></div>
+    <div class="grp g-food"><h3><i>🍲</i>อาหารพื้นถิ่น: ครัวของชุมชน</h3><ol><li><b>สำรวจวัตถุดิบ</b> แหล่งวัตถุดิบและสมุนไพรตามฤดู</li><li><b>ทำอาหารพื้นถิ่น</b> น้ำพริกถั่วเน่า แกงส้มปลา หรือต้มไก่บ้าน แล้วกินร่วมกับเจ้าบ้าน</li></ol><p class="need">ตรวจ: สุขอนามัย ข้อจำกัดอาหาร การแพ้ จำนวนผู้ร่วม</p></div>
+    <div class="grp g-nature"><h3><i>🌿</i>ธรรมชาติและวิถี</h3><ol><li><b>เดินป่า / น้ำตกเลโข่</b> ตามเส้นทางที่ชุมชนกำหนด</li><li><b>วิถีเกษตร / เลี้ยงแกะ</b> สวนกาแฟ คอกแกะ เคารพสวัสดิภาพสัตว์</li></ol><p class="need">กำหนด: ความยาก ระยะเวลา จำนวนคน ผู้นำทาง แผนความปลอดภัย กรณีอากาศไม่เอื้อ</p></div>
+  </div>
+  <div class="tip"><span>🧒</span><p>มัคคุเทศก์น้อยร่วมเป็นผู้เล่าเรื่องได้ <b>ภายใต้การดูแลของผู้ใหญ่</b></p></div>
+  <h2 style="margin-top:36px">ของที่นักท่องเที่ยวทำและนำกลับบ้านได้</h2>
+  <div class="g3" style="margin-top:12px">
+    <div class="card"><h3>พวงกุญแจขนแกะ</h3><p>ของที่ระลึกขนาดเล็ก</p></div><div class="card"><h3>ตุ๊กตาแกะ</h3><p>ผลิตภัณฑ์อัตลักษณ์</p></div><div class="card"><h3>โมบายขนแกะ</h3><p>ของแต่งบ้าน</p></div>
+    <div class="card"><h3>ถุงย่ามปักรูปแกะ</h3><p>ออกแบบลายเฉพาะตน</p></div><div class="card"><h3>ถุงดับกลิ่นกากกาแฟ</h3><p>ต่อยอดวัสดุเหลือใช้</p></div><div class="card"><h3>ชุดกาแฟดริป*</h3><p>นำประสบการณ์กลับบ้าน</p></div>
+  </div>
+  <p class="small" style="margin-top:8px">* ชุดกาแฟดริปเป็นข้อเสนอเพิ่มเติม ยังไม่ยืนยันว่ามีจำหน่าย ต้องทดลองต้นทุนและความพร้อมของผู้ผลิต</p>
+</div>
+</section>
+
+<!-- ========== AI ช่วยคิด ========== -->
+<section class="sec" id="ai" data-nav="ให้ AI ช่วยคิด">
+<div class="wrap">
+  <div class="kicker">ใช้ AI ช่วยออกแบบ</div>
+  <h2>คำสั่ง AI พร้อมใช้ เติมข้อมูลกลุ่มของท่านให้แล้ว</h2>
+  <p class="lead">AI ช่วยคิดเร็วขึ้น แต่ <b>ชื่อคน พิกัด ราคา ฤดูกาล</b> ต้องมาจากชุมชนจริงเสมอ</p>
+  <div data-prompt="1"></div>
+  <div data-prompt="2"></div>
+  <div data-prompt="3"></div>
+</div>
+</section>
+
+<!-- ========== Canvas ========== -->
+<section class="sec" id="canvas" data-nav="ใบงาน Canvas">
+<div class="wrap">
+  <div class="ws">
+    <div class="ws-head"><h2 style="margin:0">ใบงาน Experience Design Canvas</h2><span class="time">1 แผ่นต่อ 1 กิจกรรม</span></div>
+    <p>ให้เจ้าของภูมิปัญญาร่วมกำหนดรายละเอียด ทุกกิจกรรมต้องตอบได้ว่า <b>ใคร · ที่ไหน · ทำอะไร · นานเท่าไร · ราคาเท่าไร</b></p>
+    <div data-ws="cv"></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== แพ็กเกจ ========== -->
+<section class="sec" id="pkg" data-nav="จัดเส้นทาง">
+<div class="wrap">
+  <div class="kicker">04 · เชื่อมกิจกรรมเป็นเส้นทาง</div>
+  <h2>ร่างแพ็กเกจ 1 วัน และ 2 วัน 1 คืน</h2>
+  <p class="lead">ตารางนี้เป็นร่างจากสไลด์ แก้ได้ทุกช่อง ช่อง “เจ้าภาพ” ให้ใส่ชื่อกลุ่มหรือบ้านที่สมัครใจจริง</p>
+  <h3 style="margin-top:16px">One Day Trip: หนึ่งวันจากเมล็ดกาแฟสู่เส้นใยขนแกะ</h3>
+  <div class="scroll"><table class="tbl sched" id="d1"></table></div>
+  <h3 style="margin-top:26px">Two Days One Night: ใช้ชีวิตกับกาแฟ ขนแกะ และธรรมชาติ</h3>
+  <div class="scroll"><table class="tbl sched" id="d2"></table></div>
+  <div class="formbar noprint"><button class="big-btn ghost" type="button" id="addD1">+ เพิ่มแถว 1 วัน</button><button class="big-btn ghost" type="button" id="addD2">+ เพิ่มแถว 2 วัน 1 คืน</button></div>
+  <div data-prompt="4"></div>
+  <h2 style="margin-top:36px">แผนที่: ลำดับจุดบริการ</h2>
+  <div class="mapflow"><div><b>01</b>จุดต้อนรับ</div><div><b>02</b>สวนกาแฟ</div><div><b>03</b>กลุ่มทอผ้า / คอกแกะ</div><div><b>04</b>บ้านอาหาร</div><div><b>05</b>ฐานหัตถกรรม</div><div><b>06</b>โฮมสเตย์ / จุดกลับ</div></div>
+  <div class="tip warn"><span>📍</span><p>เป็นแผนภาพแนวคิด <b>ไม่ใช่พิกัดจริง</b> ต้องสำรวจพิกัด เวลาเดิน ระยะทาง ความจุ ความปลอดภัย และให้ชุมชนระบุชื่อบ้านก่อนเผยแพร่</p></div>
+</div>
+</section>
+
+<!-- ========== ต้นทุนราคา ========== -->
+<section class="sec" id="cost" data-nav="คิดต้นทุนและราคา">
+<div class="wrap">
+  <div class="kicker">04 · ต้นทุนและราคาขาย</div>
+  <h2>เครื่องคิดต้นทุนและราคาขาย</h2>
+  <p class="lead">ใส่ตัวเลขจริงของชุมชน ระบบคิดให้ทันที ตัวเลขตั้งต้นเป็น<b>กรณีจำลอง 10 คนจากสไลด์</b> ไม่ใช่ราคาจริงของบ้านห้วยห้อม</p>
+  <div class="seg2" role="group" aria-label="แบบแพ็กเกจ"><button type="button" id="m1" aria-pressed="true">1 วัน</button><button type="button" id="m2" aria-pressed="false">2 วัน 1 คืน</button></div>
+  <div class="calc">
+    <div id="costRows"></div>
+    <div class="result" aria-live="polite">
+      <div class="row"><span>ต้นทุนต่อคน</span><b id="rCost"></b></div>
+      <div class="row"><span id="rMarkLbl">บวกส่วนต่าง</span><b id="rMark"></b></div>
+      <p style="margin-top:12px">ราคาขายแนะนำต่อคน</p>
+      <div class="price" id="rPrice"></div>
+      <div class="row"><span id="rRevLbl">รายรับทั้งกลุ่ม</span><b id="rRev"></b></div>
+      <div class="row"><span>ส่วนต่างทั้งกลุ่ม</span><b id="rGain"></b></div>
+      <p class="small" style="margin-top:10px">สูตร: ต้นทุนต่อคน = ค่าใช้จ่ายต่อคน + (ค่าใช้จ่ายต่อกลุ่ม ÷ จำนวนคน) แล้วบวกส่วนต่าง ปัดขึ้นทีละ 50 บาท</p>
+      <button class="big-btn green noprint" type="button" id="toCanvas" style="margin-top:12px">ใส่ราคานี้ลงใบงาน Canvas</button>
+    </div>
+  </div>
+  <div class="tip warn"><span>⚠️</span><p>ก่อนตั้งราคาจริง ต้องเพิ่มค่าใช้จ่ายที่ขาด เช่น <b>ผู้นำเที่ยววันที่ 2 ประกันภัย ค่าเดินทาง</b></p></div>
+</div>
+</section>
+
+<!-- ========== รายได้และการจอง ========== -->
+<section class="sec" id="rule" data-nav="รายได้และการจอง">
+<div class="wrap">
+  <h2>ตกลงกติกาก่อนรับนักท่องเที่ยวจริง (แตะเพื่อติ๊ก)</h2>
+  <div class="g2" style="margin-top:12px;align-items:start">
+    <div><h3>การจัดสรรรายได้</h3><div id="share" style="margin-top:8px"></div></div>
+    <div><h3>เงื่อนไขการจอง</h3><div id="book" style="margin-top:8px"></div></div>
+  </div>
+  <h2 style="margin-top:36px">ก่อนเปิดขาย ต้องยืนยันข้อมูลนี้ (แตะเพื่อติ๊ก)</h2>
+  <div id="ready" style="margin-top:10px"></div>
+  <div class="tip"><span>🧪</span><p>ควร<b>ทดสอบโปรแกรมเต็มรูปแบบ</b>ก่อนเผยแพร่ราคาและเปิดรับจอง</p></div>
+</div>
+</section>
+
+<!-- ========== ทดลองและประเมิน ========== -->
+<section class="sec" id="test" data-nav="ทดลองและประเมิน">
+<div class="wrap">
+  <div class="kicker">05 · ทดลองและสรุปผล · วันที่ 2</div>
+  <h2>สวมบทบาทนักท่องเที่ยว แล้วให้คะแนน</h2>
+  <p>แตะคะแนนแต่ละด้าน: 0 ยังไม่ได้ · 1 ต้องแก้มาก · 2 พอใช้ · 3 ดี · 4 ดีมากและพร้อมใช้</p>
+  <div class="g2" style="margin-top:16px;align-items:start">
+    <div class="eval" id="rubric" style="grid-template-columns:minmax(0,1fr)"></div>
+    <div class="card" style="text-align:center"><p>คะแนนรวม</p><div class="total" id="total">0/16</div><p id="pass" style="margin-top:10px;font-weight:700"></p></div>
+  </div>
+  <div class="ws" style="margin-top:22px">
+    <div class="f"><label for="fx-good">สิ่งที่ดี</label><textarea id="fx-good" data-fx="good" rows="3"></textarea></div>
+    <div class="f"><label for="fx-fix">สิ่งที่ต้องแก้</label><textarea id="fx-fix" data-fx="fix" rows="3"></textarea></div>
+    <div class="f"><label for="fx-who">ผู้รับผิดชอบ / ขั้นตอนถัดไป</label><textarea id="fx-who" data-fx="who" rows="3"></textarea></div>
+  </div>
+</div>
+</section>
+
+<!-- ========== สรุป ========== -->
+<section class="sec" id="pitch" data-nav="สรุปและนำเสนอ">
+<div class="wrap">
+  <h2>สรุปกิจกรรมของกลุ่ม พร้อมนำเสนอ</h2>
+  <p class="lead">รวมจากใบงาน Canvas ราคา และผลทดลองให้แล้ว ใช้อ่านตอนนำเสนอ หรือส่งให้ผู้ประสานงาน</p>
+  <div class="pitch" id="pitchText"></div>
+  <div class="formbar noprint"><button class="big-btn" type="button" id="copyPitch">คัดลอกสรุป</button><button class="big-btn ghost" type="button" id="printBtn">พิมพ์ / บันทึกเป็น PDF</button></div>
+  <div data-prompt="5"></div>
+  <h2 style="margin-top:40px">จากหนึ่งหมู่บ้านหลายผลิตภัณฑ์ สู่หนึ่งหมู่บ้านหลายประสบการณ์</h2>
+  <p class="lead">ให้ชุมชนเป็นเจ้าของประสบการณ์ และเป็นผู้ได้รับประโยชน์จากการท่องเที่ยว</p>
+</div>
+</section>
+
+<footer>
+  <p class="small">สื่อประกอบการอบรม D-HOPE บ้านห้วยห้อม ต.ห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน · 19–20 ธ.ค. 2569 · กิจกรรม แพ็กเกจ ราคา และแผนที่เป็นข้อเสนอเพื่อร่วมพัฒนา ยังไม่ยืนยันกับชุมชน</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../_shared/lesson.js"></script>
+<script>
+{
+const {store,checklist,esc,$,$$}=Lesson;
+
+/* ---------- แจ้งเตือน + คัดลอก ---------- */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800);}
+async function copy(text,msg){
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true;}catch(err){
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(e2){ok=false;}
+ }
+ toast(ok?msg:'คัดลอกไม่สำเร็จ ให้กดค้างที่ข้อความแล้วเลือกคัดลอกเอง');
+}
+
+/* ---------- กลุ่มและข้อมูลตั้งต้น ---------- */
+const GR=['กาแฟ','หัตถกรรมขนแกะ','อาหารพื้นถิ่น','ธรรมชาติและวิถีเกษตร'];
+const F=[
+ {k:'team',l:'ชื่อกลุ่ม / สมาชิก',h:'เช่น กลุ่ม 2: ป้าแสง ลุงจันทร์ น้องฝ้าย'},
+ {k:'activity',l:'ชื่อกิจกรรม',h:'เช่น คั่วและดริปกาแฟห้วยห้อม'},
+ {k:'host',l:'เจ้าของกิจกรรม / ผู้สอน',h:'เช่น กลุ่มกาแฟบ้านห้วยห้อม'},
+ {k:'visitor',l:'นักท่องเที่ยวกลุ่มไหน',h:'เช่น ครอบครัว คนเมืองที่ชอบกาแฟ'},
+ {k:'asset',l:'ทุนชุมชนที่ใช้ (ข้อมูลจริง)',s:'คน สถานที่ วัตถุดิบ เรื่องเล่า ที่ยืนยันได้',h:'เช่น สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องได้ มีกระทะคั่วและเครื่องบดมือ',t:2,full:1},
+ {k:'season',l:'ฤดูกาล / ช่วงที่ทำได้',h:'เช่น เก็บกาแฟ พ.ย.–ก.พ. คั่วได้ทั้งปี'},
+ {k:'time',l:'เวลาที่มี / จำนวนคนต่อรอบ',h:'เช่น 90 นาที รอบละไม่เกิน 10 คน'}
+];
+const EX={team:'กลุ่มกาแฟ (สมมติ)',activity:'คั่วและดริปกาแฟห้วยห้อม',host:'กลุ่มกาแฟบ้านห้วยห้อม (สมมติ)',visitor:'ครอบครัวและคนเมืองที่ชอบกาแฟ',asset:'สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องการปลูกได้ มีกระทะคั่วและเครื่องบดมือ ใช้กากกาแฟทำถุงดับกลิ่น',season:'เก็บกาแฟช่วงปลายฝนถึงหน้าหนาว คั่วและดริปได้ทั้งปี',time:'90 นาที รอบละไม่เกิน 10 คน'};
+let D=store.get('data',{});
+let G=store.get('group','');
+const val=k=>(D[k]||'').trim();
+$('#grpPick').innerHTML=GR.map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('');
+const drawG=()=>$$('#grpPick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===G)));
+$('#grpPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G=b.dataset.g;store.set('group',G);drawG();renderAll();});
+$('#form').innerHTML=F.map(f=>`<div class="${f.full?'full':''}"><label for="f-${f.k}">${f.l}${f.s?`<small>${f.s}</small>`:''}</label>${f.t===2?`<textarea id="f-${f.k}" data-k="${f.k}" placeholder="${f.h}"></textarea>`:`<input type="text" id="f-${f.k}" data-k="${f.k}" placeholder="${f.h}">`}</div>`).join('');
+const fillForm=()=>F.forEach(f=>{$('#f-'+f.k).value=D[f.k]||'';});
+fillForm();drawG();
+let st;
+$('#form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;store.set('data',D);renderAll();clearTimeout(st);$('#savedMsg').textContent='บันทึกแล้ว ✓';st=setTimeout(()=>$('#savedMsg').textContent='',1600);});
+$('#exBtn').onclick=()=>{D={...EX};G='กาแฟ';store.set('data',D);store.set('group',G);fillForm();drawG();prefillCv(true);renderAll();toast('ใส่ตัวอย่างแล้ว ลองเลื่อนลงไปดูคำสั่ง AI');};
+
+/* ---------- คำสั่ง AI ---------- */
+const join=(...ks)=>ks.map(val).filter(Boolean).join(' / ');
+const grp=()=>G;
+const P=[
+ {n:1,t:'แปลงทุนชุมชนเป็นกิจกรรมลงมือทำ',use:'ใบงาน Canvas ข้อ 3–5',parts:()=>['คุณเป็นนักออกแบบประสบการณ์ท่องเที่ยวชุมชน ช่วยออกแบบกิจกรรมกลุ่ม ',['กลุ่มประสบการณ์',grp()],' ของบ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน ทุนชุมชนจริงคือ ',['ทุนชุมชน',val('asset')],' นักท่องเที่ยวคือ ',['กลุ่มนักท่องเที่ยว',val('visitor')],' มีเวลาและจำนวนคน ',['เวลา/จำนวนคน',val('time')],' ฤดูกาล ',['ฤดูกาล',val('season')],' เสนอกิจกรรมที่นักท่องเที่ยวได้ลงมือทำเอง 3 แบบ แต่ละแบบบอกขั้นตอน สิ่งที่ได้กลับบ้าน วัสดุ ข้อควรระวัง และสิ่งที่ต้องถามเจ้าของภูมิปัญญาก่อน ห้ามแต่งชื่อคน สถานที่ หรือประวัติที่ไม่มีในข้อมูล']},
+ {n:2,t:'ตั้งชื่อและเขียนเรื่องเล่ากิจกรรม',use:'ใบงาน Canvas ข้อ 1 และ 3',parts:()=>['คุณเป็นนักเล่าเรื่องการท่องเที่ยว ตั้งชื่อกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ใหม่ 3 ชื่อ ทั้งภาษาไทยและอังกฤษ และเขียนเรื่องเล่าสั้น 80–100 คำ สำหรับ ',['นักท่องเที่ยว',val('visitor')],' จากข้อมูลจริง ',['เจ้าของ/ทุนชุมชน',join('host','asset')],' น้ำเสียงอบอุ่น ชวนมาลงมือทำ ห้ามแต่งรางวัล ประวัติ หรือตัวเลข ข้อมูลที่ขาดให้ใส่ [ต้องถามชุมชน]']},
+ {n:3,t:'ขั้นตอนบริการและข้อควรระวัง',use:'ใบงาน Canvas ข้อ 5, 6 และ 11',parts:()=>['คุณเป็นผู้ประสานงานท่องเที่ยวชุมชน เขียนขั้นตอนบริการกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ตั้งแต่ต้อนรับจนส่งกลับ ภายใน ',['เวลา/จำนวนคน',val('time')],' โดยมี ',['เจ้าของกิจกรรม',val('host')],' เป็นผู้สอน ทำเป็นตารางนาที ใครทำ ทำอะไร แล้วสรุปข้อควรระวังด้านความปลอดภัย สุขอนามัย อากาศไม่เอื้อ และสิ่งที่ต้องเตรียมก่อนวันจริง เขียนภาษาง่าย']},
+ {n:4,t:'จัดเส้นทาง 1 วัน และ 2 วัน 1 คืน',use:'ตารางแพ็กเกจ',parts:()=>['คุณเป็นผู้ออกแบบโปรแกรมท่องเที่ยวชุมชน จัดเส้นทางบ้านห้วยห้อม 2 แบบ คือ 1 วัน (09.00–15.30) และ 2 วัน 1 คืน โดยมีกิจกรรมของเรา ',['ชื่อกิจกรรม',val('activity')],' รวมกับกาแฟ หัตถกรรมขนแกะ อาหารพื้นถิ่น และเดินป่า/วิถีเกษตร สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ทำเป็นตาราง เวลา กิจกรรม เจ้าภาพ (เว้นชื่อจริงเป็น [ต้องระบุ]) และเวลาเดินทางระหว่างจุด ให้มีเวลาพักและห้องน้ำ ไม่แน่นเกินไป']},
+ {n:5,t:'ข้อความประชาสัมพันธ์',use:'สื่อ / แผนที่ / QR',parts:()=>['คุณเป็นผู้ช่วยทำสื่อท่องเที่ยวชุมชน เขียนโพสต์ Facebook 1 โพสต์ และข้อความสั้นสำหรับป้าย QR Code ของกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' บ้านห้วยห้อม สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ใช้ข้อมูลจริง ',['ทุนชุมชน',val('asset')],' บอกสิ่งที่จะได้ลงมือทำ ระยะเวลา และช่องทางจอง [ต้องระบุ] ห้ามแต่งรีวิว ราคา หรือโปรโมชัน']}
+];
+const pText=p=>p.parts().map(x=>typeof x==='string'?x:(x[1]||`[${x[0]}]`)).join('');
+const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
+const pMissing=p=>p.parts().filter(x=>typeof x!=='string'&&!x[1]).map(x=>x[0]);
+function renderPrompts(){
+ $$('[data-prompt]').forEach(el=>{
+  const p=P[+el.dataset.prompt-1];const miss=pMissing(p);
+  el.innerHTML=`<div class="prompt"><div class="ph"><span class="pn">คำสั่งที่ ${p.n}</span><span class="pt">${p.t}</span><span class="use">ใช้กับ${p.use}</span></div>
+   <div class="body">${pHtml(p)}</div>
+   <div class="acts noprint"><button class="big-btn" type="button" data-copy="${p.n}">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div>
+   ${miss.length?`<p class="gap">ช่องสีแดงยังไม่มีข้อมูล: ${miss.map(esc).join(', ')} · <a href="#mine">ไปกรอกข้อมูลกลุ่ม</a> หรือคัดลอกแล้วพิมพ์แก้ใน AI ก็ได้</p>`:'<p class="small">ข้อความสีเหลืองมาจากข้อมูลกลุ่มของท่าน</p>'}</div>`;
+ });
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(pText(P[+b.dataset.copy-1]),'คัดลอกแล้ว ✓ เปิด ChatGPT หรือ Gemini แล้ววาง (กดค้างที่ช่องพิมพ์ แล้วเลือก “วาง”)');});
+
+/* ---------- เช็กลิสต์ ---------- */
+checklist($('#survey'),['<b>คนและกลุ่ม</b> ผู้สอน ผู้ประสานงาน บ้านอาหาร บ้านพัก ผู้นำเที่ยว','<b>พื้นที่</b> พิกัด จุดเริ่ม–จบ ความจุ ห้องน้ำ การเดินทาง ความปลอดภัย','<b>กิจกรรม</b> ขั้นตอน วัตถุดิบ ฤดูกาล เครื่องมือ สิ่งที่นักท่องเที่ยวทำได้','<b>ต้นทุน</b> วัสดุ ค่าแรง เวลาสอน อาหาร ที่พัก ค่าใช้จ่ายร่วม'],{key:'survey',done:'ข้อมูลครบ 4 ด้านแล้ว ✓'});
+checklist($('#share'),['ค่าตอบแทนเจ้าของกิจกรรมและวัสดุ','ค่าอาหาร ที่พัก และผู้นำเที่ยว','เงินส่วนกลางและเงินสำรองที่ตกลงร่วมกัน'],{key:'share',done:'ตกลงครบแล้ว ✓'});
+checklist($('#book'),['จำนวนคนขั้นต่ำ–สูงสุด / รอบเวลา','จองล่วงหน้า / ยกเลิก / อากาศไม่เอื้อ','ผู้รับเงิน ผู้ประสานงาน และบันทึกรายรับ'],{key:'book',done:'ตกลงครบแล้ว ✓'});
+checklist($('#ready'),['ผู้ประกอบการและบ้านที่เข้าร่วมจริง','พิกัด ระยะเวลา ฤดูกาล และความจุ','มาตรการความปลอดภัย / แผนสำรอง','ต้นทุน ราคาขาย และการจัดสรรรายได้','การจอง ติดต่อ ยกเลิก และรับชำระเงิน','ตัวชี้วัด D-HOPE ปีปัจจุบันกับพัฒนาการอำเภอ'],{key:'ready',done:'พร้อมทดสอบเต็มรูปแบบ ✓'});
+
+/* ---------- ใบงาน Canvas ---------- */
+const CV=[
+ {k:'name',l:'01 ชื่อกิจกรรม (ไทย / อังกฤษ)',s:'ใช้คำสั่งที่ 2 ช่วยคิด',auto:()=>val('activity')},
+ {k:'owner',l:'02 ผู้ประกอบการ / เจ้าของภูมิปัญญา',auto:()=>val('host')},
+ {k:'story',l:'03 เรื่องราวและอัตลักษณ์',s:'วางเรื่องเล่าจากคำสั่งที่ 2 แล้วแก้ให้ตรงความจริง',rows:4},
+ {k:'do',l:'04 สิ่งที่นักท่องเที่ยวจะได้ลงมือทำ',s:'ใช้คำสั่งที่ 1 ช่วยคิด'},
+ {k:'steps',l:'05 ขั้นตอนการจัดกิจกรรม',s:'ใช้คำสั่งที่ 3 ช่วยทำตาราง',rows:5},
+ {k:'cap',l:'06 ระยะเวลา / จำนวนผู้เข้าร่วมสูงสุด',auto:()=>val('time')},
+ {k:'place',l:'07 สถานที่จัดกิจกรรม'},
+ {k:'tools',l:'08 วัสดุและอุปกรณ์'},
+ {k:'take',l:'09 สิ่งที่นักท่องเที่ยวได้รับกลับไป'},
+ {k:'price',l:'10 ต้นทุนและราคาขายต่อคน',s:'กดปุ่ม “ใส่ราคานี้ลงใบงาน” ในเครื่องคิดต้นทุน'},
+ {k:'safety',l:'11 ข้อควรระวังด้านความปลอดภัย',s:'ใช้คำสั่งที่ 3'},
+ {k:'contact',l:'12 ช่องทางติดต่อและจองกิจกรรม'}
+];
+let W=store.get('cv',{});
+const cv=k=>(W[k]||'').trim();
+const setW=(k,v)=>{W[k]=v;store.set('cv',W);};
+$('[data-ws="cv"]').innerHTML=CV.map(f=>`<div class="f"><label for="cv-${f.k}">${f.l}${f.s?`<small>${f.s}</small>`:''}</label><textarea id="cv-${f.k}" data-cv="${f.k}" rows="${f.rows||3}"></textarea></div>`).join('');
+CV.forEach(f=>{$('#cv-'+f.k).value=cv(f.k);});
+function prefillCv(force){CV.forEach(f=>{if(!f.auto)return;const el=$('#cv-'+f.k);if(force||!el.value.trim()||el.dataset.auto==='1'){const v=f.auto();if(v||el.dataset.auto==='1'){el.value=v;el.dataset.auto='1';setW(f.k,v);}}});}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cv){t.dataset.auto='0';setW(t.dataset.cv,t.value);renderPitch();}});
+
+/* ---------- ตารางแพ็กเกจ ---------- */
+const D1=[['09.00','ต้อนรับ / เรื่องเล่าชุมชน','จุดต้อนรับและผู้ประสานงาน'],['09.30','สวนกาแฟ / คั่วและดริป','กลุ่มกาแฟ'],['11.00','เรียนรู้ขนแกะ / คอกแกะ','กลุ่มทอผ้าและเจ้าของคอก'],['12.00','อาหารกลางวันพื้นถิ่น','บ้านอาหารที่สมัครใจ'],['13.00','เวิร์กช็อปทำของที่ระลึก','กลุ่มหัตถกรรม'],['14.30–15.30','เลือกซื้อสินค้า / สรุปและกลับ','กลุ่มผลิตภัณฑ์ / ผู้นำเที่ยว']];
+const D2=[['วันที่ 1 · 09.00–10.00','ต้อนรับ / เดินสวนหรือเดินป่า',''],['วันที่ 1 · 11.00–12.00','อาหารกลางวัน',''],['วันที่ 1 · 13.00–16.30','กาแฟ / ทำของที่ระลึก / เข้าที่พัก',''],['วันที่ 1 · 17.30–19.00','ทำอาหารเย็น / ฟังเรื่องเล่า',''],['วันที่ 2 · 07.00','อาหารเช้า / กาแฟ',''],['วันที่ 2 · 08.00','เดินชมวิถีชุมชน',''],['วันที่ 2 · 09.00–10.00','เรียนรู้การทอผ้าขนแกะ',''],['วันที่ 2 · 11.00–12.00','ซื้อผลิตภัณฑ์ / อาหารกลางวัน',''],['วันที่ 2 · 13.00','สรุปและเดินทางกลับ','']];
+let T1=store.get('d1',D1.map(r=>[...r])),T2=store.get('d2',D2.map(r=>[...r]));
+const HC=['เวลา','กิจกรรม','เจ้าภาพ'];
+function drawSched(id,T){$('#'+id).innerHTML=`<tr>${HC.map(h=>`<th>${h}</th>`).join('')}</tr>`+T.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input type="text" aria-label="${HC[j]} แถว ${i+1}" data-t="${id}" data-r="${i}" data-c="${j}" value="${esc(v)}" placeholder="${j===2?'ต้องระบุ':''}"></td>`).join('')}</tr>`).join('');}
+drawSched('d1',T1);drawSched('d2',T2);
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.t)return;const T=t.dataset.t==='d1'?T1:T2;T[+t.dataset.r][+t.dataset.c]=t.value;store.set(t.dataset.t,T);});
+$('#addD1').onclick=()=>{T1.push(['','','']);store.set('d1',T1);drawSched('d1',T1);};
+$('#addD2').onclick=()=>{T2.push(['','','']);store.set('d2',T2);drawSched('d2',T2);};
+
+/* ---------- เครื่องคิดต้นทุน ---------- */
+const CR={
+ 1:[{k:'coffee',l:'กิจกรรมกาแฟ',s:'บาท / คน',v:100},{k:'craft',l:'กิจกรรมหัตถกรรม',s:'บาท / คน',v:150},{k:'lunch',l:'อาหารกลางวัน',s:'บาท / คน',v:120},{k:'guide',l:'ผู้นำเที่ยว',s:'บาท / กลุ่ม (หารตามจำนวนคน)',v:1000,grp:1},{k:'fund',l:'ค่าบริหารและกองกลาง',s:'บาท / คน',v:50}],
+ 2:[{k:'stay',l:'ค่าที่พัก',s:'บาท / คน',v:450},{k:'meal',l:'ค่าอาหารเพิ่มเติม',s:'บาท / คน',v:300},{k:'guide2',l:'ผู้นำเที่ยววันที่ 2',s:'บาท / กลุ่ม',v:0,grp:1},{k:'ins',l:'ประกันภัย / เดินทาง / อื่น ๆ',s:'บาท / คน',v:0}]
+};
+const CDEF={n:10,mark:20};
+let C=store.get('cost',{}),M=store.get('mode',1);
+const cget=(k,d)=>C[k]!=null&&C[k]!==''?C[k]:d;
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:0;};
+const baht=n=>Math.round(n).toLocaleString('th-TH')+' บาท';
+function costRows(){
+ const rows=[...CR[1],...(M===2?CR[2]:[])];
+ $('#costRows').innerHTML=`<div class="crow"><label for="c-n">จำนวนนักท่องเที่ยว<small>คนต่อกลุ่ม</small></label><input type="text" inputmode="numeric" id="c-n" data-c="n" value="${esc(cget('n',CDEF.n))}"></div>`
+  +(M===2?'<h3 style="margin:14px 0 8px">ต้นทุนวันแรก (เหมือนทริป 1 วัน)</h3>':'')
+  +rows.map((r,i)=>(M===2&&r===CR[2][0]?'<h3 style="margin:14px 0 8px">เพิ่มสำหรับค้างคืน</h3>':'')+`<div class="crow"><label for="c-${r.k}">${r.l}<small>${r.s}</small></label><input type="text" inputmode="numeric" id="c-${r.k}" data-c="${r.k}" value="${esc(cget(r.k,r.v))}"></div>`).join('')
+  +`<div class="crow"><label for="c-mark">บวกส่วนต่าง / เงินสำรอง<small>เปอร์เซ็นต์</small></label><input type="text" inputmode="numeric" id="c-mark" data-c="mark" value="${esc(cget('mark',CDEF.mark))}"></div>`;
+ calc();
+}
+let lastPrice=0;
+function calc(){
+ const n=Math.max(1,num(cget('n',CDEF.n)));
+ const rows=[...CR[1],...(M===2?CR[2]:[])];
+ const per=rows.reduce((a,r)=>{const v=num(cget(r.k,r.v));return a+(r.grp?v/n:v);},0);
+ const mk=num(cget('mark',CDEF.mark));
+ const withMark=per*(1+mk/100);
+ const price=Math.ceil(withMark/50)*50;
+ lastPrice=price;
+ $('#rCost').textContent=baht(per);
+ $('#rMarkLbl').textContent=`บวก ${mk}%`;
+ $('#rMark').textContent=baht(withMark);
+ $('#rPrice').textContent=price.toLocaleString('th-TH')+' บาท';
+ $('#rRevLbl').textContent=`รายรับ ${n} คน`;
+ $('#rRev').textContent=baht(price*n);
+ $('#rGain').textContent=baht(price*n-per*n);
+ renderPitch();
+}
+$('#costRows').addEventListener('input',e=>{const t=e.target;if(!t.dataset.c)return;C[t.dataset.c]=t.value;store.set('cost',C);calc();});
+const setMode=m=>{M=m;store.set('mode',M);$('#m1').setAttribute('aria-pressed',String(M===1));$('#m2').setAttribute('aria-pressed',String(M===2));costRows();};
+$('#m1').onclick=()=>setMode(1);$('#m2').onclick=()=>setMode(2);
+$('#toCanvas').onclick=()=>{const n=Math.max(1,num(cget('n',CDEF.n)));const v=`${M===1?'แพ็กเกจ 1 วัน':'แพ็กเกจ 2 วัน 1 คืน'}: ต้นทุน ${$('#rCost').textContent} ต่อคน · ราคาขาย ${lastPrice.toLocaleString('th-TH')} บาทต่อคน (กลุ่ม ${n} คน)`;const el=$('#cv-price');el.value=(el.value.trim()?el.value.trim()+'\n':'')+v;el.dataset.auto='0';setW('price',el.value);renderPitch();toast('ใส่ราคาลงใบงาน Canvas ข้อ 10 แล้ว ✓');};
+
+/* ---------- ประเมิน ---------- */
+const RB=[['ประสบการณ์','เข้าใจเรื่องราวไหม ได้ลงมือทำจริงไหม'],['ความพร้อม','เวลาเหมาะไหม อุปกรณ์และสถานที่พอไหม'],['ความปลอดภัย','เส้นทาง เครื่องมือ อาหาร การดูแลเหมาะไหม'],['ความคุ้มค่า','ราคาสมกับคุณค่าและต้นทุนไหม เจ้าบ้านพอใจไหม']];
+let R=store.get('rubric',[null,null,null,null]);
+const score=()=>R.reduce((a,b)=>a+(b||0),0);
+$('#rubric').innerHTML=RB.map(([h,q],i)=>`<div class="row"><h3>${h}</h3><p>${q}</p><div class="score" role="group" aria-label="${h}" style="margin-top:8px">${[0,1,2,3,4].map(v=>`<button type="button" data-i="${i}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('');
+function renderScore(){
+ $$('#rubric button').forEach(b=>{const on=R[+b.dataset.i]===+b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ const s=score(),done=R.every(v=>v!=null);
+ $('#total').textContent=`${s}/16`;
+ $('#pass').textContent=!done?`ให้คะแนนอีก ${R.filter(v=>v==null).length} ด้าน`:s>=12?'พร้อมทดลองกับนักท่องเที่ยวจริง ✓':'ปรับด้านที่ได้ต่ำก่อน แล้วทดลองอีกรอบ';
+ $('#pass').style.color=done&&s>=12?'var(--c2)':'var(--c4)';
+ renderPitch();
+}
+$('#rubric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R[+b.dataset.i]=+b.dataset.v;store.set('rubric',R);renderScore();});
+let FXN=store.get('fx',{});
+['good','fix','who'].forEach(k=>{$('#fx-'+k).value=FXN[k]||'';});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.fx){FXN[t.dataset.fx]=t.value;store.set('fx',FXN);renderPitch();}});
+
+/* ---------- สรุป ---------- */
+function pitchText(){
+ const L=(h,v)=>v?`${h}: ${v}`:'';
+ const sched=(name,T)=>{const r=T.filter(x=>x[1].trim());return r.length?`${name}\n`+r.map(x=>`- ${x[0]} ${x[1]}${x[2]?` (${x[2]})`:''}`).join('\n'):'';};
+ const out=[
+  L('กลุ่ม',[val('team'),G].filter(Boolean).join(' · ')),
+  ...CV.map(f=>L(f.l.replace(/^\d+ /,''),cv(f.k))),
+  '',sched('แพ็กเกจ 1 วัน',T1),sched('แพ็กเกจ 2 วัน 1 คืน',T2),
+  R.some(v=>v!=null)?`ผลทดลอง: ${score()}/16 (${RB.map((r,i)=>`${r[0]} ${R[i]??'-'}`).join(', ')})`:'',
+  L('สิ่งที่ดี',(FXN.good||'').trim()),L('สิ่งที่ต้องแก้',(FXN.fix||'').trim()),L('ผู้รับผิดชอบ / ขั้นต่อไป',(FXN.who||'').trim())
+ ].filter((x,i,a)=>x!==''||(i>0&&a[i-1]!=='')).join('\n').trim();
+ return out||'ยังไม่มีข้อมูล เริ่มที่ “กลุ่มของท่าน” และใบงาน Canvas แล้วสรุปจะขึ้นที่นี่เอง';
+}
+function renderPitch(){$('#pitchText').textContent=pitchText();}
+$('#copyPitch').onclick=()=>copy(pitchText(),'คัดลอกสรุปแล้ว ✓ วางใน LINE หรืออีเมลส่งผู้ประสานงานได้');
+$('#printBtn').onclick=()=>{try{window.print();}catch(err){toast('เครื่องนี้พิมพ์จากหน้าเว็บไม่ได้ ใช้ปุ่มคัดลอกแทน');}};
+
+/* ---------- ล้างข้อมูล ---------- */
+let clrArm=false;
+$('#clrBtn').onclick=()=>{
+ if(!clrArm){clrArm=true;$('#clrBtn').textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
+ ['data','group','cv','d1','d2','cost','mode','rubric','fx','survey','share','book','ready'].forEach(k=>store.remove(k));
+ location.reload();
+};
+
+function renderAll(){renderPrompts();prefillCv();renderPitch();}
+const big=store.get('big',false);
+document.documentElement.classList.toggle('big',big);
+renderAll();setMode(M);renderScore();
+Lesson.init();
+const fb=document.createElement('button');fb.id='fontBtn';fb.type='button';fb.textContent='ก+';fb.setAttribute('aria-label','ขยายตัวอักษร');fb.setAttribute('aria-pressed',String(big));
+fb.onclick=()=>{const on=!document.documentElement.classList.contains('big');document.documentElement.classList.toggle('big',on);fb.setAttribute('aria-pressed',String(on));store.set('big',on);};
+$('#top').appendChild(fb);
+}
+</script>
+</body>
+</html>

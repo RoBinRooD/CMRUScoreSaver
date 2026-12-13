@@ -198,6 +198,11 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 #pdfroot .sw4 b{display:block;font-family:Prompt;font-weight:600;margin-bottom:2px}
 #pdfroot .pno{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:12px;color:#666}
 .busy{position:fixed;inset:0;z-index:80;background:#fff;display:grid;place-items:center;font-family:Prompt;font-size:22px;text-align:center;padding:20px}
+.banner{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(47,107,58,.18)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#start{padding-top:84px}
+.steps-ol{margin:6px 0 0;padding-left:1.4em}
+.steps-ol li{margin:6px 0;color:var(--text);font-size:.95em}
 .calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px}
@@ -229,22 +234,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 <!-- ========== เริ่ม ========== -->
 <section class="sec" id="start" data-nav="เริ่ม">
 <div class="wrap">
-  <div class="hero">
-    <div>
-      <div class="kicker">อบรมเชิงปฏิบัติการ D-HOPE · 19–20 ธันวาคม 2569 · อ.แม่ลาน้อย จ.แม่ฮ่องสอน</div>
-      <h1>บ้านห้วยห้อม<span class="grad"> จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว</span></h1>
-      <p class="lead" style="margin-top:16px">ออกแบบกิจกรรมที่นักท่องเที่ยวได้ลงมือทำร่วมกับเจ้าของภูมิปัญญา แล้วจัดเป็นเส้นทาง 1 วัน และ 2 วัน 1 คืน พร้อมคิดต้นทุนและราคา</p>
-    </div>
-    <svg class="heroart" viewBox="0 0 400 360" role="img" aria-label="ภูเขา ต้นกาแฟ และแกะ">
-      <rect x="0" y="0" width="400" height="360" rx="28" fill="#eef5ec"/>
-      <path d="M0 230 L90 120 L160 190 L250 90 L400 240 L400 360 L0 360Z" fill="#9cc29a"/>
-      <path d="M0 270 L120 190 L230 260 L320 200 L400 250 L400 360 L0 360Z" fill="#6fa46f"/>
-      <path d="M0 300 Q200 250 400 300 L400 360 L0 360Z" fill="#2f6b3a"/>
-      <circle cx="320" cy="70" r="30" fill="#f2c14e"/>
-      <g transform="translate(70 220)"><rect x="-4" y="0" width="8" height="70" fill="#6b4a2b"/><circle cx="0" cy="-6" r="34" fill="#3f8a4a"/><g fill="#b8322a"><circle cx="-12" cy="2" r="5"/><circle cx="6" cy="-10" r="5"/><circle cx="14" cy="6" r="5"/><circle cx="-4" cy="14" r="5"/></g></g>
-      <g transform="translate(250 268)"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#fbfaf6"/><circle cx="-30" cy="-6" r="20" fill="#fbfaf6"/><circle cx="26" cy="-12" r="22" fill="#fbfaf6"/><circle cx="4" cy="-20" r="22" fill="#fbfaf6"/><ellipse cx="50" cy="-8" rx="16" ry="13" fill="#3b3330"/><rect x="-26" y="22" width="8" height="22" rx="3" fill="#3b3330"/><rect x="16" y="22" width="8" height="22" rx="3" fill="#3b3330"/></g>
-    </svg>
-  </div>
+  <h1 class="sr">บ้านห้วยห้อม จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว · อบรมเชิงปฏิบัติการ D-HOPE 19–20 ธันวาคม 2569 อ.แม่ลาน้อย จ.แม่ฮ่องสอน</h1>
+  <img class="banner" src="hero.webp" width="1672" height="941" alt="บ้านห้วยห้อม จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว · อบรมเชิงปฏิบัติการ D-HOPE 19–20 ธันวาคม 2569 อ.แม่ลาน้อย จ.แม่ฮ่องสอน · ออกแบบกิจกรรมที่นักท่องเที่ยวได้ลงมือทำร่วมกับเจ้าของภูมิปัญญา แล้วจัดเป็นเส้นทาง 1 วัน และ 2 วัน 1 คืน พร้อมคิดต้นทุนและราคา">
   <h2 style="margin-top:40px;font-size:clamp(26px,3.4vw,34px)">วิธีใช้หน้านี้</h2>
   <div class="how">
     <div><b>ทำ SWOT และภาพลักษณ์หมู่บ้าน</b> เป็นทีม ระบบจำไว้ในเครื่องนี้</div>
@@ -275,6 +266,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
     <div class="full"><label for="sw-note">สิ่งที่เห็นและได้ยินจากการลงพื้นที่<small>เขียนรวม ๆ ได้เลย เช่น คนในชุมชนพูดว่าอะไร มีอะไรน่าสนใจ ติดปัญหาอะไร</small></label><textarea id="sw-note" data-sw="note" rows="4" placeholder="เช่น ป้าที่กลุ่มทอผ้าสอนปั่นขนแกะได้ สวนกาแฟเดินจากศาลาประมาณ 10 นาที ทางลื่นหน้าฝน สัญญาณมือถือไม่ค่อยดี"></textarea></div>
   </div>
   <div data-prompt="1"></div>
+  <div class="tip"><span>💬</span><p><b>ใช้แชตเดียวกันตั้งแต่คำสั่งแรกจนจบ</b> อย่ากดเริ่มแชตใหม่ เพราะตอนท้าย AI จะรวบรวมทุกอย่างที่คุยกันออกมาเป็น PDF ให้</p></div>
   <div class="swot" style="margin-top:22px">
     <div class="sw s"><label for="sw-s"><b>S</b> จุดแข็ง<small>สิ่งที่หมู่บ้านมีดีอยู่แล้ว</small></label><textarea id="sw-s" data-sw="s" rows="5" placeholder="เช่น ภูมิปัญญาผ้าทอขนแกะ สวนกาแฟ อาหารพื้นถิ่น เส้นทางเดินป่า"></textarea></div>
     <div class="sw w"><label for="sw-w"><b>W</b> จุดอ่อน<small>สิ่งที่ยังขาดหรือยังไม่พร้อม</small></label><textarea id="sw-w" data-sw="w" rows="5" placeholder="เช่น ยังไม่มีราคาและรอบบริการชัด ป้ายบอกทางน้อย"></textarea></div>
@@ -375,6 +367,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
   <h3 style="margin-top:14px">แตะเลือกกลุ่มประสบการณ์</h3>
   <div class="pickg" id="grpPick" role="group" aria-label="กลุ่มประสบการณ์" style="margin-top:8px"></div>
   <div class="form" id="form" style="margin-top:22px"></div>
+  <p class="small" style="margin-top:8px">นักท่องเที่ยวเป้าหมายใช้จากหัวข้อ “ภาพลักษณ์ที่อยากเป็น” ไม่ต้องกรอกซ้ำ</p>
   <div class="formbar noprint">
     <button class="big-btn ghost" type="button" id="exBtn">ลองใส่ตัวอย่าง “คั่วและดริปกาแฟ”</button>
     <button class="big-btn ghost" type="button" id="clrBtn" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
@@ -390,6 +383,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
   <div class="kicker">ใช้ AI ช่วยออกแบบ</div>
   <h2>คำสั่ง AI พร้อมใช้ เติมข้อมูลกลุ่มของท่านให้แล้ว</h2>
   <p class="lead">AI ช่วยคิดเร็วขึ้น แต่ <b>ชื่อคน พิกัด ราคา ฤดูกาล</b> ต้องมาจากชุมชนจริงเสมอ</p>
+  <div class="tip"><span>💬</span><p>วางคำสั่งต่อใน<b>แชตเดิม</b>ที่ใช้ทำ SWOT ได้เลย</p></div>
   <div data-prompt="3"></div>
   <div data-prompt="4"></div>
   <div data-prompt="5"></div>
@@ -442,10 +436,28 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
       <div class="row"><span id="rRevLbl">รายรับทั้งกลุ่ม</span><b id="rRev"></b></div>
       <div class="row"><span>ส่วนต่างทั้งกลุ่ม</span><b id="rGain"></b></div>
       <p class="small" style="margin-top:10px">สูตร: ต้นทุนต่อคน = ค่าใช้จ่ายต่อคน + (ค่าใช้จ่ายต่อกลุ่ม ÷ จำนวนคน) แล้วบวกส่วนต่าง ปัดขึ้นทีละ 50 บาท</p>
-      <button class="big-btn green noprint" type="button" id="toCanvas" style="margin-top:12px">ใส่ราคานี้ลงใบงาน Canvas</button>
+      <p class="small" style="margin-top:8px;color:var(--c1)">ราคานี้ไปขึ้นที่ใบงาน Canvas ข้อ 10 และข้อสรุป PDF ให้เอง</p>
     </div>
   </div>
   <div class="tip warn"><span>⚠️</span><p>ก่อนตั้งราคาจริง ต้องเพิ่มค่าใช้จ่ายที่ขาด เช่น <b>ผู้นำเที่ยววันที่ 2 ประกันภัย ค่าเดินทาง</b></p></div>
+</div>
+</section>
+
+<!-- ========== ทดลองและประเมิน ========== -->
+<section class="sec" id="test" data-nav="ทดลองและประเมิน">
+<div class="wrap">
+  <div class="kicker">05 · ทดลองและสรุปผล · วันที่ 2</div>
+  <h2>สวมบทบาทนักท่องเที่ยว แล้วให้คะแนน</h2>
+  <p>แตะคะแนนแต่ละด้าน: 0 ยังไม่ได้ · 1 ต้องแก้มาก · 2 พอใช้ · 3 ดี · 4 ดีมากและพร้อมใช้</p>
+  <div class="g2" style="margin-top:16px;align-items:start">
+    <div class="eval" id="rubric" style="grid-template-columns:minmax(0,1fr)"></div>
+    <div class="card" style="text-align:center"><p>คะแนนรวม</p><div class="total" id="total">0/16</div><p id="pass" style="margin-top:10px;font-weight:700"></p></div>
+  </div>
+  <div class="ws" style="margin-top:22px">
+    <div class="f"><label for="fx-good">สิ่งที่ดี</label><textarea id="fx-good" data-fx="good" rows="3"></textarea></div>
+    <div class="f"><label for="fx-fix">สิ่งที่ต้องแก้<small>เขียนข้อละบรรทัด แล้วกดปุ่มด้านล่าง เพื่อส่งเป็นงานในแผนดำเนินงาน</small></label><textarea id="fx-fix" data-fx="fix" rows="3"></textarea></div>
+    <div class="formbar noprint"><button class="big-btn green" type="button" id="fixToPlan">ส่ง “สิ่งที่ต้องแก้” ไปเป็นงานในแผนดำเนินงาน</button></div>
+  </div>
 </div>
 </section>
 
@@ -475,34 +487,28 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 </div>
 </section>
 
-<!-- ========== ทดลองและประเมิน ========== -->
-<section class="sec" id="test" data-nav="ทดลองและประเมิน">
-<div class="wrap">
-  <div class="kicker">05 · ทดลองและสรุปผล · วันที่ 2</div>
-  <h2>สวมบทบาทนักท่องเที่ยว แล้วให้คะแนน</h2>
-  <p>แตะคะแนนแต่ละด้าน: 0 ยังไม่ได้ · 1 ต้องแก้มาก · 2 พอใช้ · 3 ดี · 4 ดีมากและพร้อมใช้</p>
-  <div class="g2" style="margin-top:16px;align-items:start">
-    <div class="eval" id="rubric" style="grid-template-columns:minmax(0,1fr)"></div>
-    <div class="card" style="text-align:center"><p>คะแนนรวม</p><div class="total" id="total">0/16</div><p id="pass" style="margin-top:10px;font-weight:700"></p></div>
-  </div>
-  <div class="ws" style="margin-top:22px">
-    <div class="f"><label for="fx-good">สิ่งที่ดี</label><textarea id="fx-good" data-fx="good" rows="3"></textarea></div>
-    <div class="f"><label for="fx-fix">สิ่งที่ต้องแก้</label><textarea id="fx-fix" data-fx="fix" rows="3"></textarea></div>
-    <div class="f"><label for="fx-who">ผู้รับผิดชอบ / ขั้นตอนถัดไป</label><textarea id="fx-who" data-fx="who" rows="3"></textarea></div>
-  </div>
-</div>
-</section>
-
 <!-- ========== สรุป ========== -->
 <section class="sec" id="pitch" data-nav="ข้อสรุป / PDF">
 <div class="wrap">
   <div class="kicker">ขั้นที่ 5 · ส่งงาน</div>
   <h2>ข้อสรุปแผนดำเนินงาน</h2>
-  <p class="lead">รวม SWOT ภาพลักษณ์ กิจกรรม เส้นทาง ราคา และแผนดำเนินงานให้แล้ว กดดาวน์โหลดเป็น PDF ส่งวิทยากร หรือคัดลอกส่งทาง LINE</p>
+  <p class="lead"><b>วิธีที่ 1</b> ถ้ากรอกบนเว็บไว้แล้ว ระบบรวม SWOT ภาพลักษณ์ กิจกรรม เส้นทาง ราคา และแผนดำเนินงานให้ กดดาวน์โหลดเป็น PDF หรือคัดลอกส่งทาง LINE · <b>ถ้าไม่ได้กรอกบนเว็บ ใช้วิธีที่ 2 ด้านล่าง</b></p>
   <div class="form" style="margin:14px 0 16px"><div class="full"><label for="sumTitle">ชื่อเอกสาร</label><input type="text" id="sumTitle" placeholder="เช่น แผนพัฒนากิจกรรมกาแฟ บ้านห้วยห้อม กลุ่ม 2"></div></div>
   <div class="pitch" id="pitchText"></div>
   <div class="formbar noprint"><button class="big-btn" type="button" id="pdfBtn">ดาวน์โหลด PDF</button><button class="big-btn ghost" type="button" id="copyPitch">คัดลอกข้อความ</button><button class="big-btn ghost" type="button" id="printBtn">พิมพ์</button></div>
   <div data-prompt="8"></div>
+  <div class="ws" style="margin-top:34px;border-color:var(--c1)">
+    <div class="ws-head"><h2 style="margin:0">วิธีที่ 2: ให้ AI ทำ PDF ฉบับสมบูรณ์ แล้วส่งเข้ากลุ่ม LINE</h2></div>
+    <p>ใช้เมื่อคุยกับ AI ครบแล้ว แต่ไม่สะดวกนำคำตอบกลับมากรอกบนเว็บ <b>วางคำสั่งนี้ต่อท้ายในแชตเดิม</b> AI จะรวบรวมทุกอย่างที่คุยกันเป็นเอกสารให้</p>
+    <p class="small">ชื่อกลุ่มและสมาชิกในคำสั่งนี้ ดึงจากหัวข้อ “กลุ่มของท่าน” ให้แล้ว</p>
+    <div data-prompt="9"></div>
+    <h3 style="margin-top:22px">ทำต่อในแอปที่ใช้อยู่</h3>
+    <div class="g2" style="margin-top:10px;align-items:start">
+      <div class="card"><h3>ChatGPT</h3><ol class="steps-ol"><li>วางคำสั่ง แล้วกดส่ง</li><li>รอจนขึ้นไฟล์ให้ดาวน์โหลด แล้วแตะไฟล์</li><li>เปิดไฟล์ดูว่าภาษาไทยไม่เป็นสี่เหลี่ยม ถ้าเพี้ยน พิมพ์ว่า “ทำเป็นไฟล์ Word แทน”</li><li>กดแชร์ เลือก LINE แล้วเลือกกลุ่ม</li></ol></div>
+      <div class="card"><h3>Gemini</h3><ol class="steps-ol"><li>วางคำสั่ง แล้วกดส่ง</li><li>ใต้คำตอบ แตะปุ่มแชร์ แล้วเลือก “ส่งออกไปยังเอกสาร” (Google Docs)</li><li>ใน Google Docs แตะ ⋮ แล้วเลือก “แชร์และส่งออก” > “ส่งสำเนา” > PDF</li><li>เลือก LINE แล้วเลือกกลุ่ม</li></ol></div>
+    </div>
+    <div class="tip"><span>🆘</span><p>ทำไฟล์ไม่ได้จริง ๆ ? กดค้างที่คำตอบของ AI แล้วเลือก<b>คัดลอก</b> นำไปวางในกลุ่ม LINE ได้เลย หรือแคปหน้าจอส่งก็ได้</p></div>
+  </div>
   <h2 style="margin-top:40px">จากหนึ่งหมู่บ้านหลายผลิตภัณฑ์ สู่หนึ่งหมู่บ้านหลายประสบการณ์</h2>
   <p class="lead">ให้ชุมชนเป็นเจ้าของประสบการณ์ และเป็นผู้ได้รับประโยชน์จากการท่องเที่ยว</p>
 </div>
@@ -532,15 +538,15 @@ async function copy(text,msg){
 /* ---------- กลุ่มและข้อมูลตั้งต้น ---------- */
 const GR=['กาแฟ','หัตถกรรมขนแกะ','อาหารพื้นถิ่น','ธรรมชาติและวิถีเกษตร'];
 const F=[
- {k:'team',l:'ชื่อกลุ่ม / สมาชิก',h:'เช่น กลุ่ม 2: ป้าแสง ลุงจันทร์ น้องฝ้าย'},
+ {k:'team',l:'ชื่อกลุ่ม',h:'เช่น กลุ่ม 2 กาแฟ'},
+ {k:'names',l:'ชื่อสมาชิก',h:'เช่น ป้าแสง ลุงจันทร์ น้องฝ้าย'},
  {k:'activity',l:'ชื่อกิจกรรม',h:'เช่น คั่วและดริปกาแฟห้วยห้อม'},
  {k:'host',l:'เจ้าของกิจกรรม / ผู้สอน',h:'เช่น กลุ่มกาแฟบ้านห้วยห้อม'},
- {k:'visitor',l:'นักท่องเที่ยวกลุ่มไหน',h:'เช่น ครอบครัว คนเมืองที่ชอบกาแฟ'},
- {k:'asset',l:'ทุนชุมชนที่ใช้ (ข้อมูลจริง)',s:'คน สถานที่ วัตถุดิบ เรื่องเล่า ที่ยืนยันได้',h:'เช่น สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องได้ มีกระทะคั่วและเครื่องบดมือ',t:2,full:1},
+ {k:'asset',l:'ทุนชุมชนที่ใช้ (ข้อมูลจริง)',s:'คน สถานที่ วัตถุดิบ เรื่องเล่า ที่ยืนยันได้ · ถ้าเว้นไว้ คำสั่ง AI จะใช้จุดแข็งจาก SWOT แทน',h:'เช่น สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องได้ มีกระทะคั่วและเครื่องบดมือ',t:2,full:1},
  {k:'season',l:'ฤดูกาล / ช่วงที่ทำได้',h:'เช่น เก็บกาแฟ พ.ย.–ก.พ. คั่วได้ทั้งปี'},
  {k:'time',l:'เวลาที่มี / จำนวนคนต่อรอบ',h:'เช่น 90 นาที รอบละไม่เกิน 10 คน'}
 ];
-const EX={team:'กลุ่มกาแฟ (สมมติ)',activity:'คั่วและดริปกาแฟห้วยห้อม',host:'กลุ่มกาแฟบ้านห้วยห้อม (สมมติ)',visitor:'ครอบครัวและคนเมืองที่ชอบกาแฟ',asset:'สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องการปลูกได้ มีกระทะคั่วและเครื่องบดมือ ใช้กากกาแฟทำถุงดับกลิ่น',season:'เก็บกาแฟช่วงปลายฝนถึงหน้าหนาว คั่วและดริปได้ทั้งปี',time:'90 นาที รอบละไม่เกิน 10 คน'};
+const EX={team:'กลุ่มกาแฟ (สมมติ)',names:'',activity:'คั่วและดริปกาแฟห้วยห้อม',host:'กลุ่มกาแฟบ้านห้วยห้อม (สมมติ)',asset:'สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องการปลูกได้ มีกระทะคั่วและเครื่องบดมือ ใช้กากกาแฟทำถุงดับกลิ่น',season:'เก็บกาแฟช่วงปลายฝนถึงหน้าหนาว คั่วและดริปได้ทั้งปี',time:'90 นาที รอบละไม่เกิน 10 คน'};
 let D=store.get('data',{});
 let G=store.get('group','');
 const val=k=>(D[k]||'').trim();
@@ -557,7 +563,7 @@ const fillForm=()=>F.forEach(f=>{$('#f-'+f.k).value=D[f.k]||'';});
 fillForm();drawG();
 let st;
 $('#form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;store.set('data',D);renderAll();clearTimeout(st);$('#savedMsg').textContent='บันทึกแล้ว ✓';st=setTimeout(()=>$('#savedMsg').textContent='',1600);});
-$('#exBtn').onclick=()=>{D={...EX};G='กาแฟ';store.set('data',D);store.set('group',G);fillForm();drawG();prefillCv(true);renderAll();toast('ใส่ตัวอย่างแล้ว ลองเลื่อนลงไปดูคำสั่ง AI');};
+$('#exBtn').onclick=()=>{D={...EX};if(!vv('who')){V.who='ครอบครัวและคนเมืองที่ชอบกาแฟ';store.set('vision',V);const w=$('#v-who');if(w)w.value=V.who;}G='กาแฟ';store.set('data',D);store.set('group',G);fillForm();drawG();prefillCv(true);renderAll();toast('ใส่ตัวอย่างแล้ว ลองเลื่อนลงไปดูคำสั่ง AI');};
 
 /* ---------- คำสั่ง AI ---------- */
 const join=(...ks)=>ks.map(val).filter(Boolean).join(' / ');
@@ -565,15 +571,16 @@ const grp=()=>G;
 const P=[
 {n:1,t:'ให้ AI ช่วยจัด SWOT',use:'SWOT หมู่บ้าน',parts:()=>['คุณเป็นที่ปรึกษาการท่องเที่ยวชุมชน ช่วยจัดข้อมูลบ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน เป็น SWOT (จุดแข็ง จุดอ่อน โอกาส อุปสรรค) ด้านละไม่เกิน 5 ข้อ เขียนสั้น ภาษาง่าย จากข้อมูลที่ทีมเห็นจากการลงพื้นที่ ',['สิ่งที่เห็นจากการลงพื้นที่',swl('note')],' และทุนชุมชนที่มี เช่น สวนกาแฟ ผ้าทอขนแกะ อาหารพื้นถิ่น เส้นทางเดินป่า น้ำตกเลโข่ แล้วเสนอแนวทาง 3 ข้อ ว่าจะใช้จุดแข็งคว้าโอกาส และแก้จุดอ่อนอย่างไร ห้ามแต่งข้อมูลที่ไม่มี ถ้าไม่แน่ใจให้เขียนว่า [ต้องถามชุมชน]']},
 {n:2,t:'ภาพลักษณ์หมู่บ้านท่องเที่ยว',use:'ภาพลักษณ์ที่อยากเป็น',parts:()=>['คุณเป็นนักสร้างแบรนด์ท่องเที่ยวชุมชน ช่วยเขียนภาพลักษณ์ที่บ้านห้วยห้อมอยากเป็น 3 แบบ แบบละ 1 ประโยค พร้อมสโลแกนสั้น โดยใช้จุดแข็ง ',['จุดแข็ง',swl('s')],' คำที่ชุมชนอยากให้คนนึกถึง ',['คำสำคัญ',vKeys()],' และนักท่องเที่ยวที่อยากต้อนรับ ',['นักท่องเที่ยว',vv('who')],' ภาษาอบอุ่น จริงใจ ไม่เกินจริง แล้วบอกว่าแต่ละแบบเหมาะกับกิจกรรมแบบไหน']},
- {n:3,t:'แปลงทุนชุมชนเป็นกิจกรรมลงมือทำ',use:'ใบงาน Canvas ข้อ 3–5',parts:()=>['คุณเป็นนักออกแบบประสบการณ์ท่องเที่ยวชุมชน ช่วยออกแบบกิจกรรมกลุ่ม ',['กลุ่มประสบการณ์',grp()],' ของบ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน ทุนชุมชนจริงคือ ',['ทุนชุมชน',val('asset')],' นักท่องเที่ยวคือ ',['กลุ่มนักท่องเที่ยว',val('visitor')],' มีเวลาและจำนวนคน ',['เวลา/จำนวนคน',val('time')],' ฤดูกาล ',['ฤดูกาล',val('season')],' เสนอกิจกรรมที่นักท่องเที่ยวได้ลงมือทำเอง 3 แบบ แต่ละแบบบอกขั้นตอน สิ่งที่ได้กลับบ้าน วัสดุ ข้อควรระวัง และสิ่งที่ต้องถามเจ้าของภูมิปัญญาก่อน ห้ามแต่งชื่อคน สถานที่ หรือประวัติที่ไม่มีในข้อมูล']},
- {n:4,t:'ตั้งชื่อและเขียนเรื่องเล่ากิจกรรม',use:'ใบงาน Canvas ข้อ 1 และ 3',parts:()=>['คุณเป็นนักเล่าเรื่องการท่องเที่ยว ตั้งชื่อกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ใหม่ 3 ชื่อ ทั้งภาษาไทยและอังกฤษ และเขียนเรื่องเล่าสั้น 80–100 คำ สำหรับ ',['นักท่องเที่ยว',val('visitor')],' จากข้อมูลจริง ',['เจ้าของ/ทุนชุมชน',join('host','asset')],' น้ำเสียงอบอุ่น ชวนมาลงมือทำ ห้ามแต่งรางวัล ประวัติ หรือตัวเลข ข้อมูลที่ขาดให้ใส่ [ต้องถามชุมชน]']},
+ {n:3,t:'แปลงทุนชุมชนเป็นกิจกรรมลงมือทำ',use:'ใบงาน Canvas ข้อ 3–5',parts:()=>['คุณเป็นนักออกแบบประสบการณ์ท่องเที่ยวชุมชน ช่วยออกแบบกิจกรรมกลุ่ม ',['กลุ่มประสบการณ์',grp()],' ของบ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน ทุนชุมชนจริงคือ ',['ทุนชุมชน',val('asset')||swl('s')],' นักท่องเที่ยวคือ ',['กลุ่มนักท่องเที่ยว',vv('who')],' มีเวลาและจำนวนคน ',['เวลา/จำนวนคน',val('time')],' ฤดูกาล ',['ฤดูกาล',val('season')],' เสนอกิจกรรมที่นักท่องเที่ยวได้ลงมือทำเอง 3 แบบ แต่ละแบบบอกขั้นตอน สิ่งที่ได้กลับบ้าน วัสดุ ข้อควรระวัง และสิ่งที่ต้องถามเจ้าของภูมิปัญญาก่อน ห้ามแต่งชื่อคน สถานที่ หรือประวัติที่ไม่มีในข้อมูล']},
+ {n:4,t:'ตั้งชื่อและเขียนเรื่องเล่ากิจกรรม',use:'ใบงาน Canvas ข้อ 1 และ 3',parts:()=>['คุณเป็นนักเล่าเรื่องการท่องเที่ยว ตั้งชื่อกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ใหม่ 3 ชื่อ ทั้งภาษาไทยและอังกฤษ และเขียนเรื่องเล่าสั้น 80–100 คำ สำหรับ ',['นักท่องเที่ยว',vv('who')],' จากข้อมูลจริง ',['เจ้าของ/ทุนชุมชน',[val('host'),val('asset')||swl('s')].filter(Boolean).join(' / ')],' น้ำเสียงอบอุ่น ชวนมาลงมือทำ ห้ามแต่งรางวัล ประวัติ หรือตัวเลข ข้อมูลที่ขาดให้ใส่ [ต้องถามชุมชน]']},
  {n:5,t:'ขั้นตอนบริการและข้อควรระวัง',use:'ใบงาน Canvas ข้อ 5, 6 และ 11',parts:()=>['คุณเป็นผู้ประสานงานท่องเที่ยวชุมชน เขียนขั้นตอนบริการกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ตั้งแต่ต้อนรับจนส่งกลับ ภายใน ',['เวลา/จำนวนคน',val('time')],' โดยมี ',['เจ้าของกิจกรรม',val('host')],' เป็นผู้สอน ทำเป็นตารางนาที ใครทำ ทำอะไร แล้วสรุปข้อควรระวังด้านความปลอดภัย สุขอนามัย อากาศไม่เอื้อ และสิ่งที่ต้องเตรียมก่อนวันจริง เขียนภาษาง่าย']},
- {n:6,t:'จัดเส้นทาง 1 วัน และ 2 วัน 1 คืน',use:'ตารางแพ็กเกจ',parts:()=>['คุณเป็นผู้ออกแบบโปรแกรมท่องเที่ยวชุมชน จัดเส้นทางบ้านห้วยห้อม 2 แบบ คือ 1 วัน (09.00–15.30) และ 2 วัน 1 คืน โดยมีกิจกรรมของเรา ',['ชื่อกิจกรรม',val('activity')],' รวมกับกาแฟ หัตถกรรมขนแกะ อาหารพื้นถิ่น และเดินป่า/วิถีเกษตร สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ทำเป็นตาราง เวลา กิจกรรม เจ้าภาพ (เว้นชื่อจริงเป็น [ต้องระบุ]) และเวลาเดินทางระหว่างจุด ให้มีเวลาพักและห้องน้ำ ไม่แน่นเกินไป']},
-{n:7,t:'ร่างแผนดำเนินงาน',use:'แผนดำเนินงาน',parts:()=>['คุณเป็นผู้ช่วยวางแผนพัฒนาท่องเที่ยวชุมชน ร่างแผนดำเนินงาน 3 เดือนให้บ้านห้วยห้อม เพื่อไปสู่ภาพลักษณ์ ',['ภาพลักษณ์',vv('line')],' โดยใช้จุดแข็ง ',['จุดแข็ง',swl('s')],' แก้จุดอ่อน ',['จุดอ่อน',swl('w')],' และพัฒนากิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ทำเป็นตาราง: งานที่ต้องทำ | ผู้รับผิดชอบ (ใส่ [ต้องระบุ]) | ช่วงเวลา | งบประมาณโดยประมาณ (ใส่ [ต้องประเมิน] ถ้าไม่รู้) | ตัวชี้วัดความสำเร็จ ไม่เกิน 8 งาน เรียงตามลำดับที่ควรทำก่อน รวมการทดลองกับนักท่องเที่ยวจริงด้วย']},
- {n:8,t:'ข้อความประชาสัมพันธ์',use:'สื่อ / แผนที่ / QR',parts:()=>['คุณเป็นผู้ช่วยทำสื่อท่องเที่ยวชุมชน เขียนโพสต์ Facebook 1 โพสต์ และข้อความสั้นสำหรับป้าย QR Code ของกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' บ้านห้วยห้อม สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ใช้ข้อมูลจริง ',['ทุนชุมชน',val('asset')],' บอกสิ่งที่จะได้ลงมือทำ ระยะเวลา และช่องทางจอง [ต้องระบุ] ห้ามแต่งรีวิว ราคา หรือโปรโมชัน']}
+ {n:6,t:'จัดเส้นทาง 1 วัน และ 2 วัน 1 คืน',use:'ตารางแพ็กเกจ',parts:()=>['คุณเป็นผู้ออกแบบโปรแกรมท่องเที่ยวชุมชน จัดเส้นทางบ้านห้วยห้อม 2 แบบ คือ 1 วัน (09.00–15.30) และ 2 วัน 1 คืน โดยมีกิจกรรมของเรา ',['ชื่อกิจกรรม',val('activity')],' รวมกับกาแฟ หัตถกรรมขนแกะ อาหารพื้นถิ่น และเดินป่า/วิถีเกษตร สำหรับ ',['นักท่องเที่ยว',vv('who')],' ทำเป็นตาราง เวลา กิจกรรม เจ้าภาพ (เว้นชื่อจริงเป็น [ต้องระบุ]) และเวลาเดินทางระหว่างจุด ให้มีเวลาพักและห้องน้ำ ไม่แน่นเกินไป']},
+{n:7,t:'ร่างแผนดำเนินงาน',use:'แผนดำเนินงาน',parts:()=>['คุณเป็นผู้ช่วยวางแผนพัฒนาท่องเที่ยวชุมชน ร่างแผนดำเนินงาน 3 เดือนให้บ้านห้วยห้อม เพื่อไปสู่ภาพลักษณ์ ',['ภาพลักษณ์',vv('line')],' โดยใช้จุดแข็ง ',['จุดแข็ง',swl('s')],' แก้จุดอ่อน ',['จุดอ่อน',swl('w')],' และพัฒนากิจกรรม ',['ชื่อกิจกรรม',val('activity')],(FXN&&fixLines().length?' โดยต้องแก้สิ่งที่พบจากการทดลอง: '+fixLines().join(', '):''),' ทำเป็นตาราง: งานที่ต้องทำ | ผู้รับผิดชอบ (ใส่ [ต้องระบุ]) | ช่วงเวลา | งบประมาณโดยประมาณ (ใส่ [ต้องประเมิน] ถ้าไม่รู้) | ตัวชี้วัดความสำเร็จ ไม่เกิน 8 งาน เรียงตามลำดับที่ควรทำก่อน รวมการทดลองกับนักท่องเที่ยวจริงด้วย']},
+ {n:8,t:'ข้อความประชาสัมพันธ์',use:'สื่อ / แผนที่ / QR',parts:()=>['คุณเป็นผู้ช่วยทำสื่อท่องเที่ยวชุมชน เขียนโพสต์ Facebook 1 โพสต์ และข้อความสั้นสำหรับป้าย QR Code ของกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' บ้านห้วยห้อม สำหรับ ',['นักท่องเที่ยว',vv('who')],' ใช้ข้อมูลจริง ',['ทุนชุมชน',val('asset')||swl('s')],' บอกสิ่งที่จะได้ลงมือทำ ระยะเวลา และช่องทางจอง [ต้องระบุ] ห้ามแต่งรีวิว ราคา หรือโปรโมชัน']},
+{n:9,t:'รวบรวมทั้งหมดเป็น PDF ฉบับสมบูรณ์',use:'ส่งเข้ากลุ่ม LINE',parts:()=>['จากทุกอย่างที่เราคุยกันในแชตนี้ทั้งหมด ช่วยรวบรวมเป็นเอกสาร “ข้อสรุปแผนดำเนินงาน บ้านห้วยห้อม” ฉบับสมบูรณ์ ขนาด A4 สำหรับส่งวิทยากร\nหัวเอกสาร: อบรม D-HOPE บ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน 19–20 ธ.ค. 2569 · ',['ชื่อกลุ่ม',[val('team'),G].filter(Boolean).join(' · ')],' · สมาชิก ',['ชื่อสมาชิก',val('names')],'\nเรียงหัวข้อดังนี้\n1) SWOT หมู่บ้าน (จุดแข็ง จุดอ่อน โอกาส อุปสรรค เป็นตาราง 2×2)\n2) ภาพลักษณ์หมู่บ้านท่องเที่ยวที่เลือก 1 ประโยค และนักท่องเที่ยวเป้าหมาย\n3) กิจกรรมที่ออกแบบ: ชื่อ (ไทย/อังกฤษ) เจ้าของกิจกรรม เรื่องเล่า สิ่งที่นักท่องเที่ยวได้ลงมือทำ ขั้นตอน เวลาและจำนวนคน สถานที่ วัสดุ สิ่งที่ได้กลับบ้าน ข้อควรระวัง ช่องทางติดต่อ\n4) เส้นทาง 1 วัน และ 2 วัน 1 คืน เป็นตาราง เวลา | กิจกรรม | เจ้าภาพ\n5) ต้นทุนและราคาขายต่อคน พร้อมวิธีคิด\n6) แผนดำเนินงานเป็นตาราง งาน | ผู้รับผิดชอบ | ช่วงเวลา | งบประมาณ | ตัวชี้วัด\n7) สิ่งที่ต้องยืนยันกับชุมชนก่อนเปิดขาย\nกติกา: ใช้เฉพาะข้อมูลที่อยู่ในแชตนี้ ห้ามแต่งชื่อคน สถานที่ ราคา หรือตัวเลขเพิ่ม หัวข้อไหนยังไม่ได้คุยให้เขียนว่า [ยังไม่มีข้อมูล] ใช้ภาษาง่าย\nสร้างเป็นไฟล์ PDF ให้ดาวน์โหลด ใช้ฟอนต์ที่แสดงภาษาไทยได้ถูกต้อง (เช่น Sarabun หรือ Noto Sans Thai) ตั้งชื่อไฟล์ว่า แผนดำเนินงาน_บ้านห้วยห้อม_',['ชื่อกลุ่ม',val('team')],' ถ้าสร้างไฟล์ไม่ได้ ให้แสดงเป็นเอกสารที่จัดหัวข้อเรียบร้อยในแชต เพื่อคัดลอกไปส่งต่อได้']}
 ];
 const pText=p=>p.parts().map(x=>typeof x==='string'?x:(x[1]||`[${x[0]}]`)).join('');
-const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
+const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x).replace(/\n/g,'<br>'):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
 const pMissing=p=>p.parts().filter(x=>typeof x!=='string'&&!x[1]).map(x=>x[0]);
 function renderPrompts(){
  $$('[data-prompt]').forEach(el=>{
@@ -590,7 +597,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 checklist($('#survey'),['<b>คนและกลุ่ม</b> ผู้สอน ผู้ประสานงาน บ้านอาหาร บ้านพัก ผู้นำเที่ยว','<b>พื้นที่</b> พิกัด จุดเริ่ม–จบ ความจุ ห้องน้ำ การเดินทาง ความปลอดภัย','<b>กิจกรรม</b> ขั้นตอน วัตถุดิบ ฤดูกาล เครื่องมือ สิ่งที่นักท่องเที่ยวทำได้','<b>ต้นทุน</b> วัสดุ ค่าแรง เวลาสอน อาหาร ที่พัก ค่าใช้จ่ายร่วม'],{key:'survey',done:'ข้อมูลครบ 4 ด้านแล้ว ✓'});
 checklist($('#share'),['ค่าตอบแทนเจ้าของกิจกรรมและวัสดุ','ค่าอาหาร ที่พัก และผู้นำเที่ยว','เงินส่วนกลางและเงินสำรองที่ตกลงร่วมกัน'],{key:'share',done:'ตกลงครบแล้ว ✓'});
 checklist($('#book'),['จำนวนคนขั้นต่ำ–สูงสุด / รอบเวลา','จองล่วงหน้า / ยกเลิก / อากาศไม่เอื้อ','ผู้รับเงิน ผู้ประสานงาน และบันทึกรายรับ'],{key:'book',done:'ตกลงครบแล้ว ✓'});
-checklist($('#ready'),['ผู้ประกอบการและบ้านที่เข้าร่วมจริง','พิกัด ระยะเวลา ฤดูกาล และความจุ','มาตรการความปลอดภัย / แผนสำรอง','ต้นทุน ราคาขาย และการจัดสรรรายได้','การจอง ติดต่อ ยกเลิก และรับชำระเงิน','ตัวชี้วัด D-HOPE ปีปัจจุบันกับพัฒนาการอำเภอ'],{key:'ready',done:'พร้อมทดสอบเต็มรูปแบบ ✓'});
+const READY=['ผู้ประกอบการและบ้านที่เข้าร่วมจริง','พิกัด ระยะเวลา ฤดูกาล และความจุ','มาตรการความปลอดภัย / แผนสำรอง','ต้นทุน ราคาขาย และการจัดสรรรายได้','การจอง ติดต่อ ยกเลิก และรับชำระเงิน','ตัวชี้วัด D-HOPE ปีปัจจุบันกับพัฒนาการอำเภอ'];
+checklist($('#ready'),READY,{key:'ready',done:'พร้อมทดสอบเต็มรูปแบบ ✓',onChange:()=>{try{renderPitch();}catch(e){}}});
 
 /* ---------- ใบงาน Canvas ---------- */
 const CV=[
@@ -599,11 +607,11 @@ const CV=[
  {k:'story',l:'03 เรื่องราวและอัตลักษณ์',s:'วางเรื่องเล่าจากคำสั่งที่ 4 แล้วแก้ให้ตรงความจริง',rows:4},
  {k:'do',l:'04 สิ่งที่นักท่องเที่ยวจะได้ลงมือทำ',s:'ใช้คำสั่งที่ 3 ช่วยคิด'},
  {k:'steps',l:'05 ขั้นตอนการจัดกิจกรรม',s:'ใช้คำสั่งที่ 5 ช่วยทำตาราง',rows:5},
- {k:'cap',l:'06 ระยะเวลา / จำนวนผู้เข้าร่วมสูงสุด',auto:()=>val('time')},
+ {k:'cap',l:'06 ระยะเวลา / จำนวนผู้เข้าร่วมสูงสุด',auto:()=>[val('time'),val('season')?`ฤดูกาล: ${val('season')}`:''].filter(Boolean).join(' · ')},
  {k:'place',l:'07 สถานที่จัดกิจกรรม'},
  {k:'tools',l:'08 วัสดุและอุปกรณ์'},
  {k:'take',l:'09 สิ่งที่นักท่องเที่ยวได้รับกลับไป'},
- {k:'price',l:'10 ต้นทุนและราคาขายต่อคน',s:'กดปุ่ม “ใส่ราคานี้ลงใบงาน” ในเครื่องคิดต้นทุน'},
+ {k:'price',l:'10 ต้นทุนและราคาขายต่อคน',s:'เชื่อมกับเครื่องคิดต้นทุนอัตโนมัติ แก้เองได้',auto:()=>priceLine()},
  {k:'safety',l:'11 ข้อควรระวังด้านความปลอดภัย',s:'ใช้คำสั่งที่ 5'},
  {k:'contact',l:'12 ช่องทางติดต่อและจองกิจกรรม'}
 ];
@@ -660,12 +668,12 @@ function calc(){
  $('#rRevLbl').textContent=`รายรับ ${n} คน`;
  $('#rRev').textContent=baht(price*n);
  $('#rGain').textContent=baht(price*n-per*n);
- renderPitch();
+ prefillCv();renderPitch();
 }
 $('#costRows').addEventListener('input',e=>{const t=e.target;if(!t.dataset.c)return;C[t.dataset.c]=t.value;store.set('cost',C);calc();});
 const setMode=m=>{M=m;store.set('mode',M);$('#m1').setAttribute('aria-pressed',String(M===1));$('#m2').setAttribute('aria-pressed',String(M===2));costRows();};
 $('#m1').onclick=()=>setMode(1);$('#m2').onclick=()=>setMode(2);
-$('#toCanvas').onclick=()=>{const n=Math.max(1,num(cget('n',CDEF.n)));const v=`${M===1?'แพ็กเกจ 1 วัน':'แพ็กเกจ 2 วัน 1 คืน'}: ต้นทุน ${$('#rCost').textContent} ต่อคน · ราคาขาย ${lastPrice.toLocaleString('th-TH')} บาทต่อคน (กลุ่ม ${n} คน)`;const el=$('#cv-price');el.value=(el.value.trim()?el.value.trim()+'\n':'')+v;el.dataset.auto='0';setW('price',el.value);renderPitch();toast('ใส่ราคาลงใบงาน Canvas ข้อ 10 แล้ว ✓');};
+function priceLine(){if(!lastPrice)return '';const n=Math.max(1,num(cget('n',CDEF.n)));return `${M===1?'แพ็กเกจ 1 วัน':'แพ็กเกจ 2 วัน 1 คืน'}: ต้นทุน ${$('#rCost').textContent} ต่อคน · ราคาขาย ${lastPrice.toLocaleString('th-TH')} บาทต่อคน (กลุ่ม ${n} คน)`;}
 
 
 /* ---------- SWOT / ภาพลักษณ์ ---------- */
@@ -684,7 +692,12 @@ let AP=store.get('ap',[['ทดลองกิจกรรมกับนัก�
 function drawAp(){$('#ap').innerHTML=`<tr>${AH.map(h=>`<th>${h}</th>`).join('')}</tr>`+AP.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input type="text" aria-label="${AH[j]} แถว ${i+1}" data-ap-r="${i}" data-ap-c="${j}" value="${esc(v)}" placeholder="${AH[j]}"></td>`).join('')}</tr>`).join('');}
 drawAp();
 $('#ap').addEventListener('input',e=>{const t=e.target;if(t.dataset.apR==null)return;AP[+t.dataset.apR][+t.dataset.apC]=t.value;store.set('ap',AP);renderPitch();});
+const fixLines=()=>(FXN.fix||'').split(/\n+/).map(x=>x.replace(/^[-•\d.)\s]+/,'').trim()).filter(Boolean);
+$('#fixToPlan').onclick=()=>{const have=new Set(AP.map(r=>r[0].trim()));const add=fixLines().filter(x=>!have.has(x));if(!add.length){toast(fixLines().length?'งานเหล่านี้อยู่ในแผนแล้ว':'ยังไม่ได้เขียนสิ่งที่ต้องแก้');return;}
+ AP=AP.filter(r=>r.some(v=>v.trim())).concat(add.map(x=>[x,'','','','']));store.set('ap',AP);drawAp();renderPitch();toast(`เพิ่ม ${add.length} งานลงแผนดำเนินงานแล้ว ✓ ไปเติมผู้รับผิดชอบและช่วงเวลา`);};
 $('#addAp').onclick=()=>{AP.push(['','','','','']);store.set('ap',AP);drawAp();};
+
+
 
 /* ---------- ประเมิน ---------- */
 const RB=[['ประสบการณ์','เข้าใจเรื่องราวไหม ได้ลงมือทำจริงไหม'],['ความพร้อม','เวลาเหมาะไหม อุปกรณ์และสถานที่พอไหม'],['ความปลอดภัย','เส้นทาง เครื่องมือ อาหาร การดูแลเหมาะไหม'],['ความคุ้มค่า','ราคาสมกับคุณค่าและต้นทุนไหม เจ้าบ้านพอใจไหม']];
@@ -701,8 +714,8 @@ function renderScore(){
 }
 $('#rubric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R[+b.dataset.i]=+b.dataset.v;store.set('rubric',R);renderScore();});
 let FXN=store.get('fx',{});
-['good','fix','who'].forEach(k=>{$('#fx-'+k).value=FXN[k]||'';});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.fx){FXN[t.dataset.fx]=t.value;store.set('fx',FXN);renderPitch();}});
+['good','fix'].forEach(k=>{$('#fx-'+k).value=FXN[k]||'';});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.fx){FXN[t.dataset.fx]=t.value;store.set('fx',FXN);renderPrompts();renderPitch();}});
 
 /* ---------- สรุป ---------- */
 const apRows=()=>AP.filter(r=>r.some(v=>v.trim()));
@@ -713,10 +726,12 @@ function pitchText(){
   [(($('#sumTitle')||{}).value||'').trim()],
   ['SWOT',L('จุดแข็ง',sw('s')),L('จุดอ่อน',sw('w')),L('โอกาส',sw('o')),L('อุปสรรค',sw('t'))],
   ['ภาพลักษณ์ที่อยากเป็น',vv('line'),L('คำสำคัญ',vKeys()),L('นักท่องเที่ยวเป้าหมาย',vv('who'))],
-  ['กิจกรรม',L('กลุ่ม',[val('team'),G].filter(Boolean).join(' · ')),...CV.map(f=>L(f.l.replace(/^\d+ /,''),cv(f.k)))],
+  ['กิจกรรม',L('กลุ่ม',[val('team'),G].filter(Boolean).join(' · ')),L('สมาชิก',val('names')),...CV.filter(f=>f.k!=='price').map(f=>L(f.l.replace(/^\d+ /,''),cv(f.k)))],
+  ['ต้นทุนและราคา',cv('price')||priceLine()],
   [sched('แพ็กเกจ 1 วัน',T1)],[sched('แพ็กเกจ 2 วัน 1 คืน',T2)],
   ['แผนดำเนินงาน',...apRows().map(r=>`- ${r[0]||'-'}${r[1]?` | ${r[1]}`:''}${r[2]?` | ${r[2]}`:''}${r[3]?` | ${r[3]} บาท`:''}${r[4]?` | วัดผล: ${r[4]}`:''}`)],
-  ['ผลทดลอง',R.some(v=>v!=null)?`${score()}/16 (${RB.map((r,i)=>`${r[0]} ${R[i]??'-'}`).join(', ')})`:'',L('สิ่งที่ดี',(FXN.good||'').trim()),L('สิ่งที่ต้องแก้',(FXN.fix||'').trim()),L('ผู้รับผิดชอบ / ขั้นต่อไป',(FXN.who||'').trim())]
+  ['สิ่งที่ยังต้องยืนยันก่อนเปิดขาย',...READY.filter((x,i)=>!(store.get('ready',[])[i])).map(x=>'- '+x)],
+  ['ผลทดลอง',R.some(v=>v!=null)?`${score()}/16 (${RB.map((r,i)=>`${r[0]} ${R[i]??'-'}`).join(', ')})`:'',L('สิ่งที่ดี',(FXN.good||'').trim()),L('สิ่งที่ต้องแก้',(FXN.fix||'').trim())]
  ];
  const out=blocks.map(b=>{const items=b.slice(1).filter(Boolean);if(b.length===1)return b[0]||'';return items.length?[b[0],...items].join('\n'):'';}).filter(Boolean).join('\n\n');
  return out||'ยังไม่มีข้อมูล เริ่มที่ SWOT หมู่บ้าน แล้วข้อสรุปจะขึ้นที่นี่เอง';
@@ -732,18 +747,19 @@ const H=v=>esc(v||'').trim()||'<span style="color:#999">-</span>';
 function pdfBlocks(){
  const title=($('#sumTitle').value||'').trim()||`ข้อสรุปแผนดำเนินงาน ${val('activity')||'กิจกรรมท่องเที่ยว'}`;
  const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
- const cvRows=CV.filter(f=>cv(f.k)).map(f=>`<tr><th style="width:34%">${esc(f.l.replace(/^\d+ /,''))}</th><td>${H(cv(f.k))}</td></tr>`).join('');
+ const cvRows=CV.filter(f=>f.k!=='price'&&cv(f.k)).map(f=>`<tr><th style="width:34%">${esc(f.l.replace(/^\d+ /,''))}</th><td>${H(cv(f.k))}</td></tr>`).join('');
  const sch=(T)=>`<table><tr><th style="width:26%">เวลา</th><th>กิจกรรม</th><th style="width:32%">เจ้าภาพ</th></tr>${T.filter(x=>x.some(v=>v.trim())).map(x=>`<tr><td>${H(x[0])}</td><td>${H(x[1])}</td><td>${H(x[2])}</td></tr>`).join('')}</table>`;
  const out=[
-  `<h1>${esc(title)}</h1><p class="sub">D-HOPE บ้านห้วยห้อม ต.ห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน · ${esc([val('team'),G].filter(Boolean).join(' · '))} · ${d}</p>`,
+  `<h1>${esc(title)}</h1><p class="sub">D-HOPE บ้านห้วยห้อม ต.ห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน · ${esc([val('team'),G,val('names')?'สมาชิก '+val('names'):''].filter(Boolean).join(' · '))} · ${d}</p>`,
   `<h2>1. SWOT หมู่บ้าน</h2><div class="sw4"><div><b>จุดแข็ง (S)</b>${H(sw('s'))}</div><div><b>จุดอ่อน (W)</b>${H(sw('w'))}</div><div><b>โอกาส (O)</b>${H(sw('o'))}</div><div><b>อุปสรรค (T)</b>${H(sw('t'))}</div></div>`,
   `<h2>2. ภาพลักษณ์ที่อยากเป็น</h2><p><b>${H(vv('line'))}</b></p><p>คำสำคัญ: ${H(vKeys())}</p><p>นักท่องเที่ยวเป้าหมาย: ${H(vv('who'))}</p>`,
   `<h2>3. กิจกรรมที่ออกแบบ</h2>${cvRows?`<table>${cvRows}</table>`:'<p>-</p>'}`,
   `<h2>4. เส้นทางแพ็กเกจ 1 วัน</h2>${sch(T1)}`,
   `<h2>5. เส้นทางแพ็กเกจ 2 วัน 1 คืน</h2>${sch(T2)}`,
-  `<h2>6. ราคาเบื้องต้น</h2><p>${esc(M===1?'แพ็กเกจ 1 วัน':'แพ็กเกจ 2 วัน 1 คืน')}: ต้นทุน ${esc($('#rCost').textContent)} ต่อคน · ราคาขาย ${lastPrice.toLocaleString('th-TH')} บาทต่อคน (กลุ่ม ${Math.max(1,num(cget('n',CDEF.n)))} คน) · เป็นราคาเบื้องต้น ต้องยืนยันต้นทุนจริงกับชุมชน</p>`,
+  `<h2>6. ต้นทุนและราคาเบื้องต้น</h2><p>${H(cv('price')||priceLine())}</p><p style="color:#555">เป็นราคาเบื้องต้น ต้องยืนยันต้นทุนจริงกับชุมชน</p>`,
   `<h2>7. แผนดำเนินงาน</h2><table><tr>${AH.map(h=>`<th>${h}</th>`).join('')}</tr>${(apRows().length?apRows():[['','','','','']]).map(r=>`<tr>${r.map(v=>`<td>${H(v)}</td>`).join('')}</tr>`).join('')}</table>`,
-  `<h2>8. ผลทดลองและขั้นต่อไป</h2><p>คะแนน: ${R.some(v=>v!=null)?`${score()}/16 (${RB.map((r,i)=>`${r[0]} ${R[i]??'-'}`).join(', ')})`:'-'}</p><p>สิ่งที่ดี: ${H(FXN.good)}</p><p>สิ่งที่ต้องแก้: ${H(FXN.fix)}</p><p>ผู้รับผิดชอบ / ขั้นต่อไป: ${H(FXN.who)}</p>`
+  `<h2>8. ผลทดลอง</h2><p>คะแนน: ${R.some(v=>v!=null)?`${score()}/16 (${RB.map((r,i)=>`${r[0]} ${R[i]??'-'}`).join(', ')})`:'-'}</p><p>สิ่งที่ดี: ${H(FXN.good)}</p><p>สิ่งที่ต้องแก้: ${H(FXN.fix)}</p>`,
+  `<h2>9. สิ่งที่ยังต้องยืนยันก่อนเปิดขาย</h2>${(()=>{const st=store.get('ready',[]);const left=READY.filter((x,i)=>!st[i]);return left.length?`<table>${left.map(x=>`<tr><td>☐ ${esc(x)}</td></tr>`).join('')}</table>`:'<p>ยืนยันครบทุกข้อแล้ว</p>';})()}`
  ];
  return out;
 }

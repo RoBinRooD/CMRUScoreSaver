@@ -121,7 +121,7 @@ export async function resumeCheckIn(ctx, onClose) {
 /* ---------- อาจารย์: จอ QR ---------- */
 
 let qrLoading;
-export function loadQr() {
+function loadQr() {
   qrLoading ??= new Promise((resolve, reject) => {
     if (window.qrcode) return resolve(window.qrcode);
     const s = document.createElement('script');
@@ -134,7 +134,7 @@ export function loadQr() {
   return qrLoading;
 }
 
-export function drawQr(qrcode, canvas, text) {
+function drawQr(qrcode, canvas, text) {
   const q = qrcode(0, 'M');
   q.addData(text);
   q.make();

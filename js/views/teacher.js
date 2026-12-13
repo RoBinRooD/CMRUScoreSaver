@@ -589,7 +589,7 @@ async function exams(body, ctx) {
 /* ---------- สมุดคะแนน ---------- */
 
 let xlsxLoading;
-export function loadXlsx() {
+function loadXlsx() {
   xlsxLoading ??= new Promise((resolve, reject) => {
     if (window.XLSX) return resolve(window.XLSX);
     const s = document.createElement('script');

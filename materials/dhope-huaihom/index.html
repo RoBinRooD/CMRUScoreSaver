@@ -198,6 +198,9 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 #pdfroot .sw4 b{display:block;font-family:Prompt;font-weight:600;margin-bottom:2px}
 #pdfroot .pno{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:12px;color:#666}
 .busy{position:fixed;inset:0;z-index:80;background:#fff;display:grid;place-items:center;font-family:Prompt;font-size:22px;text-align:center;padding:20px}
+.banner{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(47,107,58,.18)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#start{padding-top:84px}
 .calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px}
@@ -229,22 +232,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 <!-- ========== เริ่ม ========== -->
 <section class="sec" id="start" data-nav="เริ่ม">
 <div class="wrap">
-  <div class="hero">
-    <div>
-      <div class="kicker">อบรมเชิงปฏิบัติการ D-HOPE · 19–20 ธันวาคม 2569 · อ.แม่ลาน้อย จ.แม่ฮ่องสอน</div>
-      <h1>บ้านห้วยห้อม<span class="grad"> จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว</span></h1>
-      <p class="lead" style="margin-top:16px">ออกแบบกิจกรรมที่นักท่องเที่ยวได้ลงมือทำร่วมกับเจ้าของภูมิปัญญา แล้วจัดเป็นเส้นทาง 1 วัน และ 2 วัน 1 คืน พร้อมคิดต้นทุนและราคา</p>
-    </div>
-    <svg class="heroart" viewBox="0 0 400 360" role="img" aria-label="ภูเขา ต้นกาแฟ และแกะ">
-      <rect x="0" y="0" width="400" height="360" rx="28" fill="#eef5ec"/>
-      <path d="M0 230 L90 120 L160 190 L250 90 L400 240 L400 360 L0 360Z" fill="#9cc29a"/>
-      <path d="M0 270 L120 190 L230 260 L320 200 L400 250 L400 360 L0 360Z" fill="#6fa46f"/>
-      <path d="M0 300 Q200 250 400 300 L400 360 L0 360Z" fill="#2f6b3a"/>
-      <circle cx="320" cy="70" r="30" fill="#f2c14e"/>
-      <g transform="translate(70 220)"><rect x="-4" y="0" width="8" height="70" fill="#6b4a2b"/><circle cx="0" cy="-6" r="34" fill="#3f8a4a"/><g fill="#b8322a"><circle cx="-12" cy="2" r="5"/><circle cx="6" cy="-10" r="5"/><circle cx="14" cy="6" r="5"/><circle cx="-4" cy="14" r="5"/></g></g>
-      <g transform="translate(250 268)"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#fbfaf6"/><circle cx="-30" cy="-6" r="20" fill="#fbfaf6"/><circle cx="26" cy="-12" r="22" fill="#fbfaf6"/><circle cx="4" cy="-20" r="22" fill="#fbfaf6"/><ellipse cx="50" cy="-8" rx="16" ry="13" fill="#3b3330"/><rect x="-26" y="22" width="8" height="22" rx="3" fill="#3b3330"/><rect x="16" y="22" width="8" height="22" rx="3" fill="#3b3330"/></g>
-    </svg>
-  </div>
+  <h1 class="sr">บ้านห้วยห้อม จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว · อบรมเชิงปฏิบัติการ D-HOPE 19–20 ธันวาคม 2569 อ.แม่ลาน้อย จ.แม่ฮ่องสอน</h1>
+  <img class="banner" src="hero.webp" width="1672" height="941" alt="บ้านห้วยห้อม จากทุนชุมชน สู่ประสบการณ์ท่องเที่ยว · อบรมเชิงปฏิบัติการ D-HOPE 19–20 ธันวาคม 2569 อ.แม่ลาน้อย จ.แม่ฮ่องสอน · ออกแบบกิจกรรมที่นักท่องเที่ยวได้ลงมือทำร่วมกับเจ้าของภูมิปัญญา แล้วจัดเป็นเส้นทาง 1 วัน และ 2 วัน 1 คืน พร้อมคิดต้นทุนและราคา">
   <h2 style="margin-top:40px;font-size:clamp(26px,3.4vw,34px)">วิธีใช้หน้านี้</h2>
   <div class="how">
     <div><b>ทำ SWOT และภาพลักษณ์หมู่บ้าน</b> เป็นทีม ระบบจำไว้ในเครื่องนี้</div>

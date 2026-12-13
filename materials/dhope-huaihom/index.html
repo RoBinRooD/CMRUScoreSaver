@@ -243,6 +243,11 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
     <div><b>กด “คัดลอกคำสั่ง”</b> แล้ววางใน ChatGPT หรือ Gemini ให้ AI ช่วยคิด</div>
     <div><b>ออกแบบกิจกรรม วางแผน</b> แล้วดาวน์โหลดข้อสรุปเป็น PDF ส่งวิทยากร</div>
   </div>
+  <div class="formbar noprint" style="margin-top:22px">
+    <button class="big-btn" type="button" id="demoBtn">ใส่ข้อมูลจำลองทั้งหน้า</button>
+    <button class="big-btn ghost" type="button" id="clrBtn2" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
+  </div>
+  <p class="small" style="margin-top:6px">ข้อมูลจำลองเป็นกรณีสมมติ “กลุ่มกาแฟ” ใส่ให้ครบทุกขั้น ใช้สาธิตก่อนให้ผู้เรียนกรอกจริง</p>
   <h2 style="margin-top:36px;font-size:clamp(24px,3vw,30px)">5 ขั้นที่จะทำด้วยกัน</h2>
   <div class="flow"><span><b>1 SWOT</b>จุดแข็ง จุดอ่อน หมู่บ้าน</span><span><b>2 ภาพลักษณ์</b>อยากเป็นหมู่บ้านท่องเที่ยวแบบไหน</span><span><b>3 ออกแบบกิจกรรม</b>เป็นทีม ให้เป็นรูปธรรม</span><span><b>4 วางแผน</b>ทำอะไร ใครทำ เมื่อไร</span><span><b>5 ข้อสรุป</b>ดาวน์โหลด PDF</span></div>
   <h2 style="margin-top:36px;font-size:clamp(24px,3vw,30px)">กำหนดการ 2 วัน</h2>
@@ -369,7 +374,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
   <div class="form" id="form" style="margin-top:22px"></div>
   <p class="small" style="margin-top:8px">นักท่องเที่ยวเป้าหมายใช้จากหัวข้อ “ภาพลักษณ์ที่อยากเป็น” ไม่ต้องกรอกซ้ำ</p>
   <div class="formbar noprint">
-    <button class="big-btn ghost" type="button" id="exBtn">ลองใส่ตัวอย่าง “คั่วและดริปกาแฟ”</button>
+    <button class="big-btn ghost" type="button" id="exBtn">ใส่ข้อมูลจำลองทั้งหน้า</button>
     <button class="big-btn ghost" type="button" id="clrBtn" style="border-color:var(--c4);color:var(--c4)">ล้างข้อมูลทั้งหมด</button>
     <span class="saved" id="savedMsg" aria-live="polite"></span>
   </div>
@@ -563,7 +568,6 @@ const fillForm=()=>F.forEach(f=>{$('#f-'+f.k).value=D[f.k]||'';});
 fillForm();drawG();
 let st;
 $('#form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;store.set('data',D);renderAll();clearTimeout(st);$('#savedMsg').textContent='บันทึกแล้ว ✓';st=setTimeout(()=>$('#savedMsg').textContent='',1600);});
-$('#exBtn').onclick=()=>{D={...EX};if(!vv('who')){V.who='ครอบครัวและคนเมืองที่ชอบกาแฟ';store.set('vision',V);const w=$('#v-who');if(w)w.value=V.who;}G='กาแฟ';store.set('data',D);store.set('group',G);fillForm();drawG();prefillCv(true);renderAll();toast('ใส่ตัวอย่างแล้ว ลองเลื่อนลงไปดูคำสั่ง AI');};
 
 /* ---------- คำสั่ง AI ---------- */
 const join=(...ks)=>ks.map(val).filter(Boolean).join(' / ');
@@ -793,13 +797,52 @@ $('#pdfBtn').onclick=makePdf;
 const sumT=store.get('sumTitle','');$('#sumTitle').value=sumT;
 $('#sumTitle').addEventListener('input',e=>{store.set('sumTitle',e.target.value);renderPitch();});
 
+
+/* ---------- ข้อมูลจำลองทั้งหน้า ---------- */
+const DEMO={
+ swot:{note:'ป้าที่กลุ่มทอผ้าสอนปั่นขนแกะได้ สวนกาแฟเดินจากศาลาประมาณ 10 นาที ทางลื่นหน้าฝน สัญญาณมือถือไม่ค่อยดี นักท่องเที่ยวถามหากาแฟคั่วเอง',
+  s:'ผ้าทอขนแกะและงานทำมือจากขนแกะ\nสวนกาแฟของชุมชน คั่วและดริปเองได้\nอาหารพื้นถิ่น เช่น น้ำพริกถั่วเน่า\nเส้นทางเดินป่าและน้ำตกเลโข่',
+  w:'ยังไม่มีราคาและรอบบริการที่ชัดเจน\nป้ายบอกทางและห้องน้ำสาธารณะน้อย\nคนสอนมีไม่กี่คน',
+  o:'คนเมืองสนใจกาแฟและงานทำมือ\nหน้าหนาวนักท่องเที่ยวมาแม่ฮ่องสอนมาก\nหน่วยงานสนับสนุนโครงการ D-HOPE',
+  t:'ถนนและอากาศหน้าฝน\nหมู่บ้านอื่นมีกิจกรรมกาแฟคล้ายกัน\nสัญญาณมือถือไม่เสถียร'},
+ vision:{keys:['อบอุ่น เป็นกันเอง','กาแฟ','ขนแกะ งานทำมือ','ได้ลงมือทำจริง'],own:'หมู่บ้านแกะ',who:'ครอบครัวและคนเมืองที่ชอบกาแฟ',line:'บ้านห้วยห้อม หมู่บ้านที่ทุกคนได้ลงมือทำกาแฟและงานขนแกะกับเจ้าของภูมิปัญญาตัวจริง'},
+ group:'กาแฟ',
+ data:{team:'กลุ่ม 2 กาแฟ (สมมติ)',names:'ป้าแสง ลุงจันทร์ น้องฝ้าย (สมมติ)',activity:'คั่วและดริปกาแฟห้วยห้อม',host:'กลุ่มกาแฟบ้านห้วยห้อม (สมมติ)',asset:'สวนกาแฟของชุมชน ผู้ปลูกเล่าเรื่องการปลูกได้ มีกระทะคั่วและเครื่องบดมือ ใช้กากกาแฟทำถุงดับกลิ่น',season:'เก็บกาแฟช่วงปลายฝนถึงหน้าหนาว คั่วและดริปได้ทั้งปี',time:'90 นาที รอบละไม่เกิน 10 คน'},
+ cv:{name:'คั่วและดริปกาแฟห้วยห้อม / Huai Hom Roast & Drip',owner:'กลุ่มกาแฟบ้านห้วยห้อม (สมมติ)',story:'กาแฟห้วยห้อมปลูกใต้ร่มไม้บนดอยสูง ผู้ปลูกดูแลเองทุกต้น นักท่องเที่ยวจะได้ฟังเรื่องเล่าจากคนปลูก ลองคั่วด้วยกระทะ และดริปแก้วแรกด้วยมือตัวเอง',do:'เดินชมสวนกาแฟ คั่วเมล็ดด้วยกระทะ บดมือ ดริปกาแฟ และทำถุงดับกลิ่นจากกากกาแฟ',steps:'15 นาที ต้อนรับและเล่าเรื่องกาแฟ\n20 นาที เดินสวนกาแฟ\n30 นาที คั่วและบด\n15 นาที ดริปและชิม\n10 นาที ทำถุงดับกลิ่นกากกาแฟ',place:'ศาลากลุ่มกาแฟ และสวนกาแฟหลังศาลา (สมมติ)',tools:'กระทะคั่ว เตาถ่าน เครื่องบดมือ ชุดดริป แก้ว ถุงผ้าเล็ก',take:'กาแฟที่คั่วเอง 1 ถุงเล็ก และถุงดับกลิ่นกากกาแฟ',safety:'ระวังความร้อนจากเตาและกระทะ ระบายอากาศตอนคั่ว ทางเดินลื่นหน้าฝน เด็กต้องมีผู้ใหญ่ดูแล',contact:'ผู้ประสานงานกลุ่ม 08x-xxx-xxxx · LINE กลุ่ม (สมมติ)'},
+ d2h:['ผู้ประสานงาน / ผู้นำเที่ยว','บ้านอาหารที่สมัครใจ','กลุ่มกาแฟ / กลุ่มหัตถกรรม / โฮมสเตย์','บ้านอาหารและเจ้าบ้าน','โฮมสเตย์','ผู้นำเที่ยว / มัคคุเทศก์น้อย','กลุ่มทอผ้า','กลุ่มผลิตภัณฑ์ / บ้านอาหาร','ผู้ประสานงาน'],
+ rubric:[3,3,2,3],
+ fx:{good:'นักท่องเที่ยวชอบได้คั่วเอง เรื่องเล่าจากผู้ปลูกน่าสนใจ',fix:'ทำป้ายบอกทางไปสวนกาแฟ\nเพิ่มกระทะคั่วอีก 1 ชุด\nกำหนดรอบเวลาให้ชัด'},
+ ap:[['ทดลองกิจกรรมกับนักท่องเที่ยวจริง 1 กลุ่ม','ป้าแสง','ม.ค. 2570','500','ผู้ร่วม 8 คนขึ้นไป พอใจ 4/5'],['ทำป้ายบอกทางไปสวนกาแฟ','ลุงจันทร์','ธ.ค. 2569','800','มีป้าย 3 จุด'],['เพิ่มกระทะคั่วอีก 1 ชุด','กลุ่มกาแฟ','ธ.ค. 2569','1,200','คั่วได้พร้อมกัน 2 กลุ่ม'],['ทำโพสต์และ QR Code จองกิจกรรม','น้องฝ้าย','ม.ค. 2570','0','โพสต์ 4 ครั้ง มีคนจอง 2 กลุ่ม']],
+ sumTitle:'แผนพัฒนากิจกรรมกาแฟ บ้านห้วยห้อม กลุ่ม 2 (ข้อมูลจำลอง)',
+ checks:{survey:[true,true,true,true],share:[true,true,false],book:[true,false,false],ready:[true,false,false,true,false,false]}
+};
+function hasData(){return ['swot','vision','data','ap','fx'].some(k=>{const v=store.get(k,null);return v&&(Array.isArray(v)?v.some(x=>x!=null&&(Array.isArray(x)?x.some(Boolean):x!=='')):Object.values(v).some(x=>Array.isArray(x)?x.length:String(x||'').trim()));});}
+function loadDemo(){
+ store.set('swot',DEMO.swot);store.set('vision',DEMO.vision);store.set('group',DEMO.group);store.set('data',DEMO.data);store.set('cv',DEMO.cv);
+ const d2=D2.map((r,i)=>[r[0],r[1],DEMO.d2h[i]||'']);store.set('d1',D1.map(r=>[...r]));store.set('d2',d2);
+ store.set('cost',{});store.set('mode',1);store.set('rubric',DEMO.rubric);store.set('fx',DEMO.fx);store.set('ap',DEMO.ap);store.set('sumTitle',DEMO.sumTitle);
+ Object.keys(DEMO.checks).forEach(k=>store.set(k,DEMO.checks[k]));
+ try{sessionStorage.setItem('dhopehh.demoToast','1');}catch(e){}
+ location.reload();
+}
+let demoArm=false;
+function demoClick(e){
+ const b=e.currentTarget;
+ if(hasData()&&!demoArm){demoArm=true;const t=b.textContent;b.textContent='มีข้อมูลอยู่แล้ว แตะอีกครั้งเพื่อแทนที่';setTimeout(()=>{demoArm=false;b.textContent=t;},4000);return;}
+ loadDemo();
+}
+$('#demoBtn').onclick=demoClick;
+$('#exBtn').onclick=demoClick;
+try{if(sessionStorage.getItem('dhopehh.demoToast')){sessionStorage.removeItem('dhopehh.demoToast');setTimeout(()=>toast('ใส่ข้อมูลจำลองครบทุกขั้นแล้ว ✓ เลื่อนดูได้เลย'),400);}}catch(e){}
+
 /* ---------- ล้างข้อมูล ---------- */
 let clrArm=false;
-$('#clrBtn').onclick=()=>{
- if(!clrArm){clrArm=true;$('#clrBtn').textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
+const clrClick=(e)=>{const btn=e.currentTarget;
+ if(!clrArm){clrArm=true;btn.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;btn.textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
  ['data','group','cv','d1','d2','cost','mode','rubric','fx','survey','share','book','ready','swot','vision','ap','sumTitle'].forEach(k=>store.remove(k));
  location.reload();
 };
+$('#clrBtn').onclick=clrClick;$('#clrBtn2').onclick=clrClick;
 
 function renderAll(){renderPrompts();prefillCv();renderPitch();}
 const big=store.get('big',false);

@@ -201,6 +201,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 .banner{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(47,107,58,.18)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #start{padding-top:84px}
+.steps-ol{margin:6px 0 0;padding-left:1.4em}
+.steps-ol li{margin:6px 0;color:var(--text);font-size:.95em}
 .calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px}
@@ -264,6 +266,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
     <div class="full"><label for="sw-note">สิ่งที่เห็นและได้ยินจากการลงพื้นที่<small>เขียนรวม ๆ ได้เลย เช่น คนในชุมชนพูดว่าอะไร มีอะไรน่าสนใจ ติดปัญหาอะไร</small></label><textarea id="sw-note" data-sw="note" rows="4" placeholder="เช่น ป้าที่กลุ่มทอผ้าสอนปั่นขนแกะได้ สวนกาแฟเดินจากศาลาประมาณ 10 นาที ทางลื่นหน้าฝน สัญญาณมือถือไม่ค่อยดี"></textarea></div>
   </div>
   <div data-prompt="1"></div>
+  <div class="tip"><span>💬</span><p><b>ใช้แชตเดียวกันตั้งแต่คำสั่งแรกจนจบ</b> อย่ากดเริ่มแชตใหม่ เพราะตอนท้าย AI จะรวบรวมทุกอย่างที่คุยกันออกมาเป็น PDF ให้</p></div>
   <div class="swot" style="margin-top:22px">
     <div class="sw s"><label for="sw-s"><b>S</b> จุดแข็ง<small>สิ่งที่หมู่บ้านมีดีอยู่แล้ว</small></label><textarea id="sw-s" data-sw="s" rows="5" placeholder="เช่น ภูมิปัญญาผ้าทอขนแกะ สวนกาแฟ อาหารพื้นถิ่น เส้นทางเดินป่า"></textarea></div>
     <div class="sw w"><label for="sw-w"><b>W</b> จุดอ่อน<small>สิ่งที่ยังขาดหรือยังไม่พร้อม</small></label><textarea id="sw-w" data-sw="w" rows="5" placeholder="เช่น ยังไม่มีราคาและรอบบริการชัด ป้ายบอกทางน้อย"></textarea></div>
@@ -379,6 +382,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
   <div class="kicker">ใช้ AI ช่วยออกแบบ</div>
   <h2>คำสั่ง AI พร้อมใช้ เติมข้อมูลกลุ่มของท่านให้แล้ว</h2>
   <p class="lead">AI ช่วยคิดเร็วขึ้น แต่ <b>ชื่อคน พิกัด ราคา ฤดูกาล</b> ต้องมาจากชุมชนจริงเสมอ</p>
+  <div class="tip"><span>💬</span><p>วางคำสั่งต่อใน<b>แชตเดิม</b>ที่ใช้ทำ SWOT ได้เลย</p></div>
   <div data-prompt="3"></div>
   <div data-prompt="4"></div>
   <div data-prompt="5"></div>
@@ -487,11 +491,26 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 <div class="wrap">
   <div class="kicker">ขั้นที่ 5 · ส่งงาน</div>
   <h2>ข้อสรุปแผนดำเนินงาน</h2>
-  <p class="lead">รวม SWOT ภาพลักษณ์ กิจกรรม เส้นทาง ราคา และแผนดำเนินงานให้แล้ว กดดาวน์โหลดเป็น PDF ส่งวิทยากร หรือคัดลอกส่งทาง LINE</p>
+  <p class="lead"><b>วิธีที่ 1</b> ถ้ากรอกบนเว็บไว้แล้ว ระบบรวม SWOT ภาพลักษณ์ กิจกรรม เส้นทาง ราคา และแผนดำเนินงานให้ กดดาวน์โหลดเป็น PDF หรือคัดลอกส่งทาง LINE · <b>ถ้าไม่ได้กรอกบนเว็บ ใช้วิธีที่ 2 ด้านล่าง</b></p>
   <div class="form" style="margin:14px 0 16px"><div class="full"><label for="sumTitle">ชื่อเอกสาร</label><input type="text" id="sumTitle" placeholder="เช่น แผนพัฒนากิจกรรมกาแฟ บ้านห้วยห้อม กลุ่ม 2"></div></div>
   <div class="pitch" id="pitchText"></div>
   <div class="formbar noprint"><button class="big-btn" type="button" id="pdfBtn">ดาวน์โหลด PDF</button><button class="big-btn ghost" type="button" id="copyPitch">คัดลอกข้อความ</button><button class="big-btn ghost" type="button" id="printBtn">พิมพ์</button></div>
   <div data-prompt="8"></div>
+  <div class="ws" style="margin-top:34px;border-color:var(--c1)">
+    <div class="ws-head"><h2 style="margin:0">วิธีที่ 2: ให้ AI ทำ PDF ฉบับสมบูรณ์ แล้วส่งเข้ากลุ่ม LINE</h2></div>
+    <p>ใช้เมื่อคุยกับ AI ครบแล้ว แต่ไม่สะดวกนำคำตอบกลับมากรอกบนเว็บ <b>วางคำสั่งนี้ต่อท้ายในแชตเดิม</b> AI จะรวบรวมทุกอย่างที่คุยกันเป็นเอกสารให้</p>
+    <div class="form" style="margin-top:14px">
+      <div><label for="pb-team">ชื่อกลุ่ม</label><input type="text" id="pb-team" data-pb="team" placeholder="เช่น กลุ่ม 2 กาแฟ"></div>
+      <div><label for="pb-names">ชื่อสมาชิก</label><input type="text" id="pb-names" data-pb="names" placeholder="เช่น ป้าแสง ลุงจันทร์ น้องฝ้าย"></div>
+    </div>
+    <div data-prompt="9"></div>
+    <h3 style="margin-top:22px">ทำต่อในแอปที่ใช้อยู่</h3>
+    <div class="g2" style="margin-top:10px;align-items:start">
+      <div class="card"><h3>ChatGPT</h3><ol class="steps-ol"><li>วางคำสั่ง แล้วกดส่ง</li><li>รอจนขึ้นไฟล์ให้ดาวน์โหลด แล้วแตะไฟล์</li><li>เปิดไฟล์ดูว่าภาษาไทยไม่เป็นสี่เหลี่ยม ถ้าเพี้ยน พิมพ์ว่า “ทำเป็นไฟล์ Word แทน”</li><li>กดแชร์ เลือก LINE แล้วเลือกกลุ่ม</li></ol></div>
+      <div class="card"><h3>Gemini</h3><ol class="steps-ol"><li>วางคำสั่ง แล้วกดส่ง</li><li>ใต้คำตอบ แตะปุ่มแชร์ แล้วเลือก “ส่งออกไปยังเอกสาร” (Google Docs)</li><li>ใน Google Docs แตะ ⋮ แล้วเลือก “แชร์และส่งออก” > “ส่งสำเนา” > PDF</li><li>เลือก LINE แล้วเลือกกลุ่ม</li></ol></div>
+    </div>
+    <div class="tip"><span>🆘</span><p>ทำไฟล์ไม่ได้จริง ๆ ? กดค้างที่คำตอบของ AI แล้วเลือก<b>คัดลอก</b> นำไปวางในกลุ่ม LINE ได้เลย หรือแคปหน้าจอส่งก็ได้</p></div>
+  </div>
   <h2 style="margin-top:40px">จากหนึ่งหมู่บ้านหลายผลิตภัณฑ์ สู่หนึ่งหมู่บ้านหลายประสบการณ์</h2>
   <p class="lead">ให้ชุมชนเป็นเจ้าของประสบการณ์ และเป็นผู้ได้รับประโยชน์จากการท่องเที่ยว</p>
 </div>
@@ -537,6 +556,7 @@ let SW=store.get('swot',{});const sw=k=>(SW[k]||'').trim();const swl=k=>sw(k).re
 const VK=['อบอุ่น เป็นกันเอง','ธรรมชาติ ภูเขา หมอก','กาแฟ','ขนแกะ งานทำมือ','ได้ลงมือทำจริง','อาหารพื้นถิ่น','สงบ ช้า ๆ','ครอบครัวมาได้','ยั่งยืน รักษ์ชุมชน','เยาวชนเล่าเรื่อง'];
 let V=store.get('vision',{keys:[]});if(!Array.isArray(V.keys))V.keys=[];
 const vv=k=>(V[k]||'').trim();
+let PB=store.get('pb',{});const pb=k=>(PB[k]||'').trim();
 const vKeys=()=>[...V.keys,vv('own')].filter(Boolean).join(', ');
 $('#grpPick').innerHTML=GR.map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('');
 const drawG=()=>$$('#grpPick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===G)));
@@ -559,10 +579,11 @@ const P=[
  {n:5,t:'ขั้นตอนบริการและข้อควรระวัง',use:'ใบงาน Canvas ข้อ 5, 6 และ 11',parts:()=>['คุณเป็นผู้ประสานงานท่องเที่ยวชุมชน เขียนขั้นตอนบริการกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ตั้งแต่ต้อนรับจนส่งกลับ ภายใน ',['เวลา/จำนวนคน',val('time')],' โดยมี ',['เจ้าของกิจกรรม',val('host')],' เป็นผู้สอน ทำเป็นตารางนาที ใครทำ ทำอะไร แล้วสรุปข้อควรระวังด้านความปลอดภัย สุขอนามัย อากาศไม่เอื้อ และสิ่งที่ต้องเตรียมก่อนวันจริง เขียนภาษาง่าย']},
  {n:6,t:'จัดเส้นทาง 1 วัน และ 2 วัน 1 คืน',use:'ตารางแพ็กเกจ',parts:()=>['คุณเป็นผู้ออกแบบโปรแกรมท่องเที่ยวชุมชน จัดเส้นทางบ้านห้วยห้อม 2 แบบ คือ 1 วัน (09.00–15.30) และ 2 วัน 1 คืน โดยมีกิจกรรมของเรา ',['ชื่อกิจกรรม',val('activity')],' รวมกับกาแฟ หัตถกรรมขนแกะ อาหารพื้นถิ่น และเดินป่า/วิถีเกษตร สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ทำเป็นตาราง เวลา กิจกรรม เจ้าภาพ (เว้นชื่อจริงเป็น [ต้องระบุ]) และเวลาเดินทางระหว่างจุด ให้มีเวลาพักและห้องน้ำ ไม่แน่นเกินไป']},
 {n:7,t:'ร่างแผนดำเนินงาน',use:'แผนดำเนินงาน',parts:()=>['คุณเป็นผู้ช่วยวางแผนพัฒนาท่องเที่ยวชุมชน ร่างแผนดำเนินงาน 3 เดือนให้บ้านห้วยห้อม เพื่อไปสู่ภาพลักษณ์ ',['ภาพลักษณ์',vv('line')],' โดยใช้จุดแข็ง ',['จุดแข็ง',swl('s')],' แก้จุดอ่อน ',['จุดอ่อน',swl('w')],' และพัฒนากิจกรรม ',['ชื่อกิจกรรม',val('activity')],' ทำเป็นตาราง: งานที่ต้องทำ | ผู้รับผิดชอบ (ใส่ [ต้องระบุ]) | ช่วงเวลา | งบประมาณโดยประมาณ (ใส่ [ต้องประเมิน] ถ้าไม่รู้) | ตัวชี้วัดความสำเร็จ ไม่เกิน 8 งาน เรียงตามลำดับที่ควรทำก่อน รวมการทดลองกับนักท่องเที่ยวจริงด้วย']},
- {n:8,t:'ข้อความประชาสัมพันธ์',use:'สื่อ / แผนที่ / QR',parts:()=>['คุณเป็นผู้ช่วยทำสื่อท่องเที่ยวชุมชน เขียนโพสต์ Facebook 1 โพสต์ และข้อความสั้นสำหรับป้าย QR Code ของกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' บ้านห้วยห้อม สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ใช้ข้อมูลจริง ',['ทุนชุมชน',val('asset')],' บอกสิ่งที่จะได้ลงมือทำ ระยะเวลา และช่องทางจอง [ต้องระบุ] ห้ามแต่งรีวิว ราคา หรือโปรโมชัน']}
+ {n:8,t:'ข้อความประชาสัมพันธ์',use:'สื่อ / แผนที่ / QR',parts:()=>['คุณเป็นผู้ช่วยทำสื่อท่องเที่ยวชุมชน เขียนโพสต์ Facebook 1 โพสต์ และข้อความสั้นสำหรับป้าย QR Code ของกิจกรรม ',['ชื่อกิจกรรม',val('activity')],' บ้านห้วยห้อม สำหรับ ',['นักท่องเที่ยว',val('visitor')],' ใช้ข้อมูลจริง ',['ทุนชุมชน',val('asset')],' บอกสิ่งที่จะได้ลงมือทำ ระยะเวลา และช่องทางจอง [ต้องระบุ] ห้ามแต่งรีวิว ราคา หรือโปรโมชัน']},
+{n:9,t:'รวบรวมทั้งหมดเป็น PDF ฉบับสมบูรณ์',use:'ส่งเข้ากลุ่ม LINE',parts:()=>['จากทุกอย่างที่เราคุยกันในแชตนี้ทั้งหมด ช่วยรวบรวมเป็นเอกสาร “ข้อสรุปแผนดำเนินงาน บ้านห้วยห้อม” ฉบับสมบูรณ์ ขนาด A4 สำหรับส่งวิทยากร\nหัวเอกสาร: อบรม D-HOPE บ้านห้วยห้อม อ.แม่ลาน้อย จ.แม่ฮ่องสอน 19–20 ธ.ค. 2569 · ',['ชื่อกลุ่ม',pb('team')||[val('team'),G].filter(Boolean).join(' · ')],' · สมาชิก ',['ชื่อสมาชิก',pb('names')],'\nเรียงหัวข้อดังนี้\n1) SWOT หมู่บ้าน (จุดแข็ง จุดอ่อน โอกาส อุปสรรค เป็นตาราง 2×2)\n2) ภาพลักษณ์หมู่บ้านท่องเที่ยวที่เลือก 1 ประโยค และนักท่องเที่ยวเป้าหมาย\n3) กิจกรรมที่ออกแบบ: ชื่อ (ไทย/อังกฤษ) เจ้าของกิจกรรม เรื่องเล่า สิ่งที่นักท่องเที่ยวได้ลงมือทำ ขั้นตอน เวลาและจำนวนคน สถานที่ วัสดุ สิ่งที่ได้กลับบ้าน ข้อควรระวัง ช่องทางติดต่อ\n4) เส้นทาง 1 วัน และ 2 วัน 1 คืน เป็นตาราง เวลา | กิจกรรม | เจ้าภาพ\n5) ต้นทุนและราคาขายต่อคน พร้อมวิธีคิด\n6) แผนดำเนินงานเป็นตาราง งาน | ผู้รับผิดชอบ | ช่วงเวลา | งบประมาณ | ตัวชี้วัด\n7) สิ่งที่ต้องยืนยันกับชุมชนก่อนเปิดขาย\nกติกา: ใช้เฉพาะข้อมูลที่อยู่ในแชตนี้ ห้ามแต่งชื่อคน สถานที่ ราคา หรือตัวเลขเพิ่ม หัวข้อไหนยังไม่ได้คุยให้เขียนว่า [ยังไม่มีข้อมูล] ใช้ภาษาง่าย\nสร้างเป็นไฟล์ PDF ให้ดาวน์โหลด ใช้ฟอนต์ที่แสดงภาษาไทยได้ถูกต้อง (เช่น Sarabun หรือ Noto Sans Thai) ตั้งชื่อไฟล์ว่า แผนดำเนินงาน_บ้านห้วยห้อม_',['ชื่อกลุ่ม',pb('team')],' ถ้าสร้างไฟล์ไม่ได้ ให้แสดงเป็นเอกสารที่จัดหัวข้อเรียบร้อยในแชต เพื่อคัดลอกไปส่งต่อได้']}
 ];
 const pText=p=>p.parts().map(x=>typeof x==='string'?x:(x[1]||`[${x[0]}]`)).join('');
-const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
+const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x).replace(/\n/g,'<br>'):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
 const pMissing=p=>p.parts().filter(x=>typeof x!=='string'&&!x[1]).map(x=>x[0]);
 function renderPrompts(){
  $$('[data-prompt]').forEach(el=>{
@@ -675,6 +696,11 @@ drawAp();
 $('#ap').addEventListener('input',e=>{const t=e.target;if(t.dataset.apR==null)return;AP[+t.dataset.apR][+t.dataset.apC]=t.value;store.set('ap',AP);renderPitch();});
 $('#addAp').onclick=()=>{AP.push(['','','','','']);store.set('ap',AP);drawAp();};
 
+
+/* ---------- วิธีที่ 2 ---------- */
+$$('[data-pb]').forEach(t=>{t.value=PB[t.dataset.pb]||'';});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.pb){PB[t.dataset.pb]=t.value;store.set('pb',PB);renderPrompts();}});
+
 /* ---------- ประเมิน ---------- */
 const RB=[['ประสบการณ์','เข้าใจเรื่องราวไหม ได้ลงมือทำจริงไหม'],['ความพร้อม','เวลาเหมาะไหม อุปกรณ์และสถานที่พอไหม'],['ความปลอดภัย','เส้นทาง เครื่องมือ อาหาร การดูแลเหมาะไหม'],['ความคุ้มค่า','ราคาสมกับคุณค่าและต้นทุนไหม เจ้าบ้านพอใจไหม']];
 let R=store.get('rubric',[null,null,null,null]);
@@ -770,7 +796,7 @@ $('#sumTitle').addEventListener('input',e=>{store.set('sumTitle',e.target.value)
 let clrArm=false;
 $('#clrBtn').onclick=()=>{
  if(!clrArm){clrArm=true;$('#clrBtn').textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{clrArm=false;$('#clrBtn').textContent='ล้างข้อมูลทั้งหมด';},4000);return;}
- ['data','group','cv','d1','d2','cost','mode','rubric','fx','survey','share','book','ready','swot','vision','ap','sumTitle'].forEach(k=>store.remove(k));
+ ['data','group','cv','d1','d2','cost','mode','rubric','fx','survey','share','book','ready','swot','vision','ap','sumTitle','pb'].forEach(k=>store.remove(k));
  location.reload();
 };
 

@@ -142,6 +142,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 .opts button{font:inherit;font-size:19px;min-height:54px;padding:8px 18px;border-radius:14px;border:2px solid #9a9dab;background:#fff;color:var(--text);cursor:pointer}
 .opts button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700}
 .opts button:focus-visible,.fix button:focus-visible{outline:4px solid #e0a800;outline-offset:2px}
+.own{margin-top:10px;width:100%;max-width:560px}
+.own:not(:placeholder-shown){border-color:var(--c1);background:#f6f4ff;font-weight:600}
 .fix{display:grid;gap:10px;margin-top:10px}
 .fix button{font:inherit;font-size:19px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:2px dashed var(--c1);background:#f6f4ff;color:var(--text);cursor:pointer}
 @media print{#top,#prog,#nextbtn,.noprint,.toast{display:none!important}.sec{padding:20px 0;border:0;break-inside:auto}body{font-size:14px}.prompt,.ws{break-inside:avoid}}
@@ -156,7 +158,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
   <h2>ภาพตัวเองในชุดพื้นเมืองแม่ฮ่องสอน</h2>
   <div class="how" style="margin-top:18px">
     <div><b>เปิด ChatGPT หรือ Gemini</b> แล้วแนบรูปหน้าตรงของตัวเอง 1 รูป</div>
-    <div><b>แตะเลือก</b> ชุด ท่าทาง ฉากหลัง แสง และแบบภาพ ด้านล่าง</div>
+    <div><b>แตะเลือก หรือพิมพ์เอง</b> ชุด ท่าทาง ฉากหลัง แสง และแบบภาพ ด้านล่าง</div>
     <div><b>กด “คัดลอกคำสั่ง”</b> แล้ววางในช่องพิมพ์ กดส่ง</div>
     <div><b>ยังไม่ตรง?</b> พิมพ์บอกต่อสั้น ๆ ตามตัวอย่างท้ายหัวข้อนี้</div>
   </div>
@@ -165,7 +167,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
     <div class="ph"><span class="pn">คำสั่งภาพ</span><span class="pt">ตัวเองในชุดพื้นเมือง</span></div>
     <div class="body" id="dressBody"></div>
     <div class="acts noprint"><button class="big-btn" type="button" id="dressCopy">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div>
-    <p class="small">ข้อความสีเหลืองคือสิ่งที่ท่านเลือก แตะตัวเลือกด้านบนเพื่อเปลี่ยนได้ทุกเมื่อ</p>
+    <p class="small">ข้อความสีเหลืองคือสิ่งที่ท่านเลือกหรือพิมพ์ เปลี่ยนได้ทุกเมื่อ</p>
   </div>
   <h3 style="margin-top:26px">ถ้าภาพยังไม่ตรง พิมพ์ต่อได้เลย (แตะเพื่อคัดลอก)</h3>
   <div class="fix" id="dressFix"></div>
@@ -544,21 +546,23 @@ async function copy(text,msg){
 
 /* ---------- คำสั่งภาพชุดพื้นเมือง ---------- */
 const DR=[
- {k:'dress',l:'ชุด',o:['ชุดไทใหญ่','ชุดปกาเกอะญอ (กะเหรี่ยง)','ชุดม้ง','ชุดลีซู','ชุดลาหู่']},
- {k:'pose',l:'ท่าทาง',o:['ยืนยิ้มเต็มตัว','ครึ่งตัวมองกล้อง','นั่งทอผ้า','ถือสินค้า OTOP ของตัวเอง']},
- {k:'bg',l:'ฉากหลัง',o:['วัดจองคำ จองกลาง ริมหนองจองคำ','ทุ่งบัวตอง','หมอกบนดอย','ตลาดชุมชน','พื้นสีเรียบสตูดิโอ']},
- {k:'light',l:'แสง',o:['แสงเช้าธรรมชาติ','แสงเย็นสีทอง','แสงสตูดิโอนุ่ม']},
- {k:'style',l:'แบบภาพ',o:['ภาพถ่ายสมจริง','ภาพวาดสีน้ำ','การ์ตูนน่ารักสไตล์ 3D']}
+ {k:'dress',l:'ชุด',ex:'ชุดละว้า',o:['ชุดไทใหญ่','ชุดปกาเกอะญอ (กะเหรี่ยง)','ชุดม้ง','ชุดลีซู','ชุดลาหู่']},
+ {k:'pose',l:'ท่าทาง',ex:'กำลังคั่วกาแฟ',o:['ยืนยิ้มเต็มตัว','ครึ่งตัวมองกล้อง','นั่งทอผ้า','ถือสินค้า OTOP ของตัวเอง']},
+ {k:'bg',l:'ฉากหลัง',ex:'สะพานซูตองเป้',o:['วัดจองคำ จองกลาง ริมหนองจองคำ','ทุ่งบัวตอง','หมอกบนดอย','ตลาดชุมชน','พื้นสีเรียบสตูดิโอ']},
+ {k:'light',l:'แสง',ex:'แสงตะเกียงตอนกลางคืน',o:['แสงเช้าธรรมชาติ','แสงเย็นสีทอง','แสงสตูดิโอนุ่ม']},
+ {k:'style',l:'แบบภาพ',ex:'ภาพโปสเตอร์ย้อนยุค',o:['ภาพถ่ายสมจริง','ภาพวาดสีน้ำ','การ์ตูนน่ารักสไตล์ 3D']}
 ];
 let DS=store.get('dress',{});
-DR.forEach(g=>{if(!g.o.includes(DS[g.k]))DS[g.k]=g.o[0];});
-$('#dressPick').innerHTML=DR.map(g=>`<div class="pick"><h3>${g.l}</h3><div class="opts" role="group" aria-label="${g.l}">${g.o.map(o=>`<button type="button" data-g="${g.k}" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('');
+DR.forEach(g=>{if(!(DS[g.k]||'').trim())DS[g.k]=g.o[0];});
+$('#dressPick').innerHTML=DR.map(g=>`<div class="pick"><h3>${g.l}</h3><div class="opts" role="group" aria-label="${g.l}">${g.o.map(o=>`<button type="button" data-g="${g.k}" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><input type="text" class="own" id="own-${g.k}" data-g="${g.k}" placeholder="หรือพิมพ์${g.l}เอง เช่น ${esc(g.ex)}" aria-label="พิมพ์${g.l}เอง"></div>`).join('');
+DR.forEach(g=>{if(!g.o.includes(DS[g.k]))$('#own-'+g.k).value=DS[g.k];});
+$('#dressPick').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('own'))return;const g=DR.find(x=>x.k===t.dataset.g);DS[g.k]=t.value.trim()||g.o[0];store.set('dress',DS);renderDress();});
 const dParts=()=>['ใช้ใบหน้าจากรูปที่แนบให้เหมือนเดิมทุกอย่าง (หน้า สีผิว ทรงผม อายุ)\nให้คนในรูปสวมชุดพื้นเมือง ',DS.dress,' ของจังหวัดแม่ฮ่องสอน แบบสุภาพและถูกต้องตามวัฒนธรรม\nท่าทาง: ',DS.pose,'\nฉากหลัง: ',DS.bg,'\nแสง: ',DS.light,'\nแบบภาพ: ',DS.style,' แนวตั้ง 4:5\nไม่ใส่ตัวหนังสือในภาพ ไม่แต่งหน้าเกินจริง ไม่ทำให้ผอมหรือเปลี่ยนรูปร่าง'];
 function renderDress(){
  $$('#dressPick button').forEach(b=>b.setAttribute('aria-pressed',String(DS[b.dataset.g]===b.dataset.o)));
  $('#dressBody').innerHTML=dParts().map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x).replace(/\n/g,'<br>')).join('');
 }
-$('#dressPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;DS[b.dataset.g]=b.dataset.o;store.set('dress',DS);renderDress();});
+$('#dressPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;DS[b.dataset.g]=b.dataset.o;$('#own-'+b.dataset.g).value='';store.set('dress',DS);renderDress();});
 $('#dressCopy').onclick=()=>copy(dParts().join(''),'คัดลอกแล้ว ✓ อย่าลืมแนบรูปหน้าตรงของตัวเอง แล้ววางคำสั่งนี้');
 const FX=['หน้ายังไม่เหมือน ใช้หน้าจากรูปที่แนบให้ชัดกว่านี้','เปลี่ยนเป็นแนวนอน 16:9','ลวดลายผ้าเรียบลงหน่อย สีไม่ฉูดฉาด','ขอแบบยิ้มกว้างขึ้น ดูเป็นธรรมชาติ'];
 $('#dressFix').innerHTML=FX.map(f=>`<button type="button" data-fx="${esc(f)}">“${esc(f)}”</button>`).join('');

@@ -203,6 +203,9 @@ input[type=text]:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 4p
 #start{padding-top:84px}
 .steps-ol{margin:6px 0 0;padding-left:1.4em}
 .steps-ol li{margin:6px 0;color:var(--text);font-size:.95em}
+.local-ai{border-style:dashed}
+.local-ai.soon{opacity:.75}
+.local-ai small{font-size:.78em;font-weight:400}
 .calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px}
@@ -586,12 +589,23 @@ const P=[
 const pText=p=>p.parts().map(x=>typeof x==='string'?x:(x[1]||`[${x[0]}]`)).join('');
 const pHtml=p=>p.parts().map(x=>typeof x==='string'?esc(x).replace(/\n/g,'<br>'):(x[1]?`<mark>${esc(x[1])}</mark>`:`<span class="miss">[${esc(x[0])}]</span>`)).join('');
 const pMissing=p=>p.parts().filter(x=>typeof x!=='string'&&!x[1]).map(x=>x[0]);
+/* ---------- AI ในเครื่อง (Local AI) ----------
+   ยังไม่เปิดใช้: ใส่ที่อยู่ของ AI ในเครื่อง/ในห้องอบรม (เช่น Open WebUI, LM Studio) ได้ 2 ทาง
+   1) แก้ค่า LOCAL_AI_URL ด้านล่าง  หรือ  2) เปิดหน้านี้ครั้งเดียวด้วย ?localai=http://192.168.1.10:3000
+   ถ้ายังไม่ได้ตั้ง ปุ่มจะแสดงว่า “เร็ว ๆ นี้” และแค่คัดลอกคำสั่งให้ */
+const LOCAL_AI_URL='';
+try{const q=new URLSearchParams(location.search).get('localai');if(q!==null){if(/^https?:\/\//i.test(q))store.set('localai',q);else if(q==='off')store.remove('localai');}}catch(e){}
+const localUrl=()=>{const u=store.get('localai','')||LOCAL_AI_URL;return /^https?:\/\//i.test(u)?u:'';};
+function localBtn(n){const u=localUrl();return u?`<a class="big-btn ghost local-ai" href="${esc(u)}" target="_blank" rel="noopener" data-local="${n}">AI ในเครื่อง</a>`:`<button class="big-btn ghost local-ai soon" type="button" data-local="${n}">AI ในเครื่อง <small>(เร็ว ๆ นี้)</small></button>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-local]');if(!b)return;const t=pText(P[+b.dataset.local-1]);
+ if(localUrl()){copy(t,'คัดลอกคำสั่งแล้ว ✓ วางในหน้าต่าง AI ในเครื่องที่เปิดขึ้นมา');}
+ else{e.preventDefault();copy(t,'AI ในเครื่องยังไม่เปิดใช้ · คัดลอกคำสั่งให้แล้ว ใช้กับ ChatGPT หรือ Gemini ไปก่อน');}});
 function renderPrompts(){
  $$('[data-prompt]').forEach(el=>{
   const p=P[+el.dataset.prompt-1];const miss=pMissing(p);
   el.innerHTML=`<div class="prompt"><div class="ph"><span class="pn">คำสั่งที่ ${p.n}</span><span class="pt">${p.t}</span><span class="use">ใช้กับ${p.use}</span></div>
    <div class="body">${pHtml(p)}</div>
-   <div class="acts noprint"><button class="big-btn" type="button" data-copy="${p.n}">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a></div>
+   <div class="acts noprint"><button class="big-btn" type="button" data-copy="${p.n}">คัดลอกคำสั่ง</button><a class="big-btn ghost" href="https://chatgpt.com" target="_blank" rel="noopener">เปิด ChatGPT</a><a class="big-btn ghost" href="https://gemini.google.com" target="_blank" rel="noopener">เปิด Gemini</a>${localBtn(p.n)}</div>
    ${miss.length?`<p class="gap">ช่องสีแดงยังไม่มีข้อมูล: ${miss.map(esc).join(', ')} · <a href="#mine">ไปกรอกข้อมูลกลุ่ม</a> หรือคัดลอกแล้วพิมพ์แก้ใน AI ก็ได้</p>`:'<p class="small">ข้อความสีเหลืองมาจากข้อมูลกลุ่มของท่าน</p>'}</div>`;
  });
 }
